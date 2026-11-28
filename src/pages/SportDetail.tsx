@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { PhotoHero } from '@/components/ui/photo-hero';
+import { sportCover } from '@/lib/photos';
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -137,13 +139,13 @@ export default function SportDetail() {
   };
 
   const available = !avail.isReady || clubCount > 0;
+  const heroPhoto = sportCover(sport.id) ?? sportCover(root.id);
 
   return (
     <Layout>
       {/* En-tête */}
-      <section className="bg-primary text-primary-foreground">
-        <div className="container mx-auto px-4 py-10 lg:py-14 space-y-6">
-          <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-2 text-sm text-primary-foreground/90">
+      <PhotoHero photo={heroPhoto} contentClassName="py-10 lg:py-16 space-y-6" caption={heroPhoto ? 'Photo d’illustration' : undefined}>
+          <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-2 text-sm text-creme/90">
             <Link to="/sports/" className="hover:underline">Sports</Link>
             {category && (
               <>
@@ -164,29 +166,29 @@ export default function SportDetail() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl space-y-3">
               {category && (
-                <p className="text-xs font-bold uppercase tracking-wide text-lime">{category.name}</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-creme/80">{category.name}</p>
               )}
               <h1 className="font-sans text-4xl lg:text-6xl font-black leading-tight">{sport.name}</h1>
               <p className="text-lg">
                 {available
-                  ? `Trouvez un club de ${sport.name} près de chez vous, parmi les clubs affiliés à une fédération agréée.`
+                  ? `Trouve un club de ${sport.name} près de chez toi, parmi les clubs affiliés à une fédération agréée.`
                   : `Les clubs de ${sport.name} arrivent bientôt sur Athlace.`}
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:flex">
-              <div className="rounded-2xl bg-primary-foreground/10 px-5 py-4 min-w-[140px]">
+              <div className="rounded-2xl bg-nuit/30 backdrop-blur-sm px-5 py-4 min-w-[140px]">
                 <div className="text-3xl font-black">{avail.isReady ? formatClubCount(clubCount) : '…'}</div>
                 <div className="text-sm">clubs référencés</div>
               </div>
               {practices.length > 0 && (
-                <div className="rounded-2xl bg-primary-foreground/10 px-5 py-4 min-w-[140px]">
+                <div className="rounded-2xl bg-nuit/30 backdrop-blur-sm px-5 py-4 min-w-[140px]">
                   <div className="text-3xl font-black">{practices.length}</div>
                   <div className="text-sm">{practices.length > 1 ? 'façons de pratiquer' : 'façon de pratiquer'}</div>
                 </div>
               )}
               {federation?.code && (
-                <div className="rounded-2xl bg-primary-foreground/10 px-5 py-4 min-w-[140px]">
+                <div className="rounded-2xl bg-nuit/30 backdrop-blur-sm px-5 py-4 min-w-[140px]">
                   <div className="text-3xl font-black">{federation.code}</div>
                   <div className="text-sm">fédération</div>
                 </div>
@@ -211,12 +213,11 @@ export default function SportDetail() {
               </Button>
             </form>
           )}
-        </div>
-      </section>
+      </PhotoHero>
 
       {/* Pratiques */}
       {practices.length > 0 && (
-        <section className="container mx-auto px-4 pt-12 space-y-5">
+        <section id="pratiques" className="scroll-mt-32 container mx-auto px-4 pt-12 space-y-5">
           <h2 className="font-sans text-2xl lg:text-3xl font-black">
             {sport.parentId ? `Les autres pratiques : ${root.name}` : 'Choisissez votre façon de pratiquer'}
           </h2>
@@ -239,6 +240,7 @@ export default function SportDetail() {
       )}
 
       {/* Comprendre le sport (fiches vérifiées) */}
+      <div id="comprendre" className="scroll-mt-32" />
       <Suspense fallback={null}>
       {guides && sport.parentId && disciplineGuide && (
         <DisciplineGuideSection
@@ -259,7 +261,7 @@ export default function SportDetail() {
 
       {/* Clubs et carte */}
       {available && (
-        <section className="container mx-auto px-4 pt-12 space-y-5">
+        <section id="clubs" className="scroll-mt-32 container mx-auto px-4 pt-12 space-y-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-sans text-2xl lg:text-3xl font-black">Clubs de {sport.name}</h2>
             <Link to={allClubsUrl} className="font-bold text-primary hover:underline">
@@ -307,7 +309,7 @@ export default function SportDetail() {
 
       {/* Bon à savoir : uniquement des informations vérifiables (fédération). */}
       {federation && (
-        <section className="container mx-auto px-4 pt-12">
+        <section id="federation" className="scroll-mt-32 container mx-auto px-4 pt-12">
           <div className="flex flex-col gap-4 rounded-2xl bg-card border border-border p-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <p className="text-xs font-bold uppercase tracking-wide text-primary">La fédération</p>

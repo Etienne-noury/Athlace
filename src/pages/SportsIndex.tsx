@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { PageTitle } from '@/components/PageTitle';
-import { ARBORESCENCE, slugifyDiscipline } from '@/data/disciplines';
+import { ARBORESCENCE, slugifyDiscipline, getParentDisciplines } from '@/data/disciplines';
+import { PhotoHero } from '@/components/ui/photo-hero';
+import { GENERIC_PHOTO } from '@/lib/photos';
+import { SportsTypoIndex } from '@/components/sports/SportsTypoIndex';
 import { ArrowRight } from 'lucide-react';
 import { useAvailableDisciplines, formatClubCount } from '@/hooks/useAvailableDisciplines';
 
@@ -14,22 +17,32 @@ export default function SportsIndex() {
     0,
   );
 
+  // Index typographique : sports qui ont des clubs publiés, du plus fourni au moins fourni.
+  const indexItems = getParentDisciplines()
+    .filter((d) => avail.isSportAvailable(d.id))
+    .sort((x, y) => avail.sportCount(y.id) - avail.sportCount(x.id))
+    .slice(0, 10)
+    .map((d) => ({ id: d.id, name: d.name }));
+
   return (
     <Layout>
       <PageTitle
         title="Tous les sports"
         description={`Explorez ${totalSports} sports et ${totalSubs} sous-disciplines classés par catégorie sur Athlace.`}
       />
-      <section className="bg-muted border-b border-border py-8 lg:py-12">
-        <div className="container mx-auto px-4">
-          <h1 className="font-sans text-3xl lg:text-4xl font-black text-foreground mb-2">
-            Tous les sports
-          </h1>
-          <p className="text-muted-foreground text-lg">
-            {totalSports} sports et {totalSubs} sous-disciplines, classés par catégorie.
-          </p>
-        </div>
-      </section>
+      <PhotoHero photo={GENERIC_PHOTO} contentClassName="py-12 lg:py-20">
+        <h1 className="font-sans text-4xl lg:text-6xl font-black text-creme mb-3">Tous les sports</h1>
+        <p className="text-lg text-creme">
+          {totalSports} sports et {totalSubs} sous-disciplines, classés par catégorie.
+        </p>
+      </PhotoHero>
+
+      {indexItems.length > 0 && (
+        <section className="container mx-auto px-4 pt-12">
+          <h2 className="font-sans text-2xl lg:text-3xl font-black mb-6">Les plus fournis en clubs</h2>
+          <SportsTypoIndex items={indexItems} />
+        </section>
+      )}
 
       <section className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

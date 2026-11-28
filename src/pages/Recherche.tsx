@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { MapPin, ArrowRight, List, SlidersHorizontal, X, Loader2, LocateFixed } from 'lucide-react';
+import { MapPin, List, SlidersHorizontal, X, Loader2, LocateFixed } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
-import { FavoriteButton } from '@/components/clubs/FavoriteButton';
-import { ClubCardVisual, ClubCardBody } from '@/components/clubs/ClubCardContent';
+import { ClubPhotoCard } from '@/components/clubs/ClubPhotoCard';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -34,6 +33,7 @@ import { fetchClubsNear, resolveCity } from '@/lib/api/geo-search';
 import { SearchAutocomplete } from '@/components/search/SearchAutocomplete';
 import type { EnrichedClub as Club } from '@/lib/api/enriched-clubs';
 import { cn } from '@/lib/utils';
+import { getDisciplineDisplayName } from '@/lib/sports-menu';
 import { FranceMap } from '@/components/map/FranceMap';
 import { requestVisitorPosition, reversePlaceName, VisitorPositionError, POSITION_FAILURE_MESSAGES, type PositionFailure, type VisitorPosition } from '@/lib/visitor-position';
 import { Slider } from '@/components/ui/slider';
@@ -96,7 +96,8 @@ export default function Recherche() {
       return;
     }
     setSelectedClubId(id);
-    setMobileMap(false);
+    // Sur mobile, la carte reste ouverte : la fiche du club s'affiche en vignette par-dessus.
+    if (!window.matchMedia('(min-width: 1280px)').matches) return;
     requestAnimationFrame(() => {
       const item = clubRefs.current.get(id);
       const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -187,6 +188,11 @@ export default function Recherche() {
   });
 
   const filteredClubs = searchResult.clubs;
+  const sportLabel = selectedDiscipline !== 'all' ? getDisciplineDisplayName(selectedDiscipline) : undefined;
+  const pageHeading = sportLabel || nearCity || aroundRequested
+    ? `Clubs${sportLabel ? (/^[aeiouyhàâéèêîôû]/i.test(sportLabel) ? ` d’${sportLabel.toLowerCase()}` : ` de ${sportLabel.toLowerCase()}`) : ''}${!aroundRequested && nearCity ? ` à ${nearCity.name}` : aroundRequested ? ' près de toi' : ''}`
+    : 'Rechercher un club';
+  const selectedClub = selectedClubId ? filteredClubs.find((c) => c.id === selectedClubId) ?? null : null;
   const totalCount = searchResult.total;
   const totalPages = Math.ceil(totalCount / 100);
 
@@ -371,7 +377,7 @@ export default function Recherche() {
       <div className="xl:grid xl:grid-cols-[minmax(0,55fr)_minmax(0,45fr)]">
         <div ref={listRef} className={cn('min-w-0 px-4 py-6 pb-24 xl:px-6 xl:pb-8 xl:h-[calc(100dvh-192px)] xl:overflow-y-auto xl:overscroll-contain', mobileMap && 'hidden xl:block')}>
           <section className="mb-6">
-            <h1 className="text-2xl font-black text-foreground mb-2">Rechercher un club</h1>
+            <h1 className="text-2xl lg:text-3xl font-black text-foreground mb-2">{pageHeading}</h1>
             <p className="text-muted-foreground">
               {locationPending ? 'Localisation en cours… Autorisez l’accès à votre position si votre navigateur le demande.' : isLoading ? 'Recherche en cours…' : <>{totalCount} club{totalCount > 1 ? 's' : ''} trouvé{totalCount > 1 ? 's' : ''}</>}
               {!locationPending && !isLoading && aroundRequested && visitorPosition ? `${searchResult.radiusKm ? ` dans un rayon de ${searchResult.radiusKm} km` : ''} autour de vous${placeName ? ` (${placeName})` : ''}` : ''}
@@ -418,40 +424,16 @@ export default function Recherche() {
                 <Button onClick={clearFilters}>Effacer les filtres</Button>
               </div>
             ) : (
-              <div className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-8">
                 {filteredClubs.map((club) => (
-                  <div key={club.id} className="relative">
-                  <Link to={`/club/${club.id}`}
+                  <ClubPhotoCard
+                    key={club.id}
+                    club={club}
+                    distanceKm={(club as Club & { distanceKm?: number }).distanceKm}
+                    highlighted={selectedClubId === club.id || hoveredClubId === club.id}
+                    onHover={setHoveredClubId}
                     ref={(node) => { if (node) clubRefs.current.set(club.id, node); else clubRefs.current.delete(club.id); }}
-                    data-club-id={club.id}
-                    onMouseEnter={() => setHoveredClubId(club.id)} onMouseLeave={() => setHoveredClubId(null)}
-                    onFocus={() => setHoveredClubId(club.id)} onBlur={() => setHoveredClubId(null)}
-                    className="group block scroll-mt-24 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                    <div className={cn(
-                      "bg-card rounded-lg border border-border overflow-hidden flex transition-colors",
-                      (selectedClubId === club.id || hoveredClubId === club.id) && 'border-primary ring-2 ring-primary/30' 
-                    )}>
-                      <ClubCardVisual
-                        club={club}
-                        className="w-24 sm:w-32 xl:w-40 min-h-36 flex-shrink-0"
-                      />
-
-                      {/* Content */}
-                      <div className="p-4 flex-1 min-w-0">
-                        <div className="mb-4"><ClubCardBody club={club} /></div>
-                        <div className="flex items-center justify-end pt-4 border-t border-border">
-                          <div className="w-10 h-10 rounded-pill bg-creme flex items-center justify-center">
-                            <ArrowRight className="w-5 h-5 text-primary" />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                  <FavoriteButton
-                    clubId={club.id}
-                    className="absolute top-3 left-3 z-10 px-2 py-2 shadow-sm"
                   />
-                  </div>
                 ))}
               </div>
             )}
@@ -493,6 +475,16 @@ export default function Recherche() {
             searchMode searchReady={!locationPending && cityReady && !isLoading}
             highlightedClubId={hoveredClubId ?? selectedClubId} onClubClick={selectMapClub}
             className="rounded-none border-0 border-l shadow-none" />
+          {selectedClub && (
+            <div className="absolute bottom-20 xl:bottom-6 left-1/2 -translate-x-1/2 z-[1000] w-[min(92%,420px)] rounded-2xl bg-blanc p-3 shadow-lg">
+              <ClubPhotoCard club={selectedClub} compact
+                distanceKm={(selectedClub as Club & { distanceKm?: number }).distanceKm} />
+              <button type="button" aria-label="Fermer" onClick={() => setSelectedClubId(null)}
+                className="absolute -top-3 -right-3 flex h-8 w-8 items-center justify-center rounded-pill bg-blanc shadow-md">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          )}
           {mobileMap && <Button variant="outline" className="absolute top-4 right-4 z-10 xl:hidden gap-2" onClick={() => setFiltersOpen(true)}>
             <SlidersHorizontal className="h-4 w-4" />Filtres
           </Button>}

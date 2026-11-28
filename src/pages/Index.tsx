@@ -1,6 +1,7 @@
 import { Layout } from '@/components/layout/Layout';
 import { PageTitle } from '@/components/PageTitle';
 import { HeroSection } from '@/components/home/HeroSection';
+import { HowItWorks } from '@/components/home/HowItWorks';
 import { PopularDisciplines } from '@/components/home/PopularDisciplines';
 import { FeaturedClubs } from '@/components/home/FeaturedClubs';
 import { StatsSection } from '@/components/home/StatsSection';
@@ -22,6 +23,7 @@ const Index = () => {
         }
       />
       <HeroSection />
+      <HowItWorks />
       <PopularDisciplines />
       <StatsSection />
       <FeaturedClubs />

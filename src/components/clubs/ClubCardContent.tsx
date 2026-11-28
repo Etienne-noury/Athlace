@@ -4,21 +4,41 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { useClubMediaUrl } from '@/hooks/useClubMediaUrl';
 import type { EnrichedClub } from '@/lib/api/enriched-clubs';
+import { sportCover } from '@/lib/photos';
+import { slugifyDiscipline } from '@/data/disciplines';
 
-/** Visuel d'une carte club : logo réel s'il existe, sinon icône du sport. */
+/**
+ * Visuel d'une carte club : 1re photo du club si elle existe, sinon photo d'illustration du sport
+ * (signalée comme telle). Le logo réel, s'il existe, s'affiche en pastille.
+ */
 export function ClubCardVisual({ club, className, children }: { club: EnrichedClub; className?: string; children?: React.ReactNode }) {
   const [broken, setBroken] = useState(false);
+  const [photoBroken, setPhotoBroken] = useState(false);
   const logoUrl = useClubMediaUrl(club.logoUrl ?? null);
+  const clubPhotoUrl = useClubMediaUrl(club.row?.photo_urls?.[0] ?? null);
   const logo = logoUrl && !broken ? logoUrl : null;
+  const clubPhoto = clubPhotoUrl && !photoBroken ? clubPhotoUrl : null;
+  const illustration = clubPhoto ? undefined : sportCover(club.discipline ? slugifyDiscipline(club.discipline) : null);
   return (
-    <div className={cn('relative', logo ? 'bg-card' : 'bg-creme', className)}>
-      <div className="absolute inset-0 flex items-center justify-center p-4">
-        {logo ? (
-          <img src={logo} onError={() => setBroken(true)} alt={`Logo de ${club.name}`} loading="lazy" className="max-w-full max-h-full object-contain" />
-        ) : (
+    <div className={cn('relative overflow-hidden bg-creme', className)}>
+      {clubPhoto ? (
+        <img src={clubPhoto} onError={() => setPhotoBroken(true)} alt={`Photo de ${club.name}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+      ) : illustration ? (
+        <>
+          <img src={illustration.src} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-bleu-athlace/50 to-transparent" />
+          <span className="absolute bottom-2 right-2 rounded-pill bg-nuit/50 px-2 py-0.5 text-[10px] text-creme">Illustration</span>
+        </>
+      ) : (
+        <div className="absolute inset-0 flex items-center justify-center">
           <span className="text-5xl opacity-50" aria-hidden>{club.icon}</span>
-        )}
-      </div>
+        </div>
+      )}
+      {logo && (
+        <div className="absolute bottom-2 left-2 h-12 w-12 rounded-xl bg-blanc p-1 shadow-sm">
+          <img src={logo} onError={() => setBroken(true)} alt={`Logo de ${club.name}`} loading="lazy" className="h-full w-full object-contain" />
+        </div>
+      )}
       {children}
     </div>
   );

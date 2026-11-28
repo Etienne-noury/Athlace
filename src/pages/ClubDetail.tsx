@@ -13,7 +13,10 @@ import { VenuesMap, type VenuePoint } from '@/components/clubs/VenuesMap';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ClubMiniMap } from '@/components/foot/ClubMiniMap';
-import { fetchEnrichedClubById } from '@/lib/api/enriched-clubs';
+import { fetchEnrichedClubById, fetchEnrichedClubs } from '@/lib/api/enriched-clubs';
+import { PhotoHero } from '@/components/ui/photo-hero';
+import { ClubPhotoCard } from '@/components/clubs/ClubPhotoCard';
+import { sportCover } from '@/lib/photos';
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/types';
 import { getDisciplineById } from '@/data/disciplines';
@@ -183,6 +186,18 @@ function ClubPhoto({ path, alt }: { path: string; alt: string }) {
   const src = useClubMediaUrl(path);
   if (!src) return <div className="aspect-square rounded-xl bg-creme" aria-hidden />;
   return <img src={src} alt={alt} loading="lazy" className="aspect-square w-full rounded-xl object-cover" />;
+}
+/** Photo du club en fond de bandeau (sous le dégradé). */
+function ClubCoverImage({ path }: { path: string }) {
+  const src = useClubMediaUrl(path);
+  if (!src) return null;
+  return <img src={src} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />;
+}
+function ClubGalleryTile({ path, alt, className }: { path: string; alt: string; className?: string }) {
+  const src = useClubMediaUrl(path);
+  return src
+    ? <img src={src} alt={alt} loading="lazy" className={cn('h-full w-full object-cover', className)} />
+    : <div className={cn('bg-creme', className)} aria-hidden />;
 }
 const PRACTICE_MODE: Record<string, string> = { loisir: 'Loisir', competition: 'Compétition', les_deux: 'Loisir et compétition' };
 
@@ -398,6 +413,14 @@ export default function ClubDetail() {
     enabled: !!cleanId,
   });
 
+  const { data: similarResult } = useQuery({
+    queryKey: ['club-similar', club?.id],
+    queryFn: () => fetchEnrichedClubs({ discipline: club!.row?.discipline ?? undefined, department: club!.departmentCode ?? undefined, limit: 5 }),
+    enabled: !!club?.row?.discipline && !!club?.departmentCode,
+    staleTime: 5 * 60 * 1000,
+  });
+  const similar = (similarResult?.clubs ?? []).filter((c) => c.id !== club?.id).slice(0, 4);
+
   const scheduleByDay = useMemo(() => {
     const groups = new Map<string, Schedule[]>();
     for (const s of schedules) {
@@ -487,107 +510,162 @@ export default function ClubDetail() {
   if (r?.structure_type) essentials.push({ label: 'Type de structure', value: r.structure_type });
 
   const cityLine = [club.city, r?.league].filter(Boolean).join(' · ');
+  const trial = r?.trial_sessions ?? 0;
+  const fee = r?.membership_fee ?? null;
+  const clubCover = has(r?.photo_urls) ? r!.photo_urls![0] : null;
+  const heroIllustration = clubCover ? undefined : sportCover(club.discipline);
+  const highlights: { icon: React.ElementType; label: string }[] = [];
+  if (trial > 0) highlights.push({ icon: Sparkles, label: `${trial} séance${trial > 1 ? 's' : ''} d’essai gratuite${trial > 1 ? 's' : ''}` });
+  if (r?.beginners_accepted) highlights.push({ icon: Users, label: 'Débutants bienvenus' });
+  if (r?.min_age != null) highlights.push({ icon: BadgeCheck, label: `Dès ${r.min_age} ans` });
   const updatedAt = formatDate(r?.scraped_at);
 
   return (
     <Layout>
-      {/* 1. En-tête */}
-      <section className="relative">
-        <div className="absolute inset-0 h-64 lg:h-80 bg-bleu-athlace" />
-        <div className="relative container mx-auto px-4 pt-8">
-          <Link to="/clubs/" className="inline-flex items-center gap-2 text-creme hover:text-creme mb-6">
-            <ChevronLeft className="w-5 h-5" /> Retour aux résultats
-          </Link>
+      {/* 1. En-tête : photo du club (ou illustration du sport) + dégradé bleu */}
+      <PhotoHero
+        photo={heroIllustration}
+        contentClassName="pt-6 pb-32 lg:pb-44"
+        caption={heroIllustration && !clubCover ? 'Photo d’illustration' : undefined}
+        background={clubCover ? <ClubCoverImage path={clubCover} /> : undefined}
+      >
+        <nav aria-label="Fil d’Ariane" className="relative flex flex-wrap items-center gap-2 text-sm text-creme/90 mb-8">
+          <Link to="/clubs/" className="inline-flex items-center gap-1 hover:text-creme"><ChevronLeft className="w-4 h-4" /> Clubs</Link>
+          {discipline && <><span aria-hidden>/</span><Link to={`/sports/${discipline.parentId ?? discipline.id}/`} className="hover:text-creme">{club.disciplineName}</Link></>}
+          {club.city && <><span aria-hidden>/</span><span>{club.city}</span></>}
+        </nav>
+      </PhotoHero>
 
-          <div className="bg-card rounded-2xl shadow-xl border border-border p-6 lg:p-8">
-            <div className="flex flex-col sm:flex-row gap-6">
-              <div className="w-24 h-24 lg:w-32 lg:h-32 rounded-2xl bg-creme flex items-center justify-center flex-shrink-0 overflow-hidden">
-                <ClubLogo value={r?.logo_url ?? null} clubName={club.name} icon={discipline?.icon || '🏆'} />
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-start gap-3 mb-3">
-                  {club.levelLabel && (
-                    <Badge>{club.levelLabel}</Badge>
-                  )}
-                  <Badge variant="secondary">{club.disciplineName}</Badge>
-                </div>
-
-                <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:justify-between sm:gap-4 mb-1">
-                  <h1 className="font-sans text-2xl lg:text-3xl font-black text-foreground break-words min-w-0">{club.name}</h1>
-                  <FavoriteButton clubId={club.id} withLabel className="flex-shrink-0" />
-                </div>
-                {r?.acronym && <p className="text-sm text-muted-foreground mb-3">{r.acronym}</p>}
-
-                {r?.claimed_by_club && (
-                  <div className="mb-3 flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-pill bg-secondary px-3 py-1 text-xs font-bold text-secondary-foreground">
-                      <BadgeCheck className="w-4 h-4" aria-hidden /> Fiche vérifiée par le club
-                    </span>
-                    {r.club_verified_at && (
-                      <span className="text-xs text-nuit/70">
-                        Mis à jour le {new Date(r.club_verified_at).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' })}
-                      </span>
-                    )}
-                  </div>
-                )}
-
-                {has(club.subDisciplines) && <div className="mb-3"><Pills items={club.subDisciplines} /></div>}
-
-                {cityLine && (
-                  <div className="flex items-center gap-1 text-muted-foreground">
-                    <MapPin className="w-4 h-4" aria-hidden /> <span>{cityLine}</span>
-                  </div>
-                )}
-              </div>
+      <div className="container mx-auto px-4 -mt-20 lg:-mt-24 relative">
+        <div className="bg-card rounded-3xl shadow-xl border border-border p-6 lg:p-8">
+          <div className="flex flex-col sm:flex-row gap-6">
+            <div className="w-24 h-24 lg:w-28 lg:h-28 rounded-2xl bg-creme flex items-center justify-center flex-shrink-0 overflow-hidden">
+              <ClubLogo value={r?.logo_url ?? null} clubName={club.name} icon={discipline?.icon || '🏆'} />
             </div>
 
-            {/* 2. Barre d'actions */}
-            {hasActions && (
-              <div className="mt-6 pt-6 border-t border-border flex flex-wrap items-center gap-3">
-                {registerUrl && (
-                  <Button asChild className="rounded-pill">
-                    <a href={registerUrl} target="_blank" rel="noopener noreferrer"><UserPlus className="w-4 h-4" /> S'inscrire</a>
-                  </Button>
+            <div className="flex-1 min-w-0">
+              <div className="flex flex-wrap items-start gap-2 mb-3">
+                {club.levelLabel && <Badge>{club.levelLabel}</Badge>}
+                <Badge variant="secondary">{club.disciplineName}</Badge>
+                {r?.claimed_by_club && (
+                  <span className="inline-flex items-center gap-1.5 rounded-pill bg-secondary px-3 py-1 text-xs font-bold text-secondary-foreground">
+                    <BadgeCheck className="w-4 h-4" aria-hidden /> Fiche vérifiée par le club
+                  </span>
                 )}
+              </div>
+
+              <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:justify-between sm:gap-4 mb-1">
+                <h1 className="font-sans text-3xl lg:text-4xl font-black text-foreground break-words min-w-0">{club.name}</h1>
+                <FavoriteButton clubId={club.id} withLabel className="flex-shrink-0" />
+              </div>
+              {r?.acronym && <p className="text-sm text-muted-foreground mb-2">{r.acronym}</p>}
+              {r?.claimed_by_club && r.club_verified_at && (
+                <p className="text-xs text-nuit/70 mb-2">
+                  Mis à jour le {new Date(r.club_verified_at).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' })}
+                </p>
+              )}
+              {cityLine && (
+                <div className="flex items-center gap-1 text-muted-foreground mb-3">
+                  <MapPin className="w-4 h-4" aria-hidden /> <span>{cityLine}</span>
+                </div>
+              )}
+              {has(club.subDisciplines) && <Pills items={club.subDisciplines} />}
+            </div>
+          </div>
+
+          {/* Points forts : uniquement des champs renseignés */}
+          {highlights.length > 0 && (
+            <ul className="mt-6 pt-6 border-t border-border grid gap-3 sm:grid-cols-3">
+              {highlights.map(({ icon: Icon, label }) => (
+                <li key={label} className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-creme text-primary"><Icon className="h-5 w-5" /></span>
+                  <span className="font-bold text-sm">{label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {/* Galerie : vraies photos du club seulement */}
+        {has(r?.photo_urls) && r!.photo_urls!.length >= 2 && (
+          <div className="mt-6 grid grid-cols-4 grid-rows-2 gap-2 h-56 sm:h-72 lg:h-96 overflow-hidden rounded-3xl">
+            {r!.photo_urls!.slice(0, 5).map((ph, i, arr) => (
+              <ClubGalleryTile
+                key={ph}
+                path={ph}
+                alt={`Photo ${i + 1} de ${club.name}`}
+                className={cn(
+                  i === 0 && (arr.length === 2 ? 'col-span-2 row-span-2' : 'col-span-2 row-span-2'),
+                  i > 0 && arr.length === 2 && 'col-span-2 row-span-2',
+                  i > 0 && arr.length === 3 && 'col-span-2',
+                  i > 0 && arr.length === 4 && (i === 1 ? 'col-span-2' : ''),
+                )}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="container mx-auto px-4 py-8">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+          {/* Carte latérale : essai, cotisation, contact (données réelles uniquement) */}
+          {(hasActions || trial > 0 || fee != null) && (
+            <aside className="lg:order-2 lg:sticky lg:top-24 rounded-3xl border border-border bg-card p-6 shadow-sm space-y-4">
+              {trial > 0 && (
+                <div>
+                  <p className="font-sans text-xl font-black">Séance d’essai</p>
+                  <p className="text-sm text-muted-foreground">
+                    {trial} séance{trial > 1 ? 's' : ''} d’essai gratuite{trial > 1 ? 's' : ''} proposée{trial > 1 ? 's' : ''} par le club.
+                  </p>
+                </div>
+              )}
+              {fee != null && fee > 0 && (
+                <p className="text-sm">Cotisation : <span className="font-black text-lg">{fee.toLocaleString('fr-FR')} €</span></p>
+              )}
+              {registerUrl && (
+                <Button asChild size="lg" className="w-full rounded-pill font-bold">
+                  <a href={registerUrl} target="_blank" rel="noopener noreferrer"><UserPlus className="w-4 h-4" /> S'inscrire</a>
+                </Button>
+              )}
+              {trial > 0 && !registerUrl && (
+                <Button size="lg" disabled className="w-full rounded-pill font-bold">Réserver un essai · Bientôt</Button>
+              )}
+              <div className="flex flex-col gap-2">
                 {websiteUrl && (
-                  <Button asChild variant="secondary" className="rounded-pill">
+                  <Button asChild variant="secondary" className="rounded-pill justify-start">
                     <a href={websiteUrl} target="_blank" rel="noopener noreferrer"><Globe className="w-4 h-4" /> Site web</a>
                   </Button>
                 )}
                 {contact?.email && (
-                  <Button asChild variant="secondary" className="rounded-pill">
+                  <Button asChild variant="secondary" className="rounded-pill justify-start">
                     <a href={`mailto:${contact.email}`}><Mail className="w-4 h-4" /> Email</a>
                   </Button>
                 )}
                 {contact?.phone && (
-                  <Button asChild variant="secondary" className="rounded-pill">
+                  <Button asChild variant="secondary" className="rounded-pill justify-start">
                     <a href={`tel:${contact.phone.replace(/\s/g, '')}`}><Phone className="w-4 h-4" /> {contact.phone}</a>
                   </Button>
                 )}
                 {directionsUrl && (
-                  <Button asChild variant="secondary" className="rounded-pill">
+                  <Button asChild variant="secondary" className="rounded-pill justify-start">
                     <a href={directionsUrl} target="_blank" rel="noopener noreferrer"><Navigation className="w-4 h-4" /> Itinéraire</a>
                   </Button>
                 )}
-                {socials.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
-                    {socials.map(({ url, icon: Icon, label }) => (
-                      <a key={label} href={url!} target="_blank" rel="noopener noreferrer" aria-label={label}
-                        className="w-10 h-10 rounded-pill bg-creme text-bleu-athlace flex items-center justify-center hover:opacity-80">
-                        <Icon className="w-4 h-4" />
-                      </a>
-                    ))}
-                  </div>
-                )}
               </div>
-            )}
-          </div>
-        </div>
-      </section>
+              {socials.length > 0 && (
+                <div className="flex flex-wrap gap-2 pt-2 border-t border-border">
+                  {socials.map(({ url, icon: Icon, label }) => (
+                    <a key={label} href={url!} target="_blank" rel="noopener noreferrer" aria-label={label}
+                      className="w-10 h-10 rounded-pill bg-creme text-bleu-athlace flex items-center justify-center hover:opacity-80">
+                      <Icon className="w-4 h-4" />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </aside>
+          )}
 
-      <div className="container mx-auto px-4 py-8">
-        <div className="max-w-3xl mx-auto space-y-6">
+        <div className="lg:order-1 min-w-0 space-y-6">
           {/* 3. L'essentiel */}
           {(essentials.length > 0 || !!r?.kit_image_url) && (
             <Section icon={Users} title="L'essentiel">
@@ -759,6 +837,17 @@ export default function ClubDetail() {
             </footer>
           )}
         </div>
+        </div>
+
+        {/* Clubs similaires près de chez toi */}
+        {similar.length > 0 && (
+          <section className="pt-12">
+            <h2 className="font-sans text-2xl lg:text-3xl font-black mb-6">Clubs similaires près de toi</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+              {similar.map((c) => <ClubPhotoCard key={c.id} club={c} />)}
+            </div>
+          </section>
+        )}
       </div>
     </Layout>
   );

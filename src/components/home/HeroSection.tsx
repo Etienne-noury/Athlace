@@ -1,18 +1,40 @@
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
-import { useAvailableDisciplines, formatClubCount } from '@/hooks/useAvailableDisciplines';
-import { useNavigate, Link } from 'react-router-dom';
-import { ChevronDown, Map } from 'lucide-react';
+import { useAvailableDisciplines } from '@/hooks/useAvailableDisciplines';
+import { sportCover } from '@/lib/photos';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { SearchAutocomplete } from '@/components/search/SearchAutocomplete';
 import { DisciplineFilter } from '@/components/filters/DisciplineFilter';
-import { getParentDisciplines } from '@/data/disciplines';
-import { useSiteStats } from '@/hooks/useSiteStats';
-import { formatCount, formatExact } from '@/lib/format-stats';
+import { getParentDisciplines, getPopularDisciplines } from '@/data/disciplines';
+
+type HeroPhoto = { id: string; name: string; photo?: { src: string } };
+
+function PhotoRow({ items, reverse }: { items: HeroPhoto[]; reverse?: boolean }) {
+  return (
+    <div className={cn('flex h-full w-max gap-3 athlace-marquee', reverse && 'athlace-marquee--reverse')}>
+      {[...items, ...items].map((d, i) => (
+        <div key={`${d.id}-${i}`} className="relative h-full w-[46vw] sm:w-[34vw] lg:w-[22vw] shrink-0 overflow-hidden rounded-2xl">
+          <img src={d.photo!.src} alt="" loading={i < 4 ? 'eager' : 'lazy'} className="h-full w-full object-cover" />
+          <span className="absolute bottom-3 left-3 rounded-pill bg-nuit/50 px-3 py-1 text-xs font-bold text-creme backdrop-blur-sm">
+            {d.name}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Sports illustrés dans le carrousel (liste fixe, indépendante des clubs publiés : ce sont des photos d'ambiance).
+const HERO_PHOTOS: HeroPhoto[] = getPopularDisciplines(24)
+  .map((d) => ({ id: d.id, name: d.name, photo: sportCover(d.id) }))
+  .filter((d) => d.photo)
+  .slice(0, 16);
+const ROW_A = HERO_PHOTOS.filter((_, i) => i % 2 === 0);
+const ROW_B = HERO_PHOTOS.filter((_, i) => i % 2 === 1);
 
 export function HeroSection() {
   const navigate = useNavigate();
-  const { stats, isReady } = useSiteStats();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDiscipline, setSelectedDiscipline] = useState('all');
   const [selectedSub, setSelectedSub] = useState('all');
@@ -42,46 +64,24 @@ export function HeroSection() {
 
 
   return (
-    <section className="relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-bleu-athlace" />
+    <section className="relative overflow-hidden bg-bleu-athlace">
+      {/* Carrousel de photos en continu */}
+      <div aria-hidden="true" className="absolute inset-0 flex flex-col gap-3 py-3">
+        <div className="h-1/2 min-h-0"><PhotoRow items={ROW_A} /></div>
+        <div className="h-1/2 min-h-0"><PhotoRow items={ROW_B} reverse /></div>
+      </div>
+      {/* Dégradé bleu par-dessus */}
+      <div className="absolute inset-0 bg-gradient-to-b from-bleu-athlace/80 via-bleu-athlace/65 to-bleu-athlace/50" />
 
-      {/* Filigrane décoratif - grand A, bas droite */}
-      <img
-        src="/brand/motif-A-filigrane.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[110%] w-auto max-w-none opacity-[0.28] select-none"
-      />
-
-      <div className="hero-compact relative container mx-auto px-4 py-16 lg:py-24">
-
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-pill bg-glass backdrop-blur-sm border border-glass-border mb-6 animate-fade-up">
-            <span className="text-sm font-bold text-creme">
-              🇫🇷 {isReady && avail.isReady ? (stats.clubs > 0 ? `${formatCount(stats.clubs)} clubs · ${formatExact(avail.availableSportCount)} sports` : 'Annuaire des clubs bientôt disponible') : 'Clubs sportifs référencés en France'}
-            </span>
-          </div>
-
-          {/* Title */}
-          <h1 className="font-sans text-heading-1 md:text-display font-black text-creme mb-6 animate-fade-up" style={{ animationDelay: '0.1s' }}>
-            Trouvez{' '}
-            <span className="text-lime">
-              LE
-            </span>{' '}
-            club sportif qui vous correspond
+      <div className="hero-compact relative container mx-auto px-4 py-20 lg:py-32 min-h-[560px] lg:min-h-[640px] flex items-center">
+        <div className="w-full max-w-4xl mx-auto text-center">
+          <h1 className="font-sans text-heading-1 md:text-display font-black text-creme mb-8 animate-fade-up">
+            Trouve ton club en 2&nbsp;minutes
           </h1>
 
-          <p className="text-lg md:text-xl text-creme mb-10 max-w-2xl mx-auto animate-fade-up" style={{ animationDelay: '0.2s' }}>
-            Tous les clubs des fédérations sportives agréées, réunis au même endroit. Découvrez, comparez et bientôt inscrivez-vous en ligne.
-          </p>
-
-          {/* Search Form */}
-          <form onSubmit={handleSearch} className="relative z-20 animate-fade-up" style={{ animationDelay: '0.3s' }}>
-            <div className="bg-blanc rounded-2xl p-3 shadow-sm">
+          <form onSubmit={handleSearch} className="relative z-20 animate-fade-up" style={{ animationDelay: '0.1s' }}>
+            <div className="bg-blanc rounded-2xl p-3 shadow-lg">
               <div className="flex flex-col lg:flex-row gap-3">
-                {/* Search Input */}
                 <SearchAutocomplete
                   onLocate={() => { setSearchQuery(''); setAroundMe(true); }}
                   aroundActive={aroundMe}
@@ -90,11 +90,9 @@ export function HeroSection() {
                   value={searchQuery}
                   onChange={(value) => { setSearchQuery(value); if (value.trim()) setAroundMe(false); }}
                   onPickSport={(id) => { setSelectedDiscipline(id); setSelectedSub('all'); }}
-                  placeholder="Ville, sport ou club…"
+                  placeholder="Ta ville, ton sport ou un club…"
                   inputClassName="pl-12 h-14 text-base border-0 bg-muted focus-visible:ring-primary"
                 />
-
-                {/* Discipline Filter (sport + sous-discipline) */}
                 <DisciplineFilter
                   sport={selectedDiscipline}
                   sub={selectedSub}
@@ -107,8 +105,6 @@ export function HeroSection() {
                   triggerClassName="h-14 w-full lg:w-64 border-0 bg-muted"
                   contentClassName="z-[2000]"
                 />
-
-                {/* Search Button */}
                 <Button type="submit" size="lg" className="h-14 px-8 text-lg font-bold">
                   Rechercher
                 </Button>
@@ -116,19 +112,8 @@ export function HeroSection() {
             </div>
           </form>
 
-          {/* Map CTA Button */}
-          <div className="mt-6 animate-fade-up" style={{ animationDelay: '0.35s' }}>
-            <Button asChild variant="outline" size="lg" className="gap-2 bg-glass border-glass-border text-creme hover:bg-glass hover:text-creme">
-              <Link to="/clubs/">
-                <Map className="w-5 h-5" />
-                Voir tous les clubs sur la carte
-              </Link>
-            </Button>
-          </div>
-
-          {/* Quick Links */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 animate-fade-up" style={{ animationDelay: '0.4s' }}>
-            <span className="text-creme text-sm">Populaires :</span>
+          {/* Suggestions */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 animate-fade-up" style={{ animationDelay: '0.2s' }}>
             {popularSports.map((d) => {
               const ok = avail.isSportAvailable(d.id);
               return (
@@ -138,26 +123,16 @@ export function HeroSection() {
                   disabled={!ok}
                   onClick={() => ok && navigate(`/clubs/?discipline=${d.id}`)}
                   className={cn(
-                    'px-3 py-1.5 rounded-pill bg-glass text-creme text-sm hover:bg-glass transition-colors',
+                    'px-3 py-1.5 rounded-pill bg-nuit/40 backdrop-blur-sm text-creme text-sm font-bold hover:bg-nuit/60 transition-colors',
                     !ok && 'opacity-50 cursor-not-allowed',
                   )}
                 >
                   {d.icon} {d.name}
-                  {avail.isReady && (
-                    <span className="ml-1 opacity-80">
-                      · {ok ? formatClubCount(avail.sportCount(d.id)) : 'Bientôt'}
-                    </span>
-                  )}
+                  {avail.isReady && !ok && <span className="ml-1 opacity-80">· Bientôt</span>}
                 </button>
               );
             })}
-
           </div>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce hidden lg:block">
-          <ChevronDown className="w-6 h-6 text-creme" />
         </div>
       </div>
     </section>
