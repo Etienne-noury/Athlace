@@ -22,6 +22,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           favorite_club_news?: boolean
           new_club_city?: boolean
@@ -47,6 +48,7 @@ export type Database = {
           region: string | null
           search: string
         }
+        ComputedFields: never
         Insert: {
           city: string
           clubs: number
@@ -78,6 +80,7 @@ export type Database = {
           updated_at: string
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           club_id: string
           club_value?: string | null
@@ -130,6 +133,7 @@ export type Database = {
           notes: string | null
           period: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           club_id: string
@@ -182,6 +186,7 @@ export type Database = {
           title: string | null
           venue_name: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           club_id: string
@@ -235,6 +240,7 @@ export type Database = {
           updated_at: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           club_id: string
           id?: string
@@ -275,13 +281,14 @@ export type Database = {
           created_at: string
           current_step: number
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           role: string | null
           status: string
           submitted_at: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           affiliation_match?: boolean
@@ -290,7 +297,7 @@ export type Database = {
           created_at?: string
           current_step?: number
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           role?: string | null
           status?: string
           submitted_at?: string | null
@@ -305,7 +312,7 @@ export type Database = {
           created_at?: string
           current_step?: number
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           role?: string | null
           status?: string
           submitted_at?: string | null
@@ -346,6 +353,7 @@ export type Database = {
           name: string | null
           postal_code: string | null
         }
+        ComputedFields: never
         Insert: {
           accessibility?: string[] | null
           address?: string | null
@@ -408,6 +416,7 @@ export type Database = {
           phone: string | null
           sport: string | null
         }
+        ComputedFields: never
         Insert: {
           club_name: string
           club_role?: string | null
@@ -540,6 +549,7 @@ export type Database = {
           website: string | null
           youtube_url: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_aids?: string[] | null
           access_conditions?: string[] | null
@@ -776,6 +786,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -843,6 +854,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           acces_libre?: boolean | null
           activites?: string | null
@@ -901,6 +913,7 @@ export type Database = {
           start_date: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city: string
@@ -950,6 +963,7 @@ export type Database = {
           postal_code: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           city_code: string
           city_name: string
@@ -975,6 +989,7 @@ export type Database = {
           sport_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -996,6 +1011,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           club_id: string
           created_at?: string
@@ -1018,6 +1034,7 @@ export type Database = {
           note: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           authorized?: boolean
           authorized_at?: string | null
@@ -1044,6 +1061,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           block_reason?: string | null
           last_scraped_on?: string | null
@@ -1074,6 +1092,7 @@ export type Database = {
           site_web: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           categorie: string
           id?: string
@@ -1104,6 +1123,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           city?: string | null
@@ -1136,6 +1156,7 @@ export type Database = {
           sort: number
           type: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           federation_code?: string | null
@@ -1162,17 +1183,18 @@ export type Database = {
       }
       stats_cache: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           key: string
           refreshed_at: string
         }
+        ComputedFields: never
         Insert: {
-          data: Json
+          data: NonNullable<Json>
           key: string
           refreshed_at?: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           key?: string
           refreshed_at?: string
         }
@@ -1184,6 +1206,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: string
@@ -1221,6 +1244,7 @@ export type Database = {
           updated_at: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -1370,6 +1394,7 @@ export type Database = {
           website: string | null
           youtube_url: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_aids?: string[] | null
           access_conditions?: string[] | null
@@ -1583,7 +1608,7 @@ export type Database = {
         Returns: undefined
       }
       admin_scraping_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           clubs: number
           discipline: string
@@ -1594,7 +1619,7 @@ export type Database = {
       }
       approve_submission: { Args: { submission_id: string }; Returns: string }
       available_disciplines: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           clubs: number
           discipline: string
@@ -1621,7 +1646,7 @@ export type Database = {
       }
       enrich_from_es: { Args: { batch_size?: number }; Returns: Json }
       federation_club_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           clubs: number
           discipline: string
@@ -1638,16 +1663,16 @@ export type Database = {
       }
       get_club_for_claim: { Args: { p_club_id: string }; Returns: Json }
       get_clubs_columns: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           column_name: string
           data_type: string
           udt_name: string
         }[]
       }
-      home_stats: { Args: never; Returns: Json }
+      home_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       is_published_club_media: { Args: { p_name: string }; Returns: boolean }
-      location_stats: { Args: never; Returns: Json }
+      location_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       map_club_clusters: {
         Args: {
           p_disciplines?: string[]
@@ -1666,9 +1691,18 @@ export type Database = {
           lng: number
         }[]
       }
-      published_federations: { Args: never; Returns: string[] }
-      refresh_location_index: { Args: never; Returns: undefined }
-      refresh_stats_cache: { Args: never; Returns: undefined }
+      published_federations: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      refresh_location_index: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      refresh_stats_cache: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       reject_submission: {
         Args: { note: string; submission_id: string }
         Returns: undefined
@@ -1694,7 +1728,7 @@ export type Database = {
           postal_code: string
         }[]
       }
-      site_stats: { Args: never; Returns: Json }
+      site_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       submission_payload_to_club: {
         Args: { p: Json; p_accessibility: string[]; p_discipline: string }
         Returns: Json
