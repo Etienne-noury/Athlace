@@ -21,7 +21,7 @@ Le navigateur ne détient jamais de secret : il parle à Supabase avec la clé p
 | --- | --- | --- |
 | `clubs` (table) | non, via la vue `clubs_public` (sans e-mail ni téléphone, seulement les clubs des fédérations autorisées) | admin / fonctions serveur |
 | `federation_publication` (accord écrit de chaque fédération, onglet admin « Scraping ») | non | admin |
-| `get_club_contact(id)` | oui, un club à la fois | - |
+| `get_club_contact(id)` | comptes inscrits seulement, un club à la fois (sans compte : ligne vide si le club a un contact) | - |
 | `club_venues`, `club_schedules`, `club_prices`, `club_sport_answers` | lecture, seulement pour les clubs visibles dans `clubs_public` | admin |
 | `club_field_status` (valeur fédération / valeur club, écran admin « Conflits ») | non (depuis `0047`) | admin |
 | `search_clubs_for_claim(q)`, `get_club_for_claim(id)` (revendication d'une fiche) | sessions connectées seulement (y compris la session anonyme du questionnaire `/fiche-club/`, migration `0046`) ; fiche sans contact | - |
@@ -51,7 +51,7 @@ Le rôle admin est vérifié côté serveur par `private.has_role(uid, 'admin')`
 ## Parcours clés
 
 1. **Recherche / carte** : `src/lib/api/*` appelle `clubs_public` et les RPC `clubs_near`, `map_club_clusters`, `available_disciplines`.
-2. **Fiche club** : `src/pages/ClubDetail.tsx` lit `clubs_public`, puis `get_club_contact` pour le contact. Les liens externes passent par `safeExternalUrl`.
+2. **Fiche club** : `src/pages/ClubDetail.tsx` lit `clubs_public`, puis `get_club_contact` pour le contact (réservé aux comptes inscrits ; sinon la fiche invite à s'inscrire). Les liens externes passent par `safeExternalUrl`.
 3. **Mon club** : `src/pages/MyClub.tsx` + `src/lib/club-form.ts` écrivent un brouillon dans `club_submissions` ; un admin valide dans `/admin` (`ClubSubmissionsAdmin`), ce qui copie les données dans `clubs` via `approve_submission`.
 4. **Imports** : les fonctions edge `import-*`, `geocode-clubs`, `enrich-from-es`, `suggest-federation` sont réservées aux admins.
 

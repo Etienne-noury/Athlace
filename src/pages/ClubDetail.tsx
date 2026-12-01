@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   MapPin, Phone, Globe, Star, Clock, ChevronLeft, CreditCard, Loader2, Info,
@@ -380,6 +380,7 @@ function ValidatedSections({ row: r, clubId }: { row: NonNullable<Awaited<Return
 
 export default function ClubDetail() {
   const { id } = useParams();
+  const location = useLocation();
   const cleanId = id?.startsWith('fed:') ? id.slice(4) : id;
 
   const { data: club, isLoading } = useQuery({
@@ -486,7 +487,10 @@ export default function ClubDetail() {
     ...(Array.isArray(r?.other_links) ? (r!.other_links as { network?: string; url?: string }[]) : [])
       .map((l) => ({ url: l.url, icon: Link2, label: l.network || 'Lien' })),
   ].map((s) => ({ ...s, url: safeExternalUrl(s.url) })).filter((s) => !!s.url);
-  const hasActions = registerUrl || websiteUrl || contact?.email || contact?.phone || socials.length > 0 || !!directionsUrl;
+  // Contacts réservés aux comptes inscrits (anti-spam) : sans compte, get_club_contact renvoie
+  // une ligne vide quand le club a un contact, et on invite à s'inscrire pour le voir.
+  const contactLocked = !!contact && !contact.email && !contact.phone;
+  const hasActions = registerUrl || websiteUrl || contact?.email || contact?.phone || contactLocked || socials.length > 0 || !!directionsUrl;
 
   const total = r?.licensees_total ?? null;
   const pct = (n: number | null | undefined) => (total && n != null ? Math.round((n / total) * 100) : null);
@@ -645,6 +649,14 @@ export default function ClubDetail() {
                   <Button asChild variant="secondary" className="rounded-pill justify-start">
                     <a href={`tel:${contact.phone.replace(/\s/g, '')}`}><Phone className="w-4 h-4" /> {contact.phone}</a>
                   </Button>
+                )}
+                {contactLocked && (
+                  <div className="rounded-2xl bg-creme p-3 text-sm space-y-2">
+                    <p>Inscris-toi pour voir l’e-mail et le téléphone du club. C’est gratuit et ça prend une minute.</p>
+                    <Button asChild variant="secondary" className="w-full rounded-pill justify-start">
+                      <Link to="/compte/connexion/" state={{ from: location.pathname }}><Mail className="w-4 h-4" /> Voir le contact</Link>
+                    </Button>
+                  </div>
                 )}
                 {directionsUrl && (
                   <Button asChild variant="secondary" className="rounded-pill justify-start">

@@ -26,7 +26,7 @@ import { Step5 } from './my-club/Step5Summary';
 
 async function loadClubPrefill(clubId: string) {
   // get_club_for_claim lit la fiche même quand la fédération n'a pas encore donné son accord (phase de test),
-  // sans email ni téléphone ; ceux-ci ne sont préremplis que si la fiche est publiée (get_club_contact).
+  // sans email ni téléphone ; ceux-ci ne sont préremplis que si la fiche est publiée et le compte inscrit (get_club_contact).
   const [res, contact] = await Promise.all([
     supabase.rpc('get_club_for_claim', { p_club_id: clubId }),
     supabase.rpc('get_club_contact', { p_club_id: clubId }),
