@@ -63,7 +63,7 @@ Les variables nécessaires sont dans `.env` (URL et clé publique Supabase, clé
 
 ## Sécurité, en bref
 
-- Les données publiques sont lues via la vue `clubs_public` ; e-mail et téléphone des clubs ne sont accessibles qu'un par un via la fonction `get_club_contact`.
+- Les données publiques sont lues via la vue `clubs_public` ; e-mail et téléphone des clubs ne sont accessibles qu'aux comptes inscrits, un club à la fois, via la fonction `get_club_contact`.
 - Les écritures sensibles passent par des fonctions SQL ou edge qui vérifient le rôle `admin` côté serveur. Les protections de routes côté navigateur (`RequireAuth`, `RequireAdmin`) ne servent qu'à l'affichage.
 - Un visiteur non connecté n'a aucun droit d'écriture en base ; les formulaires publics passent par une fonction edge qui valide et limite les envois.
 - Supprimer son compte efface toutes ses données (fonction `delete-account` + cascade en base).
