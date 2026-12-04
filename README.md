@@ -33,11 +33,10 @@ Presque tous sont imposés par les outils, qui vont les chercher à cet endroit 
 | --- | --- |
 | `package.json`, `package-lock.json` | Dépendances npm et scripts (`dev`, `build`, `lint`, `test`). Le lockfile fige les versions exactes. |
 | `index.html` | Page HTML d'entrée chargée par Vite ; le code démarre dans `src/main.tsx`. |
-| `vite.config.ts` | Configuration du serveur de développement et du build (alias `@/` vers `src/`, plugins Lovable). |
-| `vitest.config.ts` | Configuration des tests (environnement navigateur simulé, fichiers dans `src/test/`). |
+| `vite.config.ts` | Configuration unique : serveur de développement, build (alias `@/` vers `src/`, plugins Lovable), traitement du CSS (Tailwind, préfixes) et tests Vitest (environnement navigateur simulé, fichiers dans `src/test/`). |
 | `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json` | TypeScript : réglages communs, code du site, fichiers de configuration. |
 | `eslint.config.js` | Règles de qualité du code (`npm run lint`). |
-| `tailwind.config.ts`, `postcss.config.js` | Tailwind CSS : couleurs et polices de la charte, traitement du CSS. |
+| `tailwind.config.ts` | Tailwind CSS : couleurs et polices de la charte. |
 | `components.json` | Réglages du générateur de composants shadcn/ui (`src/components/ui/`). |
 | `drizzle.config.ts` | Outil de migrations SQL : lit `drizzle/schema.ts`, écrit dans `drizzle/migrations/`. |
 | `.env`, `.env.example` | Clés publiques Supabase et Google Maps (voir plus bas) ; `.env.example` liste les variables attendues. |
