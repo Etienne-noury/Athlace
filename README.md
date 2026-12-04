@@ -67,3 +67,5 @@ Les variables nécessaires sont dans `.env` (URL et clé publique Supabase, clé
 - Un visiteur non connecté n'a aucun droit d'écriture en base ; les formulaires publics passent par une fonction edge qui valide et limite les envois.
 - Supprimer son compte efface toutes ses données (fonction `delete-account` + cascade en base).
 - Tout lien externe affiché sur le site passe par `safeExternalUrl` (`src/lib/safe-url.ts`).
+- Aucune donnée venant de la base n'est insérée comme HTML brut : textes affichés par React ou, pour les popups de carte Leaflet, via des éléments DOM et `textContent`.
+- Tests de sécurité permanents dans `src/test/security/` (lancés avec `npm test`) : ils échouent si un motif dangereux réapparaît (HTML brut construit avec des données, `innerHTML`, `dangerouslySetInnerHTML` hors liste blanche).
