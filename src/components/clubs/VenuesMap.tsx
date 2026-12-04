@@ -27,7 +27,10 @@ export function VenuesMap({ points }: { points: VenuePoint[] }) {
     }).addTo(map);
     const markers = points.map((p) => {
       const m = L.marker([p.lat, p.lng]).addTo(map);
-      m.bindPopup(p.label);
+      // textContent : le nom du lieu vient de la base, jamais interprété comme du HTML (XSS).
+      const label = document.createElement('span');
+      label.textContent = p.label;
+      m.bindPopup(label);
       return m;
     });
     if (points.length === 1) map.setView([points[0].lat, points[0].lng], 14);

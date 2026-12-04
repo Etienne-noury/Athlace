@@ -33,11 +33,10 @@ Presque tous sont imposés par les outils, qui vont les chercher à cet endroit 
 | --- | --- |
 | `package.json`, `package-lock.json` | Dépendances npm et scripts (`dev`, `build`, `lint`, `test`). Le lockfile fige les versions exactes. |
 | `index.html` | Page HTML d'entrée chargée par Vite ; le code démarre dans `src/main.tsx`. |
-| `vite.config.ts` | Configuration du serveur de développement et du build (alias `@/` vers `src/`, plugins Lovable). |
-| `vitest.config.ts` | Configuration des tests (environnement navigateur simulé, fichiers dans `src/test/`). |
+| `vite.config.ts` | Configuration unique : serveur de développement, build (alias `@/` vers `src/`, plugins Lovable), traitement du CSS (Tailwind, préfixes) et tests Vitest (environnement navigateur simulé, fichiers dans `src/test/`). |
 | `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json` | TypeScript : réglages communs, code du site, fichiers de configuration. |
 | `eslint.config.js` | Règles de qualité du code (`npm run lint`). |
-| `tailwind.config.ts`, `postcss.config.js` | Tailwind CSS : couleurs et polices de la charte, traitement du CSS. |
+| `tailwind.config.ts` | Tailwind CSS : couleurs et polices de la charte. |
 | `components.json` | Réglages du générateur de composants shadcn/ui (`src/components/ui/`). |
 | `drizzle.config.ts` | Outil de migrations SQL : lit `drizzle/schema.ts`, écrit dans `drizzle/migrations/`. |
 | `.env`, `.env.example` | Clés publiques Supabase et Google Maps (voir plus bas) ; `.env.example` liste les variables attendues. |
@@ -68,3 +67,5 @@ Les variables nécessaires sont dans `.env` (URL et clé publique Supabase, clé
 - Un visiteur non connecté n'a aucun droit d'écriture en base ; les formulaires publics passent par une fonction edge qui valide et limite les envois.
 - Supprimer son compte efface toutes ses données (fonction `delete-account` + cascade en base).
 - Tout lien externe affiché sur le site passe par `safeExternalUrl` (`src/lib/safe-url.ts`).
+- Aucune donnée venant de la base n'est insérée comme HTML brut : textes affichés par React ou, pour les popups de carte Leaflet, via des éléments DOM et `textContent`.
+- Tests de sécurité permanents dans `src/test/security/` (lancés avec `npm test`) : ils échouent si un motif dangereux réapparaît (HTML brut construit avec des données, `innerHTML`, `dangerouslySetInnerHTML` hors liste blanche).
