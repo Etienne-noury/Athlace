@@ -349,11 +349,11 @@ export function FranceMap({
       const baseSize = count < 10 ? 40 : count < 100 ? 52 : count < 1000 ? 64 : 76;
       const size = isSmallScreen ? Math.round(baseSize * 0.75) : baseSize;
       const tier = count < 10 ? "sm" : count < 100 ? "md" : "lg";
-      const label = count >= 1000 ? `${Math.round(count / 100) / 10}k` : String(count);
+      const countLabel = count >= 1000 ? `${Math.round(count / 100) / 10}k` : String(count);
 
       const marker = L.marker([cell.lat, cell.lng], {
         icon: L.divIcon({
-          html: `<span aria-label="${count} clubs dans cette zone">${label}</span>`,
+          html: `<span aria-label="${count} clubs dans cette zone">${countLabel}</span>`,
           className: `athlace-cluster athlace-cluster--${tier}`,
           iconSize: L.point(size, size),
         }),
@@ -404,7 +404,7 @@ export function FranceMap({
       group.forEach((club) => {
         const li = document.createElement("li");
         const a = document.createElement("a");
-        a.href = `/club/${club.id}`;
+        a.href = `/club/${encodeURIComponent(club.id)}`;
         a.textContent = `${club.name} · ${club.disciplineName}`;
         a.style.cssText = "display:block; padding:4px 0; color:hsl(var(--primary));";
         if (searchMode && onClubClick) {
@@ -437,21 +437,33 @@ export function FranceMap({
         return;
       }
 
-      const popupHtml = `
-        <div style="min-width:220px">
-          <div style="margin-bottom:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <span style="font-size:20px">${icon}</span>
-            <span style="font-size:12px; padding:2px 8px; border-radius:999px; background: hsl(var(--muted)); color: hsl(var(--muted-foreground));">${disciplineName}</span>
-          </div>
-          <div style="font-weight:600; color:hsl(var(--foreground)); margin-bottom:4px;">${club.name}</div>
-          <div style="font-size:12px; color:hsl(var(--muted-foreground)); margin-bottom:10px;">${club.city}, ${club.region}</div>
-          <a href="/club/${club.id}" style="display:block; text-align:center; text-decoration:none; padding:8px 10px; border-radius:8px; background:hsl(var(--primary)); color:hsl(var(--primary-foreground)); font-weight:600;">
-            Voir le club
-          </a>
-        </div>
-      `;
+      // Popup construite en éléments DOM avec textContent : le nom, la ville et la discipline
+      // viennent de la base (imports fédérations, fiches proposées) et ne doivent jamais être
+      // interprétés comme du HTML (risque de script injecté, XSS).
+      const popup = document.createElement("div");
+      popup.style.minWidth = "220px";
+      const tags = document.createElement("div");
+      tags.style.cssText = "margin-bottom:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;";
+      const iconEl = document.createElement("span");
+      iconEl.style.fontSize = "20px";
+      iconEl.textContent = icon;
+      const disciplineEl = document.createElement("span");
+      disciplineEl.style.cssText = "font-size:12px; padding:2px 8px; border-radius:999px; background: hsl(var(--muted)); color: hsl(var(--muted-foreground));";
+      disciplineEl.textContent = disciplineName;
+      tags.append(iconEl, disciplineEl);
+      const nameEl = document.createElement("div");
+      nameEl.style.cssText = "font-weight:600; color:hsl(var(--foreground)); margin-bottom:4px;";
+      nameEl.textContent = club.name;
+      const placeEl = document.createElement("div");
+      placeEl.style.cssText = "font-size:12px; color:hsl(var(--muted-foreground)); margin-bottom:10px;";
+      placeEl.textContent = `${club.city}, ${club.region}`;
+      const link = document.createElement("a");
+      link.href = `/club/${encodeURIComponent(club.id)}`;
+      link.style.cssText = "display:block; text-align:center; text-decoration:none; padding:8px 10px; border-radius:8px; background:hsl(var(--primary)); color:hsl(var(--primary-foreground)); font-weight:600;";
+      link.textContent = "Voir le club";
+      popup.append(tags, nameEl, placeEl, link);
 
-      marker.bindPopup(popupHtml, { closeButton: true });
+      marker.bindPopup(popup, { closeButton: true });
       marker.addTo(layer);
     });
   }, [displayedClubs, clusterMode, clubs, searchMode, onClubClick]);
