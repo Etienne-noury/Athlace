@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { cn } from '@/lib/utils';
 import { Facebook, Twitter, Instagram, Youtube, Linkedin, Mail } from 'lucide-react';
 import { SoonBadge } from '@/components/ui/SoonBadge';
 
@@ -35,15 +36,17 @@ const socialLinks = [
 ];
 
 export function Footer() {
+  // Espace club : pied de page nuit (le filigrane « A » de la charte ne va que sur le bleu).
+  const isClubSpace = useLocation().pathname.startsWith('/pour-les-clubs');
   return (
-    <footer className="relative overflow-hidden bg-bleu-athlace text-creme mt-auto">
+    <footer className={cn('relative overflow-hidden text-creme mt-auto', isClubSpace ? 'bg-nuit border-t border-creme/10' : 'bg-bleu-athlace')}>
       {/* Filigrane décoratif - grand A, bas droite */}
-      <img
+      {!isClubSpace && <img
         src="/brand/motif-A-filigrane.png"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 right-0 h-[120%] w-auto opacity-[0.28] select-none"
-      />
+      />}
       <div className="relative container mx-auto px-4 py-12 lg:py-16">
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">

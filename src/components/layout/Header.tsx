@@ -209,6 +209,11 @@ export function Header() {
   };
 
   const solid = !isHome || scrolled || hovered || isMenuOpen || !!activeMega;
+  // Espace club : identité sombre (nuit + lime) ; l'en-tête reste nuit, texte crème.
+  const isClubSpace = location.pathname.startsWith('/pour-les-clubs');
+  // Menu mobile ouvert : fond crème partout (son contenu est prévu pour un fond clair).
+  const dark = isClubSpace && !isMenuOpen;
+  const light = solid && !dark;
 
   return (
     <header
@@ -217,7 +222,7 @@ export function Header() {
       onMouseLeave={() => setHovered(false)}
       className={cn(
         'group/header sticky top-0 z-50 border-b transition-colors duration-300',
-        solid ? 'bg-creme border-border text-nuit' : 'bg-transparent border-transparent text-creme',
+        dark ? 'bg-nuit border-creme/10 text-creme' : solid ? 'bg-creme border-border text-nuit' : 'bg-transparent border-transparent text-creme',
       )}
     >
       <div className="container mx-auto px-4">
@@ -234,13 +239,13 @@ export function Header() {
               {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
             <Link to="/" className="hidden shrink-0 lg:block" aria-label="Athlace, accueil">
-              <img src={solid ? '/logos/wordmark-bleu.png' : '/logos/wordmark-creme.png'} alt="Athlace" className="h-8 xl:h-9 w-auto object-contain" />
+              <img src={light ? '/logos/wordmark-bleu.png' : '/logos/wordmark-creme.png'} alt="Athlace" className="h-8 xl:h-9 w-auto object-contain" />
             </Link>
           </div>
 
           {/* Centre : logo (mobile) ou navigation (ordinateur) */}
           <Link to="/" className="justify-self-center lg:hidden" aria-label="Athlace, accueil">
-            <img src={solid ? '/logos/wordmark-bleu.png' : '/logos/wordmark-creme.png'} alt="Athlace" className="h-7 w-auto object-contain" />
+            <img src={light ? '/logos/wordmark-bleu.png' : '/logos/wordmark-creme.png'} alt="Athlace" className="h-7 w-auto object-contain" />
           </Link>
           <nav className="hidden lg:flex shrink-0 items-center justify-center gap-6 xl:gap-12">
 
@@ -269,7 +274,7 @@ export function Header() {
                       className={cn(
                         "py-2 text-[15px] whitespace-nowrap transition-colors duration-200 flex items-center gap-1 underline-offset-[6px] decoration-2 hover:underline",
                         isActive ? "font-bold underline" : "font-light",
-                        solid ? "text-nuit decoration-bleu-athlace" : "text-creme decoration-lime"
+                        light ? "text-nuit decoration-bleu-athlace" : "text-creme decoration-lime"
                       )}
                     >
                       {item.label}
@@ -283,7 +288,7 @@ export function Header() {
                       className={cn(
                         "py-2 text-[15px] whitespace-nowrap transition-colors duration-200 flex items-center gap-1 underline-offset-[6px] decoration-2 hover:underline",
                         isActive ? "font-bold underline" : "font-light",
-                        solid ? "text-nuit decoration-bleu-athlace" : "text-creme decoration-lime"
+                        light ? "text-nuit decoration-bleu-athlace" : "text-creme decoration-lime"
                       )}
                     >
                       {item.label}
@@ -415,7 +420,7 @@ export function Header() {
             {user ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className={cn('gap-2 rounded-pill font-bold', solid ? 'text-nuit hover:bg-nuit/5' : 'text-creme hover:bg-creme/15 hover:text-creme')}>
+                    <Button variant="ghost" className={cn('gap-2 rounded-pill font-bold', light ? 'text-nuit hover:bg-nuit/5' : 'text-creme hover:bg-creme/15 hover:text-creme')}>
                       <Avatar className="h-6 w-6">
                         <AvatarFallback className="text-micro">{initials}</AvatarFallback>
                       </Avatar>
@@ -448,7 +453,7 @@ export function Header() {
                 aria-label="Connexion"
                 className={cn(
                   'inline-flex h-11 items-center gap-2 text-sm font-bold underline-offset-[6px] decoration-2 transition-colors hover:underline',
-                  solid ? 'text-nuit decoration-bleu-athlace' : 'text-creme decoration-lime',
+                  light ? 'text-nuit decoration-bleu-athlace' : 'text-creme decoration-lime',
                 )}
               >
                 <User className="h-5 w-5 sm:hidden" aria-hidden />
