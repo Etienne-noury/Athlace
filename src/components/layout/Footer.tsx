@@ -50,7 +50,7 @@ export function Footer() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-1 space-y-4">
             <div className="flex items-center gap-2">
-              <img src="/logos/logotype-creme-lime.png" alt="Athlace" className="h-12 w-auto object-contain" />
+              <img src="/logos/logotype-creme-lime.png" alt="Athlace" className="h-24 lg:h-28 w-auto object-contain" />
             </div>
             <p className="text-creme text-sm leading-relaxed">
               Le répertoire national des clubs sportifs en France. Trouvez, comparez et inscrivez-vous aux clubs près de chez vous.

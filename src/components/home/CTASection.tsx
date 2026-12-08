@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { clubFormPath } from '@/lib/club-form-access';
 import { peoplePhoto } from '@/lib/photos';
 import { cn } from '@/lib/utils';
 
@@ -73,18 +72,18 @@ export function CTASection() {
           <InfoCard
             question="Sportif ?"
             answer="Sportif !"
-            text="Athlace simplifie tes démarches pour que tu te concentres uniquement sur le sport."
-            action="Trouver son club"
-            to="/clubs/"
+            text="Crée ton compte gratuit pour enregistrer tes clubs favoris et retrouver en un clic leur lien d’inscription."
+            action="Créer mon compte"
+            to="/compte/inscription/"
             photo={peoplePhoto('sportif')}
             tone="bleu"
           />
           <InfoCard
-            question="Asso ?"
-            answer="Asso !"
-            text="Athlace rend ta structure visible auprès des sportifs de ta ville, et bientôt t’aide à animer sa vie."
-            action="Inscrire sa structure"
-            to={clubFormPath()}
+            question="Club ?"
+            answer="Club !"
+            text="Ta fiche existe déjà grâce aux données de ta fédération. Complète-la gratuitement, et découvre bientôt Athlace Club."
+            action="Découvrir l’offre club"
+            to="/pour-les-clubs/"
             photo={peoplePhoto('asso')}
             tone="lime"
           />

@@ -61,13 +61,15 @@ export function HeroSection() {
 
 
   return (
-    <section className="athlace-hero relative overflow-hidden bg-bleu-athlace">
+    <section className="athlace-hero relative overflow-hidden bg-bleu-athlace -mt-16 pt-16 lg:-mt-20 lg:pt-20">
       {/* Mur de photos qui défile en continu (pause au survol et au focus) */}
       <div aria-hidden="true" className="absolute inset-0 flex flex-col gap-3 py-3">
         <div className="h-1/2 min-h-0"><PhotoRow items={ROW_A} /></div>
         <div className="h-1/2 min-h-0"><PhotoRow items={ROW_B} reverse /></div>
       </div>
       <div className="absolute inset-0 bg-bleu-athlace/70" />
+      {/* Assombrit le haut pour lire l'en-tête transparent */}
+      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-nuit/45 to-transparent" />
 
       <div className="relative container mx-auto px-4 py-16 min-h-[calc(100svh-5rem)] flex items-center">
         <div className="w-full max-w-5xl mx-auto text-center">

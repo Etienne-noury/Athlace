@@ -10,7 +10,6 @@ import {
   Heart,
   Bell,
   ChevronDown,
-  Building2,
   HelpCircle,
   Compass,
   Map,
@@ -165,6 +164,17 @@ export function Header() {
   // Session anonyme (questionnaire club sans compte) affichée comme un visiteur.
   const user = auth.user && !auth.user.is_anonymous ? auth.user : null;
   const megaTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Sur l'accueil, l'en-tête se fond dans le mur de photos ; il prend son fond au survol, au défilement ou menu ouvert.
+  const isHome = location.pathname === '/';
+  const [scrolled, setScrolled] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  useEffect(() => {
+    if (!isHome) return;
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isHome]);
 
   // Close the mobile menu whenever the route changes
   useEffect(() => {
@@ -198,20 +208,41 @@ export function Header() {
     }
   };
 
-  return (
-    <header className="sticky top-0 z-50 bg-blanc border-b border-border">
-      <div className="container mx-auto px-4">
-        <div className="app-header-bar flex items-center justify-between h-16 lg:h-20 gap-3 xl:grid xl:grid-cols-[1fr_auto_1fr]">
-          {/* Logo + Search shortcut */}
-          <div className="flex flex-1 min-w-0 items-center gap-3">
-            <Link to="/" className="flex items-center gap-2 group shrink-0">
-              <img src="/logos/logotype-bleu-lime.png" alt="Athlace" className="h-12 w-auto shrink-0 object-contain" />
-            </Link>
+  const solid = !isHome || scrolled || hovered || isMenuOpen || !!activeMega;
 
+  return (
+    <header
+      data-solid={solid}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className={cn(
+        'group/header sticky top-0 z-50 border-b transition-colors duration-300',
+        solid ? 'bg-creme border-border text-nuit' : 'bg-transparent border-transparent text-creme',
+      )}
+    >
+      <div className="container mx-auto px-4">
+        <div className="app-header-bar grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-3 lg:h-20">
+          {/* Gauche : burger (mobile) ou logo (ordinateur) */}
+          <div className="flex min-w-0 items-center">
+            <button
+              type="button"
+              className="-ml-2 flex h-11 w-11 items-center justify-center rounded-lg lg:hidden"
+              aria-label={isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+              aria-expanded={isMenuOpen}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+            <Link to="/" className="hidden shrink-0 lg:block" aria-label="Athlace, accueil">
+              <img src={solid ? '/logos/wordmark-bleu.png' : '/logos/wordmark-creme.png'} alt="Athlace" className="h-8 w-auto object-contain" />
+            </Link>
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden xl:flex shrink-0 items-center justify-center gap-1">
+          {/* Centre : logo (mobile) ou navigation (ordinateur) */}
+          <Link to="/" className="justify-self-center lg:hidden" aria-label="Athlace, accueil">
+            <img src={solid ? '/logos/wordmark-bleu.png' : '/logos/wordmark-creme.png'} alt="Athlace" className="h-7 w-auto object-contain" />
+          </Link>
+          <nav className="hidden lg:flex shrink-0 items-center justify-center gap-1">
 
 
             {navItems.map((item) => {
@@ -236,10 +267,10 @@ export function Header() {
                     <Link
                       to={item.href}
                       className={cn(
-                        "px-3 py-2 rounded-lg font-bold whitespace-nowrap transition-colors duration-200 flex items-center gap-1.5",
+                        "px-3 py-2 rounded-pill font-bold whitespace-nowrap transition-colors duration-200 flex items-center gap-1.5",
                         isActive
-                          ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                          ? solid ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-creme text-bleu-athlace"
+                          : solid ? "text-nuit hover:bg-nuit/5" : "text-creme hover:bg-creme/15"
                       )}
                     >
                       {item.label}
@@ -251,10 +282,10 @@ export function Header() {
                       aria-expanded={activeMega === item.id}
                       onClick={() => setActiveMega(activeMega === item.id ? null : item.id)}
                       className={cn(
-                        "px-3 py-2 rounded-lg font-bold whitespace-nowrap transition-colors duration-200 flex items-center gap-1.5",
+                        "px-3 py-2 rounded-pill font-bold whitespace-nowrap transition-colors duration-200 flex items-center gap-1.5",
                         isActive
-                          ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                          ? solid ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-creme text-bleu-athlace"
+                          : solid ? "text-nuit hover:bg-nuit/5" : "text-creme hover:bg-creme/15"
                       )}
                     >
                       {item.label}
@@ -375,30 +406,18 @@ export function Header() {
             })}
           </nav>
 
-          {/* Right Actions */}
-          <div className="flex shrink-0 items-center justify-end gap-1 xl:justify-self-end">
-
-            <Button asChild variant="ghost" size="icon" className="sm:hidden">
-              <Link to="/clubs/" aria-label="Rechercher un club">
-                <Search className="h-5 w-5 text-muted-foreground" />
-              </Link>
-            </Button>
-            <Button asChild variant="ghost" size="icon" className="hidden sm:inline-flex xl:hidden">
-              <Link to="/compte/favoris/" aria-label="Mes clubs favoris">
-                <Heart className="h-5 w-5" />
-              </Link>
-            </Button>
-            <div className="hidden sm:flex items-center gap-2">
-              <Button asChild variant="outline" className="gap-2">
-                <Link to="/pour-les-clubs/">
-                  <Building2 className="h-4 w-4" />
-                  <span>Espace club</span>
-                </Link>
-              </Button>
-              {user ? (
+          {/* Droite : espace club mis en avant + connexion */}
+          <div className="flex items-center justify-end gap-2">
+            <Link
+              to="/pour-les-clubs/"
+              className="hidden whitespace-nowrap rounded-pill bg-lime px-5 py-2.5 text-sm font-bold text-nuit transition-colors hover:bg-lime/85 sm:inline-flex"
+            >
+              Vous êtes un club&nbsp;?
+            </Link>
+            {user ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="outline" className="gap-2">
+                    <Button variant="ghost" className={cn('gap-2 rounded-pill font-bold', solid ? 'text-nuit hover:bg-nuit/5' : 'text-creme hover:bg-creme/15 hover:text-creme')}>
                       <Avatar className="h-6 w-6">
                         <AvatarFallback className="text-micro">{initials}</AvatarFallback>
                       </Avatar>
@@ -425,33 +444,25 @@ export function Header() {
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-              ) : (
-                <Button asChild variant="outline" className="gap-2">
-                  <Link to="/compte/connexion/">
-                    <User className="h-4 w-4" />
-                    <span>Connexion</span>
-                  </Link>
-                </Button>
-              )}
-            </div>
-
-
-            <Button
-              variant="ghost"
-              size="icon"
-              className="xl:hidden"
-              aria-label={isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-              aria-expanded={isMenuOpen}
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </Button>
+            ) : (
+              <Link
+                to="/compte/connexion/"
+                aria-label="Connexion"
+                className={cn(
+                  'inline-flex h-11 items-center gap-2 rounded-pill px-3 text-sm font-bold transition-colors',
+                  solid ? 'text-nuit hover:bg-nuit/5' : 'text-creme hover:bg-creme/15',
+                )}
+              >
+                <User className="h-5 w-5 sm:hidden" aria-hidden />
+                <span className="hidden sm:inline">Connexion</span>
+              </Link>
+            )}
           </div>
         </div>
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="mobile-menu-panel xl:hidden py-4 border-t border-border max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]">
+          <div className="mobile-menu-panel lg:hidden py-4 border-t border-border max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]">
             <form onSubmit={handleSearch} className="mb-4">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -575,10 +586,9 @@ export function Header() {
                 {user ? (
                   <>
                     <div className="px-1 pb-1 text-sm text-muted-foreground truncate">{user.email}</div>
-                    <Button asChild variant="outline" className="w-full gap-2">
+                    <Button asChild variant="secondary" className="w-full">
                       <Link to="/pour-les-clubs/" onClick={() => setIsMenuOpen(false)}>
-                        <Building2 className="h-4 w-4" />
-                        Espace club
+                        Vous êtes un club&nbsp;?
                       </Link>
                     </Button>
                     <Button asChild variant="outline" className="w-full gap-2">
@@ -608,10 +618,9 @@ export function Header() {
                   </>
                 ) : (
                   <>
-                    <Button asChild variant="outline" className="w-full gap-2">
+                    <Button asChild variant="secondary" className="w-full">
                       <Link to="/pour-les-clubs/" onClick={() => setIsMenuOpen(false)}>
-                        <Building2 className="h-4 w-4" />
-                        Espace club
+                        Vous êtes un club&nbsp;?
                       </Link>
                     </Button>
                     <Button asChild variant="outline" className="w-full gap-2">

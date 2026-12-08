@@ -16,6 +16,29 @@ export function clubHighlight(club: EnrichedClub): string | null {
 
 const formatFee = (n: number) => n.toLocaleString('fr-FR', { maximumFractionDigits: 0 });
 
+/** Tranche d'âge réelle (min_age / max_age), sinon catégories d'âge déclarées. */
+export function clubAges(club: EnrichedClub): string | null {
+  const r = club.row;
+  if (!r) return null;
+  if (r.min_age != null && r.max_age != null) return `De ${r.min_age} à ${r.max_age} ans`;
+  if (r.min_age != null) return `Dès ${r.min_age} ans`;
+  if (r.max_age != null) return `Jusqu’à ${r.max_age} ans`;
+  if (r.age_categories?.length) return r.age_categories.slice(0, 3).join(', ');
+  return null;
+}
+
+const DAYS: [RegExp, string][] = [
+  [/\blun/i, 'lun.'], [/\bmar(?!s)/i, 'mar.'], [/\bmer/i, 'mer.'], [/\bjeu(?!n)/i, 'jeu.'],
+  [/\bven/i, 'ven.'], [/\bsam/i, 'sam.'], [/\bdim/i, 'dim.'],
+];
+/** Jours d'entraînement lus dans les créneaux saisis (texte libre), dans l'ordre de la semaine. */
+export function clubTrainingDays(club: EnrichedClub): string | null {
+  const text = (club.row?.trainings ?? []).join(' ');
+  if (!text) return null;
+  const days = DAYS.filter(([re]) => re.test(text)).map(([, d]) => d);
+  return days.length ? days.join(', ') : null;
+}
+
 interface Props {
   club: EnrichedClub;
   distanceKm?: number;
@@ -25,13 +48,15 @@ interface Props {
   compact?: boolean;
 }
 
-/** Carte club façon « photo d'abord » : photo, favori, badge réel, puis nom, lieu, sport, cotisation si connue. */
+/** Carte club façon Airbnb : visuel (photo, sinon logo), favori, badge réel, puis les infos par ordre de fiabilité. */
 export const ClubPhotoCard = forwardRef<HTMLAnchorElement, Props>(function ClubPhotoCard(
   { club, distanceKm, highlighted, onHover, className, compact },
   ref,
 ) {
   const badge = clubHighlight(club);
   const fee = club.row?.membership_fee;
+  const ages = clubAges(club);
+  const days = clubTrainingDays(club);
   const place = [club.city, club.departmentCode ? `(${club.departmentCode})` : null].filter(Boolean).join(' ');
   return (
     <div className={cn('relative', className)}>
@@ -57,20 +82,25 @@ export const ClubPhotoCard = forwardRef<HTMLAnchorElement, Props>(function ClubP
             <span className="absolute top-3 left-3 rounded-pill bg-blanc px-3 py-1 text-xs font-bold text-nuit shadow-sm">{badge}</span>
           )}
         </ClubCardVisual>
+        {/* Du plus sûr (nom, sport, lieu) au plus rare (âges, jours, prix), le prix en dernier comme sur Airbnb. */}
         <div className={cn('min-w-0', compact ? 'py-1 pr-8' : 'pt-3')}>
-          <h3 className="font-sans font-bold text-base text-foreground line-clamp-2 group-hover:text-primary transition-colors">{club.name}</h3>
-          {(place || distanceKm != null) && (
-            <p className="text-sm text-muted-foreground">
-              {place}
-              {distanceKm != null && `${place ? ', ' : ''}${distanceKm < 1 ? 'moins de 1' : Math.round(distanceKm)} km`}
-            </p>
-          )}
-          <p className="text-sm text-muted-foreground">
+          <div className="flex items-start justify-between gap-3">
+            <h3 className="min-w-0 font-sans font-bold text-base leading-snug text-foreground line-clamp-2 group-hover:text-primary transition-colors">{club.name}</h3>
+            {distanceKm != null && (
+              <span className="shrink-0 pt-0.5 text-sm font-bold text-nuit">{distanceKm < 1 ? '< 1' : Math.round(distanceKm)} km</span>
+            )}
+          </div>
+          <p className="text-sm text-nuit/70">
             {club.disciplineName}
-            {club.federationCode && ` (${club.federationCode})`}
+            {club.federationCode && `, ${club.federationCode}`}
           </p>
+          {place && <p className="text-sm text-nuit/70">{place}</p>}
+          {!compact && ages && <p className="text-sm text-nuit/70">{ages}</p>}
+          {!compact && days && <p className="text-sm text-nuit/70">Entraînements : {days}</p>}
           {fee != null && fee > 0 && (
-            <p className="mt-1 text-sm text-muted-foreground">Cotisation <span className="font-bold text-foreground">{formatFee(fee)} €</span></p>
+            <p className="mt-1.5 text-sm text-nuit">
+              <span className="font-bold">{formatFee(fee)} €</span> <span className="text-nuit/70">de cotisation</span>
+            </p>
           )}
         </div>
       </Link>
