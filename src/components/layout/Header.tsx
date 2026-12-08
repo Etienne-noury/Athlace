@@ -221,7 +221,7 @@ export function Header() {
       )}
     >
       <div className="container mx-auto px-4">
-        <div className="app-header-bar grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-3 lg:h-20">
+        <div className="app-header-bar grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-3 lg:flex lg:h-20 lg:justify-between lg:gap-8">
           {/* Gauche : burger (mobile) ou logo (ordinateur) */}
           <div className="flex min-w-0 items-center">
             <button
@@ -234,7 +234,7 @@ export function Header() {
               {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
             <Link to="/" className="hidden shrink-0 lg:block" aria-label="Athlace, accueil">
-              <img src={solid ? '/logos/wordmark-bleu.png' : '/logos/wordmark-creme.png'} alt="Athlace" className="h-8 w-auto object-contain" />
+              <img src={solid ? '/logos/wordmark-bleu.png' : '/logos/wordmark-creme.png'} alt="Athlace" className="h-8 xl:h-9 w-auto object-contain" />
             </Link>
           </div>
 
@@ -242,7 +242,7 @@ export function Header() {
           <Link to="/" className="justify-self-center lg:hidden" aria-label="Athlace, accueil">
             <img src={solid ? '/logos/wordmark-bleu.png' : '/logos/wordmark-creme.png'} alt="Athlace" className="h-7 w-auto object-contain" />
           </Link>
-          <nav className="hidden lg:flex shrink-0 items-center justify-center gap-1">
+          <nav className="hidden lg:flex shrink-0 items-center justify-center gap-6 xl:gap-12">
 
 
             {navItems.map((item) => {
@@ -267,14 +267,13 @@ export function Header() {
                     <Link
                       to={item.href}
                       className={cn(
-                        "px-3 py-2 rounded-pill font-bold whitespace-nowrap transition-colors duration-200 flex items-center gap-1.5",
-                        isActive
-                          ? solid ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-creme text-bleu-athlace"
-                          : solid ? "text-nuit hover:bg-nuit/5" : "text-creme hover:bg-creme/15"
+                        "py-2 text-[15px] whitespace-nowrap transition-colors duration-200 flex items-center gap-1 underline-offset-[6px] decoration-2 hover:underline",
+                        isActive ? "font-bold underline" : "font-light",
+                        solid ? "text-nuit decoration-bleu-athlace" : "text-creme decoration-lime"
                       )}
                     >
                       {item.label}
-                      {item.megaMenu && <ChevronDown className="h-3.5 w-3.5" />}
+                      {item.megaMenu && <ChevronDown className="h-3.5 w-3.5 opacity-60" aria-hidden />}
                     </Link>
                   ) : (
                     <button
@@ -282,14 +281,13 @@ export function Header() {
                       aria-expanded={activeMega === item.id}
                       onClick={() => setActiveMega(activeMega === item.id ? null : item.id)}
                       className={cn(
-                        "px-3 py-2 rounded-pill font-bold whitespace-nowrap transition-colors duration-200 flex items-center gap-1.5",
-                        isActive
-                          ? solid ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-creme text-bleu-athlace"
-                          : solid ? "text-nuit hover:bg-nuit/5" : "text-creme hover:bg-creme/15"
+                        "py-2 text-[15px] whitespace-nowrap transition-colors duration-200 flex items-center gap-1 underline-offset-[6px] decoration-2 hover:underline",
+                        isActive ? "font-bold underline" : "font-light",
+                        solid ? "text-nuit decoration-bleu-athlace" : "text-creme decoration-lime"
                       )}
                     >
                       {item.label}
-                      {item.megaMenu && <ChevronDown className="h-3.5 w-3.5" />}
+                      {item.megaMenu && <ChevronDown className="h-3.5 w-3.5 opacity-60" aria-hidden />}
                     </button>
                   )}
 
@@ -407,10 +405,10 @@ export function Header() {
           </nav>
 
           {/* Droite : espace club mis en avant + connexion */}
-          <div className="flex items-center justify-end gap-2">
+          <div className="flex items-center justify-end gap-3 sm:gap-6">
             <Link
               to="/pour-les-clubs/"
-              className="hidden whitespace-nowrap rounded-pill bg-lime px-5 py-2.5 text-sm font-bold text-nuit transition-colors hover:bg-lime/85 sm:inline-flex"
+              className="hidden h-11 items-center whitespace-nowrap rounded-pill bg-lime px-7 text-sm font-bold text-nuit transition-colors hover:bg-lime/85 sm:inline-flex"
             >
               Vous êtes un club&nbsp;?
             </Link>
@@ -449,8 +447,8 @@ export function Header() {
                 to="/compte/connexion/"
                 aria-label="Connexion"
                 className={cn(
-                  'inline-flex h-11 items-center gap-2 rounded-pill px-3 text-sm font-bold transition-colors',
-                  solid ? 'text-nuit hover:bg-nuit/5' : 'text-creme hover:bg-creme/15',
+                  'inline-flex h-11 items-center gap-2 text-sm font-bold underline-offset-[6px] decoration-2 transition-colors hover:underline',
+                  solid ? 'text-nuit decoration-bleu-athlace' : 'text-creme decoration-lime',
                 )}
               >
                 <User className="h-5 w-5 sm:hidden" aria-hidden />
