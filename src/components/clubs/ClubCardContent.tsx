@@ -31,7 +31,7 @@ export function ClubCardVisual({ club, className, children }: { club: EnrichedCl
         </>
       ) : (
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-5xl opacity-50" aria-hidden>{club.icon}</span>
+          <span className="text-3xl font-black text-bleu-athlace/40" aria-hidden>{club.disciplineName}</span>
         </div>
       )}
       {logo && (

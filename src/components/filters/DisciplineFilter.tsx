@@ -119,7 +119,7 @@ export function DisciplineFilter({
                 className={cn('w-full justify-between font-light bg-background', selectedSport && 'pr-16', triggerClassName)}
               >
                 <span className="truncate">
-                  {selectedSport ? `${selectedSport.icon} ${selectedSport.name}` : 'Tous les sports'}
+                  {selectedSport ? selectedSport.name : 'Tous les sports'}
                 </span>
                 <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />
               </Button>
@@ -156,7 +156,7 @@ export function DisciplineFilter({
                   </CommandItem>
                 </CommandGroup>
                 {ARBORESCENCE.map((cat) => (
-                  <CommandGroup key={cat.id} heading={`${cat.icon} ${cat.name}`}>
+                  <CommandGroup key={cat.id} heading={cat.name}>
                     {cat.sports.map((s) => {
                       const sportId = slugifyDiscipline(s.name);
                       const ok = avail.isSportAvailable(sportId);
@@ -175,7 +175,7 @@ export function DisciplineFilter({
                               sport === sportId ? 'opacity-100' : 'opacity-0',
                             )}
                           />
-                          <span className="mr-2">{s.icon}</span>
+                          
                           <span className="flex-1 truncate">{s.name}</span>
                           {avail.isReady && (
                             <span className="ml-2 text-xs text-muted-foreground">

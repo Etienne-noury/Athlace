@@ -98,7 +98,7 @@ export function SearchAutocomplete({ value, onChange, onPickSport, placeholder, 
         aria-controls={listId}
         aria-autocomplete="list"
         autoComplete="off"
-        placeholder={aroundActive ? `Autour de moi${aroundLabel ? ` · ${aroundLabel}` : ''}` : placeholder}
+        placeholder={aroundActive ? `Autour de moi${aroundLabel ? ` (${aroundLabel})` : ''}` : placeholder}
         value={value}
         onChange={(e) => { onChange(e.target.value); setOpen(true); setActive(-1); }}
         onFocus={() => setOpen(true)}
@@ -143,7 +143,7 @@ export function SearchAutocomplete({ value, onChange, onPickSport, placeholder, 
                 </>
               ) : s.kind === 'sport' ? (
                 <>
-                  <span aria-hidden className="text-lg">{s.icon}</span>
+                  
                   <span className="font-bold text-foreground">{s.label}</span>
                   <span className="ml-auto text-xs text-muted-foreground">Sport</span>
                 </>

@@ -179,7 +179,7 @@ export default function LocationIndex() {
         {tab === 'departements' && (
           <div className="flex flex-wrap gap-2">
             {departments.map((d) => (
-              <Chip key={d.code} to={`/clubs/?departement=${encodeURIComponent(d.code)}`} title={`${d.code} · ${d.name}`} count={d.clubs} />
+              <Chip key={d.code} to={`/clubs/?departement=${encodeURIComponent(d.code)}`} title={`${d.name} (${d.code})`} count={d.clubs} />
             ))}
           </div>
         )}

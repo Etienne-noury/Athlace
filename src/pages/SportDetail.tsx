@@ -175,18 +175,18 @@ export default function SportDetail() {
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:flex">
-              <div className="rounded-2xl bg-nuit/30 backdrop-blur-sm px-5 py-4 min-w-[140px]">
+              <div className="rounded-2xl bg-nuit/60 px-5 py-4 min-w-[140px]">
                 <div className="text-3xl font-black">{avail.isReady ? formatClubCount(clubCount) : '…'}</div>
                 <div className="text-sm">clubs référencés</div>
               </div>
               {practices.length > 0 && (
-                <div className="rounded-2xl bg-nuit/30 backdrop-blur-sm px-5 py-4 min-w-[140px]">
+                <div className="rounded-2xl bg-nuit/60 px-5 py-4 min-w-[140px]">
                   <div className="text-3xl font-black">{practices.length}</div>
                   <div className="text-sm">{practices.length > 1 ? 'façons de pratiquer' : 'façon de pratiquer'}</div>
                 </div>
               )}
               {federation?.code && (
-                <div className="rounded-2xl bg-nuit/30 backdrop-blur-sm px-5 py-4 min-w-[140px]">
+                <div className="rounded-2xl bg-nuit/60 px-5 py-4 min-w-[140px]">
                   <div className="text-3xl font-black">{federation.code}</div>
                   <div className="text-sm">fédération</div>
                 </div>

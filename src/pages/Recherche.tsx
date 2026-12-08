@@ -258,15 +258,15 @@ export default function Recherche() {
       <Select value={selectedRegion} onValueChange={changeRegion}>
         <SelectTrigger aria-label="Région" className="whitespace-nowrap [&>span]:truncate"><SelectValue placeholder="Toutes les régions" /></SelectTrigger>
         <SelectContent>
-          <SelectItem value="all">Toutes les régions</SelectItem>
+          <SelectItem value="all">Toutes</SelectItem>
           {regions.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}
         </SelectContent>
       </Select>
       <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
         <SelectTrigger aria-label="Département" className="whitespace-nowrap [&>span]:truncate"><SelectValue placeholder="Tous les départements" /></SelectTrigger>
         <SelectContent>
-          <SelectItem value="all">Tous les départements</SelectItem>
-          {departmentOptions.map((d) => <SelectItem key={d.code} value={d.code}>{d.code} · {d.name}</SelectItem>)}
+          <SelectItem value="all">Tous</SelectItem>
+          {departmentOptions.map((d) => <SelectItem key={d.code} value={d.code}>{d.name} ({d.code})</SelectItem>)}
         </SelectContent>
       </Select>
     </>

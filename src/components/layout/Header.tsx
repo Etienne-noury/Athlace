@@ -199,7 +199,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-blanc backdrop-blur border-b border-border">
+    <header className="sticky top-0 z-50 bg-blanc border-b border-border">
       <div className="container mx-auto px-4">
         <div className="app-header-bar flex items-center justify-between h-16 lg:h-20 gap-3 xl:grid xl:grid-cols-[1fr_auto_1fr]">
           {/* Logo + Search shortcut */}

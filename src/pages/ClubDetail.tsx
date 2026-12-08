@@ -142,7 +142,7 @@ function TeamsSection({ teams }: { teams: Partial<TeamDraft>[] }) {
     <Section icon={Users} title="Équipes et groupes">
       <div className="grid grid-cols-1 gap-4">
         {list.map((t, i) => {
-          const title = t.name?.trim() || [t.categories?.[0], t.gender].filter(Boolean).join(' · ') || `Groupe ${i + 1}`;
+          const title = t.name?.trim() || [t.categories?.[0], t.gender].filter(Boolean).join(', ') || `Groupe ${i + 1}`;
           const ages = t.min_age || t.max_age
             ? t.min_age && t.max_age ? `${t.min_age} à ${t.max_age} ans` : t.min_age ? `Dès ${t.min_age} ans` : `Jusqu'à ${t.max_age} ans`
             : '';
@@ -177,7 +177,7 @@ function TeamsSection({ teams }: { teams: Partial<TeamDraft>[] }) {
               )}
               {prices.length > 0 && (
                 <p className="text-sm text-foreground">
-                  {prices.map((x) => `${x.label ? `${x.label} : ` : ''}${Number(String(x.amount).replace(',', '.')).toLocaleString('fr-FR')} € / ${x.period}${x.includes_license ? ' (licence incluse)' : ''}`).join(' · ')}
+                  {prices.map((x) => `${x.label ? `${x.label} : ` : ''}${Number(String(x.amount).replace(',', '.')).toLocaleString('fr-FR')} € / ${x.period}${x.includes_license ? ' (licence incluse)' : ''}`).join(', ')}
                 </p>
               )}
               {coaches && <p className="text-sm text-muted-foreground">{coaches}</p>}
@@ -513,14 +513,14 @@ export default function ClubDetail() {
     const extra = [femalePct != null && `${femalePct} % de femmes`, youthPct != null && `${youthPct} % de jeunes`].filter(Boolean);
     essentials.push({
       label: 'Licenciés',
-      value: <>{total.toLocaleString('fr-FR')}{extra.length > 0 && <span className="block text-muted-foreground">{extra.join(' · ')}</span>}</>,
+      value: <>{total.toLocaleString('fr-FR')}{extra.length > 0 && <span className="block text-muted-foreground">{extra.join(', ')}</span>}</>,
     });
   }
   if (r?.creation_date) essentials.push({ label: 'Création', value: formatDate(r.creation_date) });
   if (r?.committee) essentials.push({ label: 'Comité', value: r.committee });
   if (r?.structure_type) essentials.push({ label: 'Type de structure', value: r.structure_type });
 
-  const cityLine = [club.city, r?.league].filter(Boolean).join(' · ');
+  const cityLine = [club.city, r?.league].filter(Boolean).join(', ');
   const trial = r?.trial_sessions ?? 0;
   const fee = r?.membership_fee ?? null;
   const clubCover = has(r?.photo_urls) ? r!.photo_urls![0] : null;
@@ -715,7 +715,7 @@ export default function ClubDetail() {
                     <ul className="space-y-2">
                       {list.map((s) => {
                         const av = availability(s.notes);
-                        const meta = [s.category, s.discipline, s.venue_name].filter(Boolean).join(' · ');
+                        const meta = [s.category, s.discipline, s.venue_name].filter(Boolean).join(', ');
                         return (
                           <li key={s.id} className="rounded-xl bg-muted/50 p-3 flex flex-wrap items-start gap-x-4 gap-y-1">
                             <span className="font-bold text-foreground tabular-nums">
@@ -851,7 +851,7 @@ export default function ClubDetail() {
               )}
               <p className="text-xs text-muted-foreground">
                 {[r?.affiliation_number && `N° d'affiliation : ${r.affiliation_number}`, updatedAt && `Mis à jour le ${updatedAt}`]
-                  .filter(Boolean).join(' · ')}
+                  .filter(Boolean).join(', ')}
               </p>
             </footer>
           )}

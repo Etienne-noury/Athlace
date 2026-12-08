@@ -5,7 +5,6 @@ import { ARBORESCENCE, slugifyDiscipline, getParentDisciplines } from '@/data/di
 import { PhotoHero } from '@/components/ui/photo-hero';
 import { GENERIC_PHOTO } from '@/lib/photos';
 import { SportsTypoIndex } from '@/components/sports/SportsTypoIndex';
-import { ArrowRight } from 'lucide-react';
 import { useAvailableDisciplines, formatClubCount } from '@/hooks/useAvailableDisciplines';
 
 export default function SportsIndex() {
@@ -33,7 +32,7 @@ export default function SportsIndex() {
       <PhotoHero photo={GENERIC_PHOTO} contentClassName="py-12 lg:py-20">
         <h1 className="font-sans text-4xl lg:text-6xl font-black text-creme mb-3">Tous les sports</h1>
         <p className="text-lg text-creme">
-          {totalSports} sports et {totalSubs} sous-disciplines, classés par catégorie.
+          {totalSports} sports{totalSubs > 0 ? ` et ${totalSubs} sous-disciplines` : ''}, classés par catégorie.
         </p>
       </PhotoHero>
 
@@ -52,7 +51,7 @@ export default function SportsIndex() {
               className="p-6 bg-card rounded-2xl border border-border hover:border-border transition-colors"
             >
               <h2 className="font-sans text-2xl font-black mb-4">
-                {categorie.icon} {categorie.name}
+                {categorie.name}
               </h2>
               <div className="flex flex-wrap gap-2 mb-4">
                 {categorie.sports.map((sport) => {
@@ -64,7 +63,7 @@ export default function SportsIndex() {
                         aria-disabled="true"
                         className="px-3 py-1 bg-muted rounded-pill text-sm text-muted-foreground opacity-60 cursor-not-allowed"
                       >
-                        {sport.name} · Bientôt
+                        {sport.name} (bientôt)
                       </span>
                     );
                   }
@@ -87,7 +86,7 @@ export default function SportsIndex() {
                   to={`/sports/famille/${categorie.id}/`}
                   className="inline-flex items-center text-sm font-bold text-primary hover:underline"
                 >
-                  Voir la catégorie {categorie.name} <ArrowRight className="w-4 h-4 ml-1" />
+                  Voir la catégorie {categorie.name}
                 </Link>
               ) : (
                 <span className="text-sm text-muted-foreground">Catégorie bientôt disponible</span>

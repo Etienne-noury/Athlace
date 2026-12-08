@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 
 export function CTASection() {
   return (
-    <section className="py-24 lg:py-32 bg-blanc">
+    <section className="py-16 md:py-24 lg:py-32 bg-blanc">
       <div className="container mx-auto px-4">
         <div className="divide-y divide-nuit/15 border-y border-nuit/15">
           <div className="grid gap-6 py-12 lg:grid-cols-12 lg:gap-8 lg:py-16">

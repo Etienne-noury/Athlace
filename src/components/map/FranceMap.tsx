@@ -405,7 +405,7 @@ export function FranceMap({
         const li = document.createElement("li");
         const a = document.createElement("a");
         a.href = `/club/${encodeURIComponent(club.id)}`;
-        a.textContent = `${club.name} · ${club.disciplineName}`;
+        a.textContent = `${club.name}, ${club.disciplineName}`;
         a.style.cssText = "display:block; padding:4px 0; color:hsl(var(--primary));";
         if (searchMode && onClubClick) {
           a.addEventListener("click", (event) => { event.preventDefault(); onClubClick(club.id); });
@@ -541,14 +541,14 @@ export function FranceMap({
       <div ref={containerRef} className="h-full w-full" />
 
       {isFetching && (
-        <div className="absolute top-4 right-4 bg-card backdrop-blur-sm rounded-pill px-3 py-2 shadow-lg border border-border z-[1000] flex items-center gap-2 text-sm">
+        <div className="absolute top-4 right-4 bg-card rounded-pill px-3 py-2 shadow-lg border border-border z-[1000] flex items-center gap-2 text-sm">
           <Loader2 className="w-4 h-4 animate-spin text-primary" />
           Chargement…
         </div>
       )}
 
       {/* Overlay info */}
-      <div className={`absolute left-4 bg-card backdrop-blur-sm rounded-xl p-3 shadow-lg border border-border z-[1000] ${clubs === undefined && !searchMode ? 'bottom-4' : 'bottom-24 lg:bottom-4'}`}>
+      <div className={`absolute left-4 bg-card rounded-xl p-3 shadow-lg border border-border z-[1000] ${clubs === undefined && !searchMode ? 'bottom-4' : 'bottom-24 lg:bottom-4'}`}>
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-pill bg-creme flex items-center justify-center">
             <MapPin className="w-5 h-5 text-primary" />

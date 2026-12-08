@@ -62,7 +62,7 @@ export const ClubPhotoCard = forwardRef<HTMLAnchorElement, Props>(function ClubP
           {(place || distanceKm != null) && (
             <p className="text-sm text-muted-foreground">
               {place}
-              {distanceKm != null && ` · ${distanceKm < 1 ? '< 1' : Math.round(distanceKm)} km`}
+              {distanceKm != null && `${place ? ', ' : ''}${distanceKm < 1 ? 'moins de 1' : Math.round(distanceKm)} km`}
             </p>
           )}
           <p className="text-sm text-muted-foreground">

@@ -16,7 +16,7 @@ export function FeaturedClubs() {
 
 
   return (
-    <section className="py-24 lg:py-32 bg-creme">
+    <section className="py-16 md:py-24 lg:py-32 bg-creme">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-12">
           <div>

@@ -63,7 +63,7 @@ function PhotoCredit({ id, slot }: { id: string; slot: PhotoSlot }) {
   const credit = PHOTO_CREDITS[`${id}/${slot}`];
   if (!credit) return null;
   const href = safeExternalUrl(credit.url);
-  const text = `Photo : ${credit.author} · ${credit.license}`;
+  const text = `Photo : ${credit.author} (${credit.license})`;
   return href ? (
     <a className="credit" href={href} target="_blank" rel="noopener noreferrer">{text}</a>
   ) : (
@@ -84,7 +84,6 @@ function Photo({ id, slot, name, icon, variant = '' }: { id: string; slot: Photo
   return (
     <div className={`photo ${variant}`} aria-hidden>
       <div className="pat" />
-      {icon && <div className="emo">{icon}</div>}
     </div>
   );
 }

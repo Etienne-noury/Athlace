@@ -52,7 +52,7 @@ export default function SportsFamily() {
             <span className="text-foreground">{categorie.name}</span>
           </div>
           <h1 className="font-sans text-3xl lg:text-4xl font-black text-foreground mb-3">
-            {categorie.icon} {categorie.name}
+            {categorie.name}
           </h1>
           <p className="text-muted-foreground text-lg">
             {categorie.sports.length} sport{categorie.sports.length > 1 ? 's' : ''} et leurs sous-disciplines.
@@ -73,7 +73,7 @@ export default function SportsFamily() {
                 <CardContent className="p-6 flex flex-col h-full">
                   <div className="flex items-start justify-between gap-3">
                     <h2 className="font-sans font-black text-lg">
-                      {sport.icon} {sport.name}
+                      {sport.name}
                     </h2>
                     <Badge variant="secondary">
                       {!ok ? 'Bientôt' : avail.isReady ? `${formatClubCount(avail.sportCount(sportId))} clubs` : ''}

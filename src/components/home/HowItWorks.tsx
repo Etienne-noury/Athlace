@@ -6,7 +6,7 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section className="py-24 lg:py-32 bg-creme">
+    <section className="py-16 md:py-24 lg:py-32 bg-creme">
       <div className="container mx-auto px-4">
         <h2 className="font-sans font-black text-foreground leading-[1.05] text-[length:var(--text-section)] mb-12 lg:mb-16">
           Comment ça marche
@@ -14,7 +14,7 @@ export function HowItWorks() {
         <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
           {STEPS.map((s, i) => (
             <li key={s.title} className="border-t-2 border-nuit pt-6">
-              <span aria-hidden="true" className="block font-black text-bleu-athlace leading-none text-[length:var(--text-display)] mb-6">
+              <span aria-hidden="true" className="block font-black text-bleu-athlace leading-none text-5xl md:text-[length:var(--text-display)] mb-4 md:mb-6">
                 {i + 1}
               </span>
               <div className="flex flex-wrap items-center gap-3 mb-3">

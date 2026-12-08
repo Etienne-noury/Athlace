@@ -63,7 +63,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="w-9 h-9 rounded-pill bg-glass flex items-center justify-center hover:bg-glass transition-colors"
+                  className="w-9 h-9 rounded-pill bg-glass flex items-center justify-center hover:bg-nuit/60 transition-colors"
                 >
                   <social.icon className="w-4 h-4" />
                 </a>
@@ -98,7 +98,7 @@ export function Footer() {
             <div className="flex flex-wrap gap-6">
               <a
                 href="mailto:contact@athlace.fr"
-                className="flex items-center gap-2 rounded-pill bg-glass px-4 py-2 font-bold text-creme hover:bg-glass transition-colors"
+                className="flex items-center gap-2 rounded-pill bg-glass px-4 py-2 font-bold text-creme hover:bg-nuit/60 transition-colors"
               >
                 <Mail className="w-4 h-4" />
                 contact@athlace.fr

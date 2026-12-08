@@ -15,7 +15,7 @@ export function StatsSection() {
     : null;
 
   return (
-    <section className="py-24 lg:py-32 bg-nuit text-creme">
+    <section className="py-16 md:py-24 lg:py-32 bg-nuit text-creme">
       <div className="container mx-auto px-4">
         {ready ? (
           <p className="max-w-[22ch] font-black leading-[1.08] text-[length:var(--text-section)]">
