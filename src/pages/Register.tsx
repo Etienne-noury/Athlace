@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { signUpWithEmail, authErrorMessage } from '@/lib/auth';
-import { Mail, Lock, User as UserIcon, Loader2 } from 'lucide-react';
+import { Mail, User as UserIcon, Loader2 } from 'lucide-react';
+import { AuthShell, PasswordField } from '@/components/auth/AuthShell';
 
 export default function Register() {
   const navigate = useNavigate();
@@ -40,111 +41,70 @@ export default function Register() {
   };
 
 
+  const field = 'h-12 rounded-xl bg-blanc pl-11';
+  const icon = 'pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-nuit/60';
+
   return (
     <Layout>
-      <section className="container mx-auto px-4 py-12 lg:py-20">
-        <div className="max-w-md mx-auto bg-card border border-border rounded-2xl p-8 shadow-sm">
-          <h1 className="font-sans text-2xl font-black text-center mb-2">Créer un compte</h1>
-          <p className="text-muted-foreground text-center mb-6">
-            Rejoignez Athlace pour sauvegarder vos clubs et votre parcours sportif.
-          </p>
+      <AuthShell>
+        <h1 className="font-sans font-black text-bleu-athlace text-3xl lg:text-4xl mb-2">Créer un compte</h1>
+        <p className="text-nuit/75 mb-8">
+          Rejoins Athlace pour sauvegarder tes clubs et ton parcours sportif.
+        </p>
 
-          {success ? (
-            <div className="space-y-4">
-              <div className="p-4 bg-creme text-primary rounded-lg text-sm text-center">
-                Inscription réussie ! Vérifiez votre email pour activer votre compte.
-              </div>
-              <Button variant="outline" className="w-full" asChild>
-                <Link to="/compte/connexion/">Retour à la connexion</Link>
-              </Button>
+        {success ? (
+          <div className="space-y-4">
+            <div className="rounded-xl bg-blanc p-4 text-sm text-bleu-athlace" role="status">
+              Inscription réussie ! Vérifie ton e-mail pour activer ton compte.
             </div>
-          ) : (
-            <>
-              {error && (
-                <div className="mb-4 p-3 bg-destructive text-destructive rounded-lg text-sm" role="alert">
-                  {error}
-                </div>
-              )}
+            <Button variant="outline" className="w-full" asChild>
+              <Link to="/compte/connexion/">Retour à la connexion</Link>
+            </Button>
+          </div>
+        ) : (
+          <>
+            {error && (
+              <div className="mb-4 rounded-xl bg-destructive/10 p-3 text-sm text-destructive" role="alert">
+                {error}
+              </div>
+            )}
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="fullName">Nom complet</Label>
-                  <div className="relative">
-                    <UserIcon className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
-                    <Input
-                      id="fullName"
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      className="pl-9"
-                      placeholder="Votre nom"
-                      autoComplete="name"
-                    />
-                  </div>
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="space-y-2">
+                <Label htmlFor="fullName" className="font-bold">Nom complet</Label>
+                <div className="relative">
+                  <UserIcon className={icon} />
+                  <Input id="fullName" value={fullName} onChange={(e) => setFullName(e.target.value)} className={field} placeholder="Prénom Nom" autoComplete="name" />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
-                    <Input
-                      id="email"
-                      type="email"
-                      autoComplete="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      required
-                      className="pl-9"
-                      placeholder="votre@email.com"
-                    />
-                  </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="email" className="font-bold">E-mail</Label>
+                <div className="relative">
+                  <Mail className={icon} />
+                  <Input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required className={field} placeholder="prenom@exemple.fr" />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="password">Mot de passe</Label>
-                  <div className="relative">
-                    <Lock className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
-                    <Input
-                      id="password"
-                      type="password"
-                      autoComplete="new-password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      required
-                      minLength={8}
-                      className="pl-9"
-                      placeholder="8 caractères minimum"
-                    />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="confirm">Confirmer le mot de passe</Label>
-                  <div className="relative">
-                    <Lock className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
-                    <Input
-                      id="confirm"
-                      type="password"
-                      autoComplete="new-password"
-                      value={confirm}
-                      onChange={(e) => setConfirm(e.target.value)}
-                      required
-                      className="pl-9"
-                      placeholder="••••••••"
-                    />
-                  </div>
-                </div>
-                <Button type="submit" className="w-full" disabled={loading}>
-                  {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
-                  Créer mon compte
-                </Button>
-              </form>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="password" className="font-bold">Mot de passe</Label>
+                <PasswordField id="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} placeholder="8 caractères minimum" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="confirm" className="font-bold">Confirmer le mot de passe</Label>
+                <PasswordField id="confirm" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required placeholder="••••••••" />
+              </div>
+              <Button type="submit" size="lg" className="w-full" disabled={loading}>
+                {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
+                Créer mon compte
+              </Button>
+            </form>
 
-
-              <p className="text-sm text-center mt-6 text-muted-foreground">
-                Déjà inscrit ?{' '}
-                <Link to="/compte/connexion/" className="text-primary hover:underline">Se connecter</Link>
-              </p>
-            </>
-          )}
-        </div>
-      </section>
+            <p className="mt-8 text-sm text-nuit/75">
+              Déjà inscrit ?{' '}
+              <Link to="/compte/connexion/" className="font-bold text-bleu-athlace hover:underline">Se connecter</Link>
+            </p>
+          </>
+        )}
+      </AuthShell>
     </Layout>
   );
 }

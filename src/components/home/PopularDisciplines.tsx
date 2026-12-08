@@ -7,7 +7,7 @@ export function PopularDisciplines() {
   const disciplines = getPopularDisciplines(8);
 
   return (
-    <section className="py-16 md:py-24 lg:py-32 bg-blanc">
+    <section className="py-16 md:py-24 lg:py-32 bg-creme">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-10">
           <h2 className="font-sans font-black text-foreground leading-[1.05] text-[length:var(--text-section)]">

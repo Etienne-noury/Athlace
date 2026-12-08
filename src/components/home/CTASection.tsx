@@ -1,45 +1,93 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { clubFormPath } from '@/lib/club-form-access';
-import { Button } from '@/components/ui/button';
+import { peoplePhoto } from '@/lib/photos';
+import { cn } from '@/lib/utils';
+
+interface InfoCardProps {
+  question: string;
+  answer: string;
+  text: string;
+  action: string;
+  to: string;
+  photo?: { src: string };
+  tone: 'bleu' | 'lime';
+}
+
+/** Carte photo « Sportif ? » qui se retourne au survol, au focus ou au toucher. */
+function InfoCard({ question, answer, text, action, to, photo, tone }: InfoCardProps) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div
+      className="group relative aspect-[10/11] overflow-hidden rounded-2xl bg-bleu-athlace"
+      onMouseLeave={() => setOpen(false)}
+    >
+      {/* Recto : photo + question */}
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(true)}
+        className={cn(
+          'absolute inset-0 flex h-full w-full items-center justify-center transition-opacity duration-300',
+          'group-hover:opacity-0 group-focus-within:opacity-0',
+          open && 'opacity-0 pointer-events-none',
+        )}
+      >
+        {photo && <img src={photo.src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
+        <span className="absolute inset-0 bg-bleu-athlace/35" />
+        <span className="relative font-black text-creme text-4xl lg:text-5xl [text-shadow:0_2px_12px_hsl(var(--nuit)/0.45)]">
+          {question}
+        </span>
+      </button>
+
+      {/* Verso : réponse + action */}
+      <div
+        className={cn(
+          'absolute inset-0 flex flex-col items-center justify-center gap-6 p-8 text-center opacity-0 transition-opacity duration-300',
+          'group-hover:opacity-100 group-focus-within:opacity-100',
+          open && 'opacity-100',
+          tone === 'bleu' ? 'bg-bleu-athlace text-creme' : 'bg-lime text-nuit',
+        )}
+      >
+        <p className="font-black text-4xl lg:text-5xl">{answer}</p>
+        <p className="max-w-[30ch] text-sm lg:text-base">{text}</p>
+        <Link
+          to={to}
+          className={cn(
+            'mt-4 rounded-pill px-6 py-3 text-sm font-bold transition-colors',
+            tone === 'bleu' ? 'bg-creme text-bleu-athlace hover:bg-blanc' : 'bg-nuit text-creme hover:bg-nuit/85',
+          )}
+        >
+          {action}
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 export function CTASection() {
   return (
-    <section className="py-16 md:py-24 lg:py-32 bg-blanc">
+    <section className="py-16 md:py-24 bg-blanc">
       <div className="container mx-auto px-4">
-        <div className="divide-y divide-nuit/15 border-y border-nuit/15">
-          <div className="grid gap-6 py-12 lg:grid-cols-12 lg:gap-8 lg:py-16">
-            <h2 className="lg:col-span-5 font-sans font-black leading-[1.05] text-[length:var(--text-section)]">
-              Vous êtes sportif&nbsp;?
-            </h2>
-            <div className="lg:col-span-6 lg:col-start-7 space-y-6">
-              <p className="text-nuit/75 text-[length:var(--text-lead)] leading-relaxed">
-                Créez votre compte gratuit pour enregistrer vos clubs favoris et retrouver en un clic leur lien d’inscription.
-              </p>
-              <Button asChild size="lg">
-                <Link to="/compte/inscription/">Créer mon compte</Link>
-              </Button>
-            </div>
-          </div>
-
-          <div className="grid gap-6 py-12 lg:grid-cols-12 lg:gap-8 lg:py-16">
-            <h2 className="lg:col-span-5 font-sans font-black leading-[1.05] text-[length:var(--text-section)]">
-              Vous gérez un club&nbsp;?
-            </h2>
-            <div className="lg:col-span-6 lg:col-start-7 space-y-6">
-              <p className="text-nuit/75 text-[length:var(--text-lead)] leading-relaxed">
-                Votre fiche existe déjà grâce aux données de votre fédération. Complétez-la gratuitement pour qu’elle soit à
-                jour, et découvrez bientôt Athlace Club pour gérer et animer votre club.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Button asChild size="lg">
-                  <Link to={clubFormPath()}>Compléter ma fiche</Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link to="/pour-les-clubs/">Découvrir l’offre club</Link>
-                </Button>
-              </div>
-            </div>
-          </div>
+        <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2 lg:gap-10">
+          <InfoCard
+            question="Sportif ?"
+            answer="Sportif !"
+            text="Athlace simplifie tes démarches pour que tu te concentres uniquement sur le sport."
+            action="Trouver son club"
+            to="/clubs/"
+            photo={peoplePhoto('sportif')}
+            tone="bleu"
+          />
+          <InfoCard
+            question="Asso ?"
+            answer="Asso !"
+            text="Athlace rend ta structure visible auprès des sportifs de ta ville, et bientôt t’aide à animer sa vie."
+            action="Inscrire sa structure"
+            to={clubFormPath()}
+            photo={peoplePhoto('asso')}
+            tone="lime"
+          />
         </div>
       </div>
     </section>

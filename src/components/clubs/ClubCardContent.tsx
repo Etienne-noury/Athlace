@@ -8,8 +8,10 @@ import { sportCover } from '@/lib/photos';
 import { slugifyDiscipline } from '@/data/disciplines';
 
 /**
- * Visuel d'une carte club : 1re photo du club si elle existe, sinon photo d'illustration du sport
- * (signalée comme telle). Le logo réel, s'il existe, s'affiche en pastille.
+ * Visuel d'une carte club, par ordre de préférence :
+ * 1. la 1re photo du club (avec son logo en pastille s'il existe) ;
+ * 2. sinon son logo, centré proprement sur fond blanc ;
+ * 3. sinon une photo d'illustration du sport, signalée comme telle.
  */
 export function ClubCardVisual({ club, className, children }: { club: EnrichedClub; className?: string; children?: React.ReactNode }) {
   const [broken, setBroken] = useState(false);
@@ -18,11 +20,15 @@ export function ClubCardVisual({ club, className, children }: { club: EnrichedCl
   const clubPhotoUrl = useClubMediaUrl(club.row?.photo_urls?.[0] ?? null);
   const logo = logoUrl && !broken ? logoUrl : null;
   const clubPhoto = clubPhotoUrl && !photoBroken ? clubPhotoUrl : null;
-  const illustration = clubPhoto ? undefined : sportCover(club.discipline ? slugifyDiscipline(club.discipline) : null);
+  const illustration = clubPhoto || logo ? undefined : sportCover(club.discipline ? slugifyDiscipline(club.discipline) : null);
   return (
-    <div className={cn('relative overflow-hidden bg-creme', className)}>
+    <div className={cn('relative overflow-hidden', logo && !clubPhoto ? 'bg-blanc border border-nuit/10' : 'bg-creme', className)}>
       {clubPhoto ? (
         <img src={clubPhoto} onError={() => setPhotoBroken(true)} alt={`Photo de ${club.name}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+      ) : logo ? (
+        <div className="absolute inset-0 flex items-center justify-center p-[14%]">
+          <img src={logo} onError={() => setBroken(true)} alt={`Logo de ${club.name}`} loading="lazy" className="max-h-full max-w-full object-contain" />
+        </div>
       ) : illustration ? (
         <>
           <img src={illustration.src} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
@@ -34,7 +40,7 @@ export function ClubCardVisual({ club, className, children }: { club: EnrichedCl
           <span className="text-3xl font-black text-bleu-athlace/40" aria-hidden>{club.disciplineName}</span>
         </div>
       )}
-      {logo && (
+      {logo && clubPhoto && (
         <div className="absolute bottom-2 left-2 h-12 w-12 rounded-xl bg-blanc p-1 shadow-sm">
           <img src={logo} onError={() => setBroken(true)} alt={`Logo de ${club.name}`} loading="lazy" className="h-full w-full object-contain" />
         </div>

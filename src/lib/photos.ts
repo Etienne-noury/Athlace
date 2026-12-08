@@ -60,3 +60,12 @@ export function placePhoto(name?: string | null): Photo | undefined {
   const hit = CITY_PHOTOS[slugify(name)] ?? CITY_PHOTOS[key];
   return hit ? { src: unsplash(hit.id), sourceUrl: hit.page } : undefined;
 }
+
+// Photos de personnes déposées dans src/assets/people (voir LISEZMOI.md) ; repli sur une photo de sport.
+const PEOPLE = import.meta.glob('../assets/people/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' }) as Record<string, string>;
+const PEOPLE_FALLBACK: Record<'sportif' | 'asso' | 'connexion', string> = { sportif: 'football', asso: 'basketball', connexion: 'football' };
+
+export function peoplePhoto(name: 'sportif' | 'asso' | 'connexion'): Photo | undefined {
+  const hit = Object.entries(PEOPLE).find(([path]) => path.split('/').pop()?.startsWith(`${name}.`));
+  return hit ? { src: hit[1] } : sportCover(PEOPLE_FALLBACK[name]);
+}
