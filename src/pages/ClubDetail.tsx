@@ -84,7 +84,7 @@ function Pills({ items }: { items: string[] }) {
 function InfoTile({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="rounded-xl bg-muted/50 p-4">
-      <p className="text-xs uppercase tracking-wide text-muted-foreground mb-1">{label}</p>
+      <p className="text-sm font-bold text-nuit/70 mb-1">{label}</p>
       <div className="text-sm text-foreground">{children}</div>
     </div>
   );
@@ -105,12 +105,19 @@ function KitImage({ src, clubName }: { src: string; clubName: string }) {
   );
 }
 
-function ClubLogo({ value, clubName, icon }: { value: string | null; clubName: string; icon: string }) {
+/** Logo du club ; sans logo, ses initiales (jamais un emoji). */
+function ClubLogo({ value, clubName }: { value: string | null; clubName: string }) {
   const src = useClubMediaUrl(value);
+  const initials = clubName
+    .split(/[\s-]+/)
+    .filter((w) => w.length > 2 || /^[A-Z0-9]+$/.test(w))
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join('');
   return src ? (
     <img src={src} alt={`Logo de ${clubName}`} className="w-full h-full object-contain" />
   ) : (
-    <span className="text-5xl lg:text-6xl" aria-hidden>{icon}</span>
+    <span className="text-3xl lg:text-4xl font-black text-bleu-athlace" aria-hidden>{initials || clubName[0]}</span>
   );
 }
 
@@ -289,7 +296,7 @@ function ValidatedSections({ row: r, clubId }: { row: NonNullable<Awaited<Return
             )}
             {has(r.accepted_aids) && (
               <div>
-                <p className="text-xs uppercase tracking-wide text-muted-foreground mb-2">Aides acceptées</p>
+                <p className="text-sm font-bold text-nuit/70 mb-2">Aides acceptées</p>
                 <Pills items={r.accepted_aids} />
               </div>
             )}
@@ -330,7 +337,7 @@ function ValidatedSections({ row: r, clubId }: { row: NonNullable<Awaited<Return
           )}
           {hasAtmosphere && (
             <div className={cn(level.length > 0 && 'mt-4')}>
-              <p className="text-xs uppercase tracking-wide text-muted-foreground mb-2">Ambiance</p>
+              <p className="text-sm font-bold text-nuit/70 mb-2">Ambiance</p>
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <span>Convivial</span>
                 <div className="flex flex-1 gap-1" role="img" aria-label={`Ambiance ${r.atmosphere} sur 5, de conviviale à compétitive`}>
@@ -350,13 +357,13 @@ function ValidatedSections({ row: r, clubId }: { row: NonNullable<Awaited<Return
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {has(r.equipment_provided) && (
               <div>
-                <p className="text-xs uppercase tracking-wide text-muted-foreground mb-2 flex items-center gap-1"><Shirt className="w-3 h-3" aria-hidden /> Fourni par le club</p>
+                <p className="text-sm font-bold text-nuit/70 mb-2 flex items-center gap-1"><Shirt className="w-3 h-3" aria-hidden /> Fourni par le club</p>
                 <Pills items={r.equipment_provided} />
               </div>
             )}
             {has(r.equipment_to_buy) && (
               <div>
-                <p className="text-xs uppercase tracking-wide text-muted-foreground mb-2">À prévoir soi-même</p>
+                <p className="text-sm font-bold text-nuit/70 mb-2">À prévoir soi-même</p>
                 <Pills items={r.equipment_to_buy} />
               </div>
             )}
@@ -541,10 +548,10 @@ export default function ClubDetail() {
       </PhotoHero>
 
       <div className="container mx-auto px-4 -mt-20 lg:-mt-24 relative">
-        <div className="bg-card rounded-3xl shadow-xl border border-border p-6 lg:p-8">
+        <div className="bg-card rounded-3xl shadow-xl p-6 lg:p-8">
           <div className="flex flex-col sm:flex-row gap-6">
             <div className="w-24 h-24 lg:w-28 lg:h-28 rounded-2xl bg-creme flex items-center justify-center flex-shrink-0 overflow-hidden">
-              <ClubLogo value={r?.logo_url ?? null} clubName={club.name} icon={discipline?.icon || '🏆'} />
+              <ClubLogo value={r?.logo_url ?? null} clubName={club.name} />
             </div>
 
             <div className="flex-1 min-w-0">
@@ -632,7 +639,7 @@ export default function ClubDetail() {
                 </Button>
               )}
               {trial > 0 && !registerUrl && (
-                <Button size="lg" disabled className="w-full rounded-pill font-bold">Réserver un essai · Bientôt</Button>
+                <Button size="lg" disabled className="w-full rounded-pill font-bold">Réserver un essai (bientôt)</Button>
               )}
               <div className="flex flex-col gap-2">
                 {websiteUrl && (
@@ -688,7 +695,7 @@ export default function ClubDetail() {
               )}
               {r?.kit_image_url && (
                 <div className={cn(essentials.length > 0 && 'mt-4')}>
-                  <p className="text-xs uppercase tracking-wide text-muted-foreground mb-2">Tenue du club</p>
+                  <p className="text-sm font-bold text-nuit/70 mb-2">Tenue du club</p>
                   <KitImage src={r.kit_image_url} clubName={club.name} />
                 </div>
               )}

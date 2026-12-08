@@ -1,3 +1,14 @@
+/* Hallmark · shape: Catalogue (draw 91c26d) · genre: editorial · theme: brand · redesign: full (accueil), polish (autres pages)
+ * paper: creme · accent: bleu-athlace · display: Poppins 900 · body: Poppins 300 · hero: Poster · nav: kept · footer: kept · signature: la barre de recherche sur le mur de photos de sports qui défile
+ * axes: light/geometric-sans/cool · posture: committed · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H3 E3 S3 R3 V3 · weakest: S, les sections hors accueil restent au niveau polish */
+/* Hallmark · waive 39b · champ et bouton du hero à 56px · la barre de recherche est l'objet principal du hero (posture Poster) */
+/* Hallmark · waive 7b · blanc listé dans knowledge.md · blanc de la charte, réservé aux cartes et à la barre de recherche */
+/* Hallmark · waive 23 · bleu-athlace = 60 % des surfaces dans knowledge.md · le hero bleu est la posture de la marque */
+/* Hallmark · dropped picto-info-blanc.svg · pictogramme décoratif du bloc sportif, remplacé par une composition en lignes */
+/* Hallmark · answered F-body · corps à 15px : taille fixée par la charte Athlace (knowledge.md) */
+@import "./styles/hallmark-tokens.css";
+@import "./styles/hallmark-base.css";
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;700;900&display=swap');
 
 @tailwind base;
@@ -31,7 +42,7 @@
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
     --border: 45 9% 83%;           /* nuit 12 % sur crème */
-    --input: 45 9% 83%;
+    --input: 222 12% 58%;          /* filet des champs : nuit éclaircie, 3:1 sur crème et blanc */
     --ring: var(--bleu-athlace);
 
     /* Rayons (issus des maquettes, hors charte) */

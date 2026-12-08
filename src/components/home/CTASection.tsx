@@ -1,74 +1,43 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2 } from 'lucide-react';
 import { clubFormPath } from '@/lib/club-form-access';
 import { Button } from '@/components/ui/button';
 
 export function CTASection() {
   return (
-    <section className="py-16 lg:py-24 bg-background">
+    <section className="py-24 lg:py-32 bg-blanc">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-          {/* For Users */}
-          <div className="relative bg-bleu-athlace rounded-3xl p-8 lg:p-10 overflow-hidden">
-            {/* Decorative */}
-             <div className="absolute top-0 right-0 w-64 h-64 bg-glass rounded-pill -translate-y-1/2 translate-x-1/2" />
-             <div className="absolute bottom-0 left-0 w-32 h-32 bg-glass rounded-pill translate-y-1/2 -translate-x-1/2" />
-            
-            <div className="relative">
-               <img src="/brand/picto-info-blanc.svg" alt="" className="h-16 w-auto mb-6" />
-              
-               <h3 className="font-sans text-2xl lg:text-3xl font-black text-creme mb-4">
-                Vous êtes sportif ?
-              </h3>
-              
-              <p className="text-creme text-lg mb-8 leading-relaxed">
-                Créez votre compte gratuit pour enregistrer vos clubs favoris et retrouver en un clic leur lien d'inscription.
+        <div className="divide-y divide-nuit/15 border-y border-nuit/15">
+          <div className="grid gap-6 py-12 lg:grid-cols-12 lg:gap-8 lg:py-16">
+            <h2 className="lg:col-span-5 font-sans font-black leading-[1.05] text-[length:var(--text-section)]">
+              Vous êtes sportif&nbsp;?
+            </h2>
+            <div className="lg:col-span-6 lg:col-start-7 space-y-6">
+              <p className="text-nuit/75 text-[length:var(--text-lead)] leading-relaxed">
+                Créez votre compte gratuit pour enregistrer vos clubs favoris et retrouver en un clic leur lien d’inscription.
               </p>
-              
-              <Button asChild size="lg" variant="secondary" className="gap-2">
-                 <Link to="/compte/inscription/">
-                  Créer mon compte
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+              <Button asChild size="lg">
+                <Link to="/compte/inscription/">Créer mon compte</Link>
               </Button>
-
             </div>
           </div>
 
-          {/* For Clubs */}
-          <div className="relative bg-card rounded-3xl p-8 lg:p-10 border-2 border-border overflow-hidden">
-            {/* Decorative */}
-             <div className="absolute top-0 right-0 w-64 h-64 bg-lime/30 rounded-pill -translate-y-1/2 translate-x-1/2" />
-            
-            <div className="relative">
-               <div className="w-14 h-14 rounded-2xl bg-lime flex items-center justify-center mb-6">
-                 <Building2 className="w-7 h-7 text-nuit" />
-              </div>
-              
-              <h3 className="font-sans text-2xl lg:text-3xl font-black text-foreground mb-4">
-                Vous gérez un club ?
-              </h3>
-              
-              <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-                Votre fiche existe déjà grâce aux données de votre fédération. Complétez-la gratuitement pour qu'elle soit à
+          <div className="grid gap-6 py-12 lg:grid-cols-12 lg:gap-8 lg:py-16">
+            <h2 className="lg:col-span-5 font-sans font-black leading-[1.05] text-[length:var(--text-section)]">
+              Vous gérez un club&nbsp;?
+            </h2>
+            <div className="lg:col-span-6 lg:col-start-7 space-y-6">
+              <p className="text-nuit/75 text-[length:var(--text-lead)] leading-relaxed">
+                Votre fiche existe déjà grâce aux données de votre fédération. Complétez-la gratuitement pour qu’elle soit à
                 jour, et découvrez bientôt Athlace Club pour gérer et animer votre club.
               </p>
-              
               <div className="flex flex-wrap gap-3">
-                <Button asChild size="lg" className="gap-2">
-                  <Link to={clubFormPath()}>
-                    Compléter ma fiche
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
+                <Button asChild size="lg">
+                  <Link to={clubFormPath()}>Compléter ma fiche</Link>
                 </Button>
-                <Button asChild size="lg" variant="secondary" className="gap-2">
-                  <Link to="/pour-les-clubs/">
-                    Découvrir l'offre club
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
+                <Button asChild size="lg" variant="outline">
+                  <Link to="/pour-les-clubs/">Découvrir l’offre club</Link>
                 </Button>
               </div>
-
             </div>
           </div>
         </div>

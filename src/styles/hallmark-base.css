@@ -1,0 +1,11 @@
+/* Hallmark · base : focus visible, débordement, titres, mouvement réduit */
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.bg-bleu-athlace :focus-visible, .bg-nuit :focus-visible { outline-color: var(--color-sun); }
+h1, h2 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+p { text-wrap: pretty; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+::selection { background: hsl(var(--lime)); color: hsl(var(--nuit)); }
+html { scrollbar-color: hsl(var(--bleu-athlace)) hsl(var(--creme)); }

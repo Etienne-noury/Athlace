@@ -256,14 +256,14 @@ export default function Recherche() {
   const locationSelects = (
     <>
       <Select value={selectedRegion} onValueChange={changeRegion}>
-        <SelectTrigger aria-label="Région"><SelectValue placeholder="Toutes les régions" /></SelectTrigger>
+        <SelectTrigger aria-label="Région" className="whitespace-nowrap [&>span]:truncate"><SelectValue placeholder="Toutes les régions" /></SelectTrigger>
         <SelectContent>
           <SelectItem value="all">Toutes les régions</SelectItem>
           {regions.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}
         </SelectContent>
       </Select>
       <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-        <SelectTrigger aria-label="Département"><SelectValue placeholder="Tous les départements" /></SelectTrigger>
+        <SelectTrigger aria-label="Département" className="whitespace-nowrap [&>span]:truncate"><SelectValue placeholder="Tous les départements" /></SelectTrigger>
         <SelectContent>
           <SelectItem value="all">Tous les départements</SelectItem>
           {departmentOptions.map((d) => <SelectItem key={d.code} value={d.code}>{d.code} · {d.name}</SelectItem>)}
@@ -458,7 +458,7 @@ export default function Recherche() {
                 onClick={() => setPage((p) => p + 1)}
                 disabled={page + 1 >= totalPages || isFetching}
               >
-                Suivant →
+                Suivant
               </Button>
             </div>
             )}

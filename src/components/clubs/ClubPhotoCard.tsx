@@ -67,7 +67,7 @@ export const ClubPhotoCard = forwardRef<HTMLAnchorElement, Props>(function ClubP
           )}
           <p className="text-sm text-muted-foreground">
             {club.disciplineName}
-            {club.federationCode && ` · ${club.federationCode}`}
+            {club.federationCode && ` (${club.federationCode})`}
           </p>
           {fee != null && fee > 0 && (
             <p className="mt-1 text-sm text-muted-foreground">Cotisation <span className="font-bold text-foreground">{formatFee(fee)} €</span></p>

@@ -1,0 +1,15 @@
+/* Hallmark · tokens : échelle Hallmark sur la charte Athlace (voir le tampon complet en tête de src/index.css) */
+:root {
+  --color-paper: hsl(var(--creme)); --color-paper-2: hsl(var(--blanc)); --color-paper-3: hsl(var(--bleu-athlace));
+  --color-ink: hsl(var(--nuit)); --color-ink-2: hsl(var(--nuit) / 0.75); --color-muted: hsl(var(--nuit) / 0.55);
+  --color-rule: hsl(var(--nuit) / 0.14);
+  --color-accent: hsl(var(--bleu-athlace)); --color-accent-ink: hsl(var(--creme)); --color-focus: hsl(var(--bleu-athlace));
+  --color-sun: hsl(var(--lime));
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif; --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --text-display: clamp(2.5rem, 4.6vw + 0.75rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.0625rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 220ms;
+}

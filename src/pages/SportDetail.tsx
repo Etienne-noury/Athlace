@@ -166,10 +166,7 @@ export default function SportDetail() {
 
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl space-y-3">
-              {category && (
-                <p className="text-xs font-bold uppercase tracking-widest text-creme/80">{category.name}</p>
-              )}
-              <h1 className="font-sans text-4xl lg:text-6xl font-black leading-tight">{sport.name}</h1>
+              <h1 className="font-sans font-black leading-[1.02] tracking-[-0.02em] text-[length:var(--text-display)]">{sport.name}</h1>
               <p className="text-lg">
                 {available
                   ? `Trouve un club de ${sport.name} près de chez toi, parmi les clubs affiliés à une fédération agréée.`
@@ -232,7 +229,7 @@ export default function SportDetail() {
               >
                 <span className="font-bold text-lg">{p.name}</span>
                 <span className="mt-auto font-bold text-primary">
-                  {formatClubCount(p.count)} club{p.count > 1 ? 's' : ''} →
+                  {formatClubCount(p.count)} club{p.count > 1 ? 's' : ''}
                 </span>
               </Link>
             ))}
@@ -266,7 +263,7 @@ export default function SportDetail() {
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-sans text-2xl lg:text-3xl font-black">Clubs de {sport.name}</h2>
             <Link to={allClubsUrl} className="font-bold text-primary hover:underline">
-              Voir les {avail.isReady ? formatClubCount(clubCount) : ''} clubs →
+              Voir les {avail.isReady ? formatClubCount(clubCount) : ''} clubs
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
@@ -313,7 +310,7 @@ export default function SportDetail() {
         <section id="federation" className="scroll-mt-32 container mx-auto px-4 pt-12">
           <div className="flex flex-col gap-4 rounded-2xl bg-card border border-border p-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
-              <p className="text-xs font-bold uppercase tracking-wide text-primary">La fédération</p>
+              <p className="text-sm font-bold text-primary">La fédération</p>
               <p className="text-lg font-bold">{federation.name}</p>
               <p className="text-sm text-muted-foreground">
                 Licence, calendrier des compétitions et règlement officiel : tout est sur son site.
@@ -347,7 +344,7 @@ export default function SportDetail() {
             </Link>
           ))}
           <Link to="/sports/" className="rounded-pill bg-card border border-border px-4 py-2 text-sm font-bold hover:border-primary">
-            Tous les sports →
+            Tous les sports
           </Link>
         </div>
       </section>

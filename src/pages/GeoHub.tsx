@@ -169,10 +169,7 @@ export default function GeoHub() {
           {sport && <span>/</span>}
           {sport && <span className="text-creme">{getDisciplineDisplayName(sport)}</span>}
         </nav>
-        {regionData && (cityName || departmentData) && (
-          <p className="text-xs font-bold uppercase tracking-widest text-creme/80 mb-2">{regionData.name}</p>
-        )}
-        <h1 className="font-sans text-4xl lg:text-6xl font-black text-creme mb-3 max-w-3xl">{title}</h1>
+        <h1 className="font-sans font-black text-creme leading-[1.02] tracking-[-0.02em] text-[length:var(--text-display)] mb-4 max-w-[16ch]">{title}</h1>
         <p className="text-lg text-creme mb-8">
           {isLoading ? 'Chargement…' : `${total} club${total > 1 ? 's' : ''} référencé${total > 1 ? 's' : ''}`}
         </p>
@@ -259,7 +256,7 @@ export default function GeoHub() {
                       i === 1 && 'lg:col-span-2',
                     )}
                   >
-                    {photo && <img src={photo.src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />}
+                    {photo && <img src={photo.src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 " />}
                     <div className="absolute inset-0 bg-gradient-to-t from-bleu-athlace/90 via-bleu-athlace/30 to-transparent" />
                     <div className="absolute bottom-4 left-4 right-4 text-creme">
                       <p className={cn('font-black leading-tight', i === 0 ? 'text-3xl' : 'text-xl')}>{s.label}</p>

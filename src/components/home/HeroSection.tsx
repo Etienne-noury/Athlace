@@ -16,9 +16,6 @@ function PhotoRow({ items, reverse }: { items: HeroPhoto[]; reverse?: boolean })
       {[...items, ...items].map((d, i) => (
         <div key={`${d.id}-${i}`} className="relative h-full w-[46vw] sm:w-[34vw] lg:w-[22vw] shrink-0 overflow-hidden rounded-2xl">
           <img src={d.photo!.src} alt="" loading={i < 4 ? 'eager' : 'lazy'} className="h-full w-full object-cover" />
-          <span className="absolute bottom-3 left-3 rounded-pill bg-nuit/50 px-3 py-1 text-xs font-bold text-creme backdrop-blur-sm">
-            {d.name}
-          </span>
         </div>
       ))}
     </div>
@@ -64,23 +61,22 @@ export function HeroSection() {
 
 
   return (
-    <section className="relative overflow-hidden bg-bleu-athlace">
-      {/* Carrousel de photos en continu */}
+    <section className="athlace-hero relative overflow-hidden bg-bleu-athlace">
+      {/* Mur de photos qui défile en continu (pause au survol et au focus) */}
       <div aria-hidden="true" className="absolute inset-0 flex flex-col gap-3 py-3">
         <div className="h-1/2 min-h-0"><PhotoRow items={ROW_A} /></div>
         <div className="h-1/2 min-h-0"><PhotoRow items={ROW_B} reverse /></div>
       </div>
-      {/* Dégradé bleu par-dessus */}
-      <div className="absolute inset-0 bg-gradient-to-b from-bleu-athlace/80 via-bleu-athlace/65 to-bleu-athlace/50" />
+      <div className="absolute inset-0 bg-bleu-athlace/70" />
 
-      <div className="hero-compact relative container mx-auto px-4 py-20 lg:py-32 min-h-[560px] lg:min-h-[640px] flex items-center">
-        <div className="w-full max-w-4xl mx-auto text-center">
-          <h1 className="font-sans text-heading-1 md:text-display font-black text-creme mb-8 animate-fade-up">
+      <div className="relative container mx-auto px-4 py-16 min-h-[calc(100svh-5rem)] flex items-center">
+        <div className="w-full max-w-5xl mx-auto text-center">
+          <h1 className="mx-auto max-w-[14ch] font-sans font-black text-creme leading-[1.02] tracking-[-0.02em] text-[length:var(--text-display)] mb-10">
             Trouve ton club en 2&nbsp;minutes
           </h1>
 
-          <form onSubmit={handleSearch} className="relative z-20 animate-fade-up" style={{ animationDelay: '0.1s' }}>
-            <div className="bg-blanc rounded-2xl p-3 shadow-lg">
+          <form onSubmit={handleSearch} className="relative z-20">
+            <div className="bg-blanc rounded-3xl p-3">
               <div className="flex flex-col lg:flex-row gap-3">
                 <SearchAutocomplete
                   onLocate={() => { setSearchQuery(''); setAroundMe(true); }}
@@ -91,7 +87,7 @@ export function HeroSection() {
                   onChange={(value) => { setSearchQuery(value); if (value.trim()) setAroundMe(false); }}
                   onPickSport={(id) => { setSelectedDiscipline(id); setSelectedSub('all'); }}
                   placeholder="Ta ville, ton sport ou un club…"
-                  inputClassName="pl-12 h-14 text-base border-0 bg-muted focus-visible:ring-primary"
+                  inputClassName="pl-12 h-14 text-base border border-nuit/50 bg-creme focus-visible:ring-primary"
                 />
                 <DisciplineFilter
                   sport={selectedDiscipline}
@@ -102,37 +98,35 @@ export function HeroSection() {
                   showSub={false}
                   layout="inline"
                   className="w-full lg:w-auto"
-                  triggerClassName="h-14 w-full lg:w-64 border-0 bg-muted"
+                  triggerClassName="h-14 w-full lg:w-64 border border-nuit/50 bg-creme"
                   contentClassName="z-[2000]"
                 />
-                <Button type="submit" size="lg" className="h-14 px-8 text-lg font-bold">
+                <Button type="submit" size="lg" className="h-14 px-8 text-base font-bold active:translate-y-px">
                   Rechercher
                 </Button>
               </div>
             </div>
           </form>
 
-          {/* Suggestions */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 animate-fade-up" style={{ animationDelay: '0.2s' }}>
+          {/* Suggestions : les sports qui ont le plus de clubs */}
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label="Sports les plus fournis">
             {popularSports.map((d) => {
               const ok = avail.isSportAvailable(d.id);
               return (
-                <button
-                  key={d.id}
-                  type="button"
-                  disabled={!ok}
-                  onClick={() => ok && navigate(`/clubs/?discipline=${d.id}`)}
-                  className={cn(
-                    'px-3 py-1.5 rounded-pill bg-nuit/40 backdrop-blur-sm text-creme text-sm font-bold hover:bg-nuit/60 transition-colors',
-                    !ok && 'opacity-50 cursor-not-allowed',
-                  )}
-                >
-                  {d.icon} {d.name}
-                  {avail.isReady && !ok && <span className="ml-1 opacity-80">· Bientôt</span>}
-                </button>
+                <li key={d.id}>
+                  <button
+                    type="button"
+                    disabled={!ok}
+                    onClick={() => ok && navigate(`/clubs/?discipline=${d.id}`)}
+                    className="px-4 py-2 rounded-pill bg-nuit/55 text-creme text-sm font-bold transition-colors hover:bg-nuit/75 active:bg-nuit disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {d.name}
+                    {avail.isReady && !ok && <span className="ml-1 font-light">(bientôt)</span>}
+                  </button>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
       </div>
     </section>

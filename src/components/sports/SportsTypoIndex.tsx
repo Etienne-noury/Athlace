@@ -64,8 +64,8 @@ export function SportsTypoIndex({ items, className }: { items: Item[]; className
       </ul>
       <div className="hidden lg:block sticky top-24">
         <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-muted">
-          {photo && <img key={photo.src} src={photo.src} alt="" className="h-full w-full object-cover animate-fade-up" />}
-          <div className="absolute inset-0 bg-gradient-to-t from-bleu-athlace/70 via-transparent to-transparent" />
+          {photo && <img key={photo.src} src={photo.src} alt="" className="h-full w-full object-cover" />}
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-bleu-athlace/80 to-transparent" />
           <span className="absolute bottom-5 left-5 font-black text-2xl text-creme">{current?.name}</span>
           {photo?.credit && (
             <a href={photo.credit.url} target="_blank" rel="noopener noreferrer" className="absolute bottom-1 right-3 text-[10px] text-creme/80 underline">

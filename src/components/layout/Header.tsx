@@ -119,7 +119,7 @@ function MegaMenuLink({ link, onClick }: { link: MenuLink; onClick?: () => void 
 
 /** En-tête de colonne de méga-menu. */
 function MegaMenuHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="mb-2 px-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">{children}</h3>;
+  return <h3 className="mb-2 px-2 text-sm font-bold text-nuit/70">{children}</h3>;
 }
 
 type Avail = ReturnType<typeof useAvailableDisciplines>;
@@ -236,7 +236,7 @@ export function Header() {
                     <Link
                       to={item.href}
                       className={cn(
-                        "px-3 py-2 rounded-lg font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5",
+                        "px-3 py-2 rounded-lg font-bold whitespace-nowrap transition-colors duration-200 flex items-center gap-1.5",
                         isActive
                           ? "bg-primary text-primary-foreground hover:bg-primary/90"
                           : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -251,7 +251,7 @@ export function Header() {
                       aria-expanded={activeMega === item.id}
                       onClick={() => setActiveMega(activeMega === item.id ? null : item.id)}
                       className={cn(
-                        "px-3 py-2 rounded-lg font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5",
+                        "px-3 py-2 rounded-lg font-bold whitespace-nowrap transition-colors duration-200 flex items-center gap-1.5",
                         isActive
                           ? "bg-primary text-primary-foreground hover:bg-primary/90"
                           : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -276,11 +276,11 @@ export function Header() {
                                     to={`/sports/famille/${cat.id}/`}
                                     className="font-sans font-bold text-sm text-foreground hover:text-primary block mb-2"
                                   >
-                                    {cat.icon} {cat.name}
+                                    {cat.name}
                                   </Link>
                                 ) : (
                                   <span className="font-sans font-bold text-sm text-muted-foreground opacity-60 block mb-2">
-                                    {cat.icon} {cat.name} · Bientôt
+                                    {cat.name} (bientôt)
                                   </span>
                                 )}
                                 <ul className="space-y-1.5">
@@ -295,7 +295,7 @@ export function Header() {
                                         to={`/sports/famille/${cat.id}/`}
                                         className="text-sm text-primary font-bold hover:underline"
                                       >
-                                        Voir tout →
+                                        Voir tout
                                       </Link>
                                     </li>
                                   )}
@@ -343,7 +343,7 @@ export function Header() {
                                 ))}
                               </div>
                               <Link to="/clubs/tout/?onglet=villes" className="mt-3 inline-block px-2 text-sm font-bold text-primary hover:underline">
-                                Toutes les villes →
+                                Toutes les villes
                               </Link>
                             </div>
                           </div>
@@ -362,7 +362,7 @@ export function Header() {
                                 </span>
                                 <span className="text-base font-bold text-foreground">{link.label}</span>
                                 <span className="flex-1 text-sm text-muted-foreground">{link.description}</span>
-                                <span className="text-sm font-bold text-primary group-hover:underline">Voir →</span>
+                                <span className="text-sm font-bold text-primary group-hover:underline">Voir</span>
                               </Link>
                             ))}
                           </div>
@@ -478,7 +478,7 @@ export function Header() {
                       {ARBORESCENCE.map((cat) => (
                         <AccordionItem key={cat.id} value={cat.id}>
                           <AccordionTrigger className="px-4 text-sm font-bold">
-                            {cat.icon} {cat.name}
+                            {cat.name}
                           </AccordionTrigger>
                           <AccordionContent>
                             <ul className="mobile-sports-list flex flex-col gap-1 px-4 pb-2">
@@ -498,7 +498,7 @@ export function Header() {
                                   onClick={() => setIsMenuOpen(false)}
                                   className="block py-1.5 text-sm text-primary font-bold"
                                 >
-                                  Voir la catégorie →
+                                  Voir la catégorie
                                 </Link>
                               </li>
                             </ul>

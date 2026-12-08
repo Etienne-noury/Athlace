@@ -33,3 +33,4 @@
 .athlace-marquee { animation: athlace-marquee 70s linear infinite; will-change: transform; }
 .athlace-marquee--reverse { animation-direction: reverse; animation-duration: 85s; }
 @media (prefers-reduced-motion: reduce) { .athlace-marquee { animation: none; } }
+.athlace-hero:hover .athlace-marquee, .athlace-hero:focus-within .athlace-marquee { animation-play-state: paused; }

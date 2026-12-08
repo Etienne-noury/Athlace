@@ -89,10 +89,10 @@ function Photo({ id, slot, name, icon, variant = '' }: { id: string; slot: Photo
   );
 }
 
-function SectionHead({ index, label, title, intro }: { index: number; label: string; title: string; intro?: string }) {
+// Le numéro et le libellé d'onglet ne sont plus affichés au-dessus du titre (ils doublaient le titre).
+function SectionHead({ title, intro }: { index: number; label: string; title: string; intro?: string }) {
   return (
     <div className="sh">
-      <div className="num">{String(index).padStart(2, '0')} · {label}</div>
       <h2>{title}</h2>
       {intro && <p>{intro}</p>}
     </div>
@@ -219,10 +219,10 @@ export function SportGuideSection({ id, name, guide, icon, verifiedOn, equipment
     <div className="sg">
       <div className="container mx-auto px-4">
         <div className="facts">
-          <div className="fact"><div className="ic">👥</div><div><small>Format</small><b>{r?.format ?? '—'}</b></div></div>
-          <div className="fact"><div className="ic">📍</div><div><small>Où</small><b>{r?.lieu ?? '—'}</b></div></div>
-          <div className="fact"><div className="ic">🎂</div><div><small>Âge</small><b>{ageLabel}</b></div></div>
-          <div className="fact"><div className="ic">💶</div><div><small>Budget</small><b>{'€'.repeat(n)} · {BUDGET_LABEL[n]}</b></div></div>
+          <div className="fact"><div><small>Format</small><b>{r?.format ?? '—'}</b></div></div>
+          <div className="fact"><div><small>Où</small><b>{r?.lieu ?? '—'}</b></div></div>
+          <div className="fact"><div><small>Âge</small><b>{ageLabel}</b></div></div>
+          <div className="fact"><div><small>Budget</small><b>{'€'.repeat(n)}, {BUDGET_LABEL[n]}</b></div></div>
         </div>
       </div>
 
@@ -370,10 +370,10 @@ export function DisciplineGuideSection({
     <div className="sg">
       <div className="container mx-auto px-4">
         <div className="facts">
-          <div className="fact"><div className="ic">👥</div><div><small>Format</small><b>{guide.format}</b></div></div>
-          <div className="fact"><div className="ic">📍</div><div><small>Où</small><b>{guide.lieu}</b></div></div>
-          <div className="fact"><div className="ic">🎂</div><div><small>Âge</small><b>{guide.age}</b></div></div>
-          <div className="fact"><div className="ic">🎯</div><div><small>Esprit</small><b>{guide.tags.join(' · ')}</b></div></div>
+          <div className="fact"><div><small>Format</small><b>{guide.format}</b></div></div>
+          <div className="fact"><div><small>Où</small><b>{guide.lieu}</b></div></div>
+          <div className="fact"><div><small>Âge</small><b>{guide.age}</b></div></div>
+          <div className="fact"><div><small>Esprit</small><b>{guide.tags.join(', ')}</b></div></div>
         </div>
       </div>
 
