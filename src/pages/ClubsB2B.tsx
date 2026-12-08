@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { AppointmentForm } from '@/components/clubs/AppointmentForm';
 import { useAuth } from '@/lib/auth';
 import { PageTitle } from '@/components/PageTitle';
+import { ASkyline } from '@/components/brand/ASkyline';
 import communityPhoto from '@/assets/espace-club-community.jpg';
 import { SoonBadge } from '@/components/ui/SoonBadge';
 import { clubFormPath } from '@/lib/club-form-access';
@@ -109,6 +110,13 @@ const tools = [
   { name: 'Calendrier et entraînements', icon: CalendarDays }, { name: 'Messagerie', icon: MessageSquare },
   { name: 'Actualités et événements', icon: Newspaper }, { name: 'Statistiques de la fiche', icon: ChartNoAxesCombined },
 ];
+const faq = [
+  { q: 'Pourquoi mon club est-il déjà sur Athlace ?', a: 'Athlace référence les clubs à partir des données publiques des fédérations agréées. En réclamant ta fiche, tu en prends le contrôle.' },
+  { q: 'Qui peut gérer la fiche du club ?', a: 'Un dirigeant ou un bénévole mandaté. On vérifie ton rattachement au club avant d’activer l’accès.' },
+  { q: 'Combien de temps pour être en ligne ?', a: 'Quelques minutes pour réclamer ta fiche, le temps de la compléter à ton rythme ensuite.' },
+  { q: 'Je ne veux plus apparaître, c’est possible ?', a: 'Oui, tu peux demander la modification ou le retrait de ta fiche à tout moment.' },
+];
+
 const steps = [
   { title: 'Trouve ton club', text: 'Recherche ton club par son nom ou sa ville.' },
   { title: 'Identifie-toi', text: 'Indique ton rôle dans le club et ton numéro d’affiliation fédérale.' },
@@ -235,6 +243,21 @@ export default function ClubsB2B() {
         </div>
       </section>
 
+      <section id="faq" className="bg-blanc py-16 lg:py-24 scroll-mt-24">
+        <div className="container mx-auto grid gap-10 px-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <h2 className="font-black leading-[1.05] text-[length:var(--text-section)] max-w-[14ch]">Tes questions, nos réponses.</h2>
+          <dl className="space-y-3">
+            {faq.map((item) => (
+              <div key={item.q} className="rounded-2xl bg-creme p-6">
+                <dt className="font-bold text-lg mb-2">{item.q}</dt>
+                <dd className="text-nuit/75">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <ASkyline className="bg-blanc text-lime" />
       <section className="bg-lime text-nuit py-16 lg:py-20">
         <div className="container mx-auto px-4 text-center">
           <h2 className="font-black leading-[1.05] text-[length:var(--text-section)] mb-4">Prêt à prendre ta place&nbsp;?</h2>
