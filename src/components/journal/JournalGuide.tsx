@@ -57,12 +57,12 @@ export function JournalGuide({ slug }: { slug: string }) {
 
     return (
       <Layout>
-        <section className="bg-muted border-b border-border py-8 lg:py-12">
+        <section className="bg-creme pt-8 pb-12 lg:pt-10 lg:pb-16">
           <div className="container mx-auto px-4">
-            <Button variant="ghost" className="mb-4 -ml-3" asChild>
-              <Link to="/blog/"><ArrowLeft className="w-4 h-4 mr-2" /> Retour au journal</Link>
-            </Button>
-            <h1 className="font-sans text-3xl lg:text-4xl font-black text-foreground mb-2">
+            <Link to="/blog/" className="inline-flex items-center gap-2 text-sm font-bold text-nuit hover:text-bleu-athlace">
+              <ArrowLeft className="h-4 w-4" aria-hidden /> Retour au journal
+            </Link>
+            <h1 className="mt-10 border-t-2 border-nuit pt-8 font-black leading-[1.02] tracking-[-0.02em] text-[length:var(--text-display)] mb-4 max-w-[16ch]">
               Guide des licences fédérales
             </h1>
             <p className="text-muted-foreground text-lg">
@@ -92,7 +92,7 @@ export function JournalGuide({ slug }: { slug: string }) {
                     <AccordionTrigger className="hover:no-underline">
                       <span className="flex items-center gap-3 text-left">
                         <span className="font-sans font-bold text-lg">
-                          {categorie.icon} {categorie.name}
+                          {categorie.name}
                         </span>
                         <Badge variant="secondary">{count}</Badge>
                       </span>
@@ -102,7 +102,7 @@ export function JournalGuide({ slug }: { slug: string }) {
                         {categorie.sports.map((sport) => (
                           <div key={sport.sportName}>
                             <h3 className="font-sans font-black text-foreground mb-3">
-                              {sport.sportIcon} {sport.sportName}
+                              {sport.sportName}
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                               {sport.federations.map((fed) => (
@@ -155,12 +155,12 @@ export function JournalGuide({ slug }: { slug: string }) {
 
   return (
     <Layout>
-      <section className="bg-muted border-b border-border py-8 lg:py-12">
+      <section className="bg-creme pt-8 pb-12 lg:pt-10 lg:pb-16">
         <div className="container mx-auto px-4">
-          <Button variant="ghost" className="mb-4 -ml-3" asChild>
-            <Link to="/blog/"><ArrowLeft className="w-4 h-4 mr-2" /> Retour au journal</Link>
-          </Button>
-          <h1 className="font-sans text-3xl lg:text-4xl font-black text-foreground mb-2">{title}</h1>
+          <Link to="/blog/" className="inline-flex items-center gap-2 text-sm font-bold text-nuit hover:text-bleu-athlace">
+            <ArrowLeft className="h-4 w-4" aria-hidden /> Retour au journal
+          </Link>
+          <h1 className="mt-10 border-t-2 border-nuit pt-8 font-black leading-[1.02] tracking-[-0.02em] text-[length:var(--text-display)] mb-4 max-w-[16ch]">{title}</h1>
           <p className="text-muted-foreground text-lg">Ce guide sera bientôt disponible.</p>
         </div>
       </section>

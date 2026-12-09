@@ -1,13 +1,18 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { JournalArticle } from '@/data/journal';
 
 export function FurtherReading({ link }: { link: JournalArticle['further'] }) {
-  return <section className="mt-12 border-t border-border pt-8">
-    <h2 className="text-2xl font-black text-foreground mb-4">Pour aller plus loin</h2>
-    <Button asChild variant="outline" className="h-auto whitespace-normal text-left gap-2">
-      <Link to={link.href}>{link.label}<ArrowRight className="h-4 w-4 shrink-0" /></Link>
-    </Button>
-  </section>;
+  return (
+    <section className="mt-14 border-t-2 border-nuit pt-6">
+      <p className="text-sm font-bold text-nuit/70 mb-3">Pour aller plus loin</p>
+      <h2 className="font-black text-2xl leading-snug">
+      <Link
+        to={link.href}
+        className="text-bleu-athlace underline active:text-nuit decoration-lime decoration-[3px] underline-offset-[6px] hover:decoration-bleu-athlace"
+      >
+        {link.label}
+      </Link>
+      </h2>
+    </section>
+  );
 }
