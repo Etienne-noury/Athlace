@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/dialog';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
-import { isFilled, prefillFromClub, type ClubPayload, type TeamDraft } from '@/lib/club-form';
+import { completionPercent, isFilled, prefillFromClub, type ClubPayload, type TeamDraft } from '@/lib/club-form';
 import { sportExtraLabel } from '@/data/club-form-catalog';
 
 const FIELDS: [keyof ClubPayload, string][] = [
@@ -75,48 +75,76 @@ function SubmissionsList() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('club_submissions')
-        .select('id, club_id, role, affiliation_match, submitted_at, payload')
-        .eq('status', 'submitted')
-        .order('submitted_at', { ascending: false });
+        .select('id, club_id, role, affiliation_match, submitted_at, payload, status, current_step, updated_at')
+        .in('status', ['submitted', 'draft'])
+        .order('updated_at', { ascending: false });
       if (error) throw error;
-      const subs = (data ?? []) as unknown as Submission[];
-      const ids = subs.map((s) => s.club_id).filter(Boolean) as string[];
+      const subs = (data ?? []) as unknown as (Submission & { status: string; current_step: number | null; updated_at: string })[];
+      const ids = [...new Set(subs.map((s) => s.club_id).filter(Boolean))] as string[];
       const names = new Map<string, string>();
       if (ids.length) {
-        const { data: cl } = await supabase.from('clubs_public').select('id, name').in('id', ids);
+        const { data: cl } = await supabase.from('clubs_public').select('id, name').in('id', ids.slice(0, 200));
         for (const c of cl ?? []) names.set(c.id as string, c.name as string);
       }
-      return subs.map((s) => ({ ...s, clubName: (s.club_id && names.get(s.club_id)) || s.payload?.new_club?.name || 'Club sans nom', isNew: !s.club_id }));
+      return subs.map((s) => ({
+        ...s,
+        clubName: (s.club_id && names.get(s.club_id)) || s.payload?.new_club?.name || 'Club pas encore choisi',
+        isNew: !s.club_id,
+        pct: completionPercent(s.payload ?? {}),
+      }));
     },
   });
 
   if (isLoading) return <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />;
-  if (!data?.length) return <p className="text-small text-nuit/70">Aucune fiche en attente.</p>;
+  const pending = (data ?? []).filter((s) => s.status === 'submitted');
+  const drafts = (data ?? []).filter((s) => s.status === 'draft');
+  const selected = pending.find((s) => s.id === openId) ?? pending[0];
+  const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : '-');
 
   return (
-    <div className="space-y-3">
-      {data.map((s) => (
-        <div key={s.id} className="rounded-2xl border bg-blanc">
-          <button type="button" onClick={() => setOpenId(openId === s.id ? null : s.id)}
-            className="flex w-full flex-wrap items-center gap-3 p-4 text-left" aria-expanded={openId === s.id}>
-            <div className="min-w-0 flex-1">
-              <p className="font-bold text-nuit">
-                {s.clubName}
-                {s.isNew && <span className="ml-2 rounded-pill bg-creme px-2 py-0.5 text-micro text-bleu-athlace">Nouveau club</span>}
-              </p>
-              <p className="text-small text-nuit/70">
-                <span className="capitalize">{s.role ?? '-'}</span> · envoyée le{' '}
-                {s.submitted_at ? new Date(s.submitted_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '-'}
-              </p>
+    <div className="flex flex-wrap items-start gap-5">
+      <aside aria-label="Fiches" className="w-full space-y-3 lg:w-72 lg:shrink-0">
+        <p className="px-1 text-micro font-bold uppercase text-nuit/70">À valider · {pending.length}</p>
+        {pending.length === 0 && <p className="rounded-2xl bg-blanc p-4 text-small text-nuit/70 ring-1 ring-black/5">Aucune fiche en attente.</p>}
+        {pending.map((s) => {
+          const on = selected?.id === s.id;
+          return (
+            <button key={s.id} type="button" onClick={() => setOpenId(s.id)} aria-pressed={on}
+              className={cn('flex w-full flex-col items-start gap-1 rounded-2xl p-4 text-left shadow-sm ring-1 ring-black/5',
+                on ? 'bg-nuit text-creme' : 'bg-blanc text-nuit hover:ring-bleu-athlace')}>
+              <span className="font-bold">{s.clubName}</span>
+              <span className={cn('text-micro', on ? 'text-creme/80' : 'text-nuit/70')}>
+                <span className="capitalize">{s.role ?? '-'}</span> · envoyée le {fmt(s.submitted_at)}
+              </span>
+              <span className="mt-1 flex flex-wrap gap-1"><AffBadge ok={s.affiliation_match} />
+                {s.isNew && <span className="rounded-pill bg-creme px-2 py-0.5 text-micro font-bold text-bleu-athlace">Nouveau club</span>}</span>
+            </button>
+          );
+        })}
+        <p className="px-1 pt-3 text-micro font-bold uppercase text-nuit/70">Brouillons · {drafts.length}</p>
+        {drafts.map((s) => (
+          <div key={s.id} className="space-y-2 rounded-2xl bg-blanc p-4 shadow-sm ring-1 ring-black/5">
+            <p className="text-small font-bold text-nuit">{s.clubName}</p>
+            <div className="h-1.5 rounded-full bg-muted" aria-hidden="true"><div className="h-1.5 rounded-full bg-bleu-athlace" style={{ width: `${s.pct}%` }} /></div>
+            <p className="text-micro text-nuit/70">Étape {s.current_step ?? 1} sur 5 · {s.pct} % · modifié le {fmt(s.updated_at)}</p>
+          </div>
+        ))}
+      </aside>
+      <div className="min-w-0 flex-[999_1_560px]">
+        {selected ? (
+          <div className="overflow-hidden rounded-3xl bg-blanc shadow-sm ring-1 ring-black/5">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-6 pt-5">
+              <h3 className="font-sans text-2xl font-black text-nuit">{selected.clubName}</h3>
+              <AffBadge ok={selected.affiliation_match} />
             </div>
-            <AffBadge ok={s.affiliation_match} />
-            <ChevronDown className={cn('h-4 w-4 text-nuit/70 transition-transform', openId === s.id && 'rotate-180')} />
-          </button>
-          {openId === s.id && (
-            <SubmissionDetail sub={s} onDone={() => { setOpenId(null); qc.invalidateQueries({ queryKey: ['admin-submissions'] }); }} />
-          )}
-        </div>
-      ))}
+            <SubmissionDetail key={selected.id} sub={selected} onDone={() => { setOpenId(null); qc.invalidateQueries({ queryKey: ['admin-submissions'] }); qc.invalidateQueries({ queryKey: ['admin-overview-submissions'] }); }} />
+          </div>
+        ) : (
+          <div className="rounded-3xl border-2 border-dashed border-nuit/20 p-10 text-center text-small text-nuit/70">
+            Quand un club envoie sa fiche, elle s’affiche ici, comparée aux données de la fédération.
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -321,10 +349,6 @@ export function ClubSubmissionsAdmin() {
   const [view, setView] = useState<'submissions' | 'conflicts'>('submissions');
   return (
     <section className="space-y-6">
-      <div className="space-y-1">
-        <h2 className="font-sans text-2xl font-black text-nuit">Fiches clubs</h2>
-        <p className="text-small text-nuit/70">Fiches envoyées par les clubs et conflits avec les nouvelles données des fédérations.</p>
-      </div>
       <div className="flex gap-2" role="tablist">
         {([['submissions', 'Fiches envoyées'], ['conflicts', 'Conflits']] as const).map(([v, l]) => (
           <button key={v} type="button" role="tab" aria-selected={view === v} onClick={() => setView(v)}
