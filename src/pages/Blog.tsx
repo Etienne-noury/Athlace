@@ -4,9 +4,7 @@ import { PageTitle } from '@/components/PageTitle';
 import {
   JOURNAL_ARTICLES,
   JOURNAL_CATEGORIES,
-  JOURNAL_TUTORIALS,
   filterJournalArticles,
-  isTutorialPublished,
   type JournalArticle,
 } from '@/data/journal';
 import { getPopularDisciplines } from '@/data/disciplines';
@@ -65,7 +63,6 @@ export default function Blog() {
   const side = others.slice(0, 2);
   const rest = others.slice(2);
   const everything = category === 'Tous';
-  const tutorials = JOURNAL_TUTORIALS.filter((t) => isAdmin || isTutorialPublished(t));
 
   return (
     <Layout>
@@ -157,48 +154,6 @@ export default function Blog() {
           )}
         </div>
       </section>
-
-      {/* Prise en main d'Athlace : un cadre façon carnet, le titre posé sur le trait */}
-      {everything && tutorials.length > 0 && (
-        <section className="bg-creme pb-14 pt-6 lg:pb-20">
-          <div className="container mx-auto px-4">
-            <div className="relative border-2 border-nuit px-5 pb-8 pt-12 lg:px-10 lg:pb-12 lg:pt-16">
-              <h2 className="absolute -top-[0.6em] left-4 bg-creme px-3 font-black leading-none text-[length:var(--text-section)] lg:left-8">
-                Prise en main
-              </h2>
-              <p className="max-w-[52ch] text-lg text-nuit/80">
-                Les pas à pas pour bien utiliser Athlace, que tu cherches un club ou que tu en gères un.
-              </p>
-              <ul className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-                {tutorials.map((tuto) => {
-                  const published = isTutorialPublished(tuto);
-                  const to = tuto.articleId ? `/blog/${tuto.articleId}/` : tuto.href;
-                  return (
-                    <li key={tuto.id}>
-                      {tuto.videoUrl ? (
-                        <div className="aspect-video overflow-hidden rounded-md bg-nuit">
-                          <iframe src={tuto.videoUrl} title={tuto.title} className="h-full w-full" loading="lazy" allowFullScreen />
-                        </div>
-                      ) : (
-                        <Slot label="Emplacement vidéo ou capture (16:9), à produire" className="aspect-video text-nuit" />
-                      )}
-                      <p className="mt-4 flex flex-wrap items-center gap-2 text-sm font-bold text-bleu-athlace">
-                        {tuto.audience === 'Club' ? 'Pour les clubs' : 'Pour les sportifs'}
-                        {tuto.soon && <span className="rounded-md bg-lime px-2 py-0.5 text-xs text-nuit">Bientôt</span>}
-                        {!published && <span className="rounded-md bg-nuit px-2 py-0.5 text-xs text-creme">Admin</span>}
-                      </p>
-                      <h3 className="mt-1 font-black text-xl leading-snug">{tuto.title}</h3>
-                      <Link to={to} className="mt-3 inline-block text-sm font-bold text-nuit underline decoration-bleu-athlace decoration-2 underline-offset-4 hover:text-bleu-athlace">
-                        {tuto.action}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Les autres entrées du carnet */}
       {rest.length > 0 && (

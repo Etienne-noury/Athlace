@@ -9,6 +9,7 @@ import { AppointmentForm } from '@/components/clubs/AppointmentForm';
 import { useAuth } from '@/lib/auth';
 import { PageTitle } from '@/components/PageTitle';
 import { ASkyline } from '@/components/brand/ASkyline';
+import { OnboardingTutorials } from '@/components/journal/OnboardingTutorials';
 import communityPhoto from '@/assets/espace-club-community.jpg';
 import { SoonBadge } from '@/components/ui/SoonBadge';
 import { clubFormPath } from '@/lib/club-form-access';
@@ -196,6 +197,8 @@ export default function ClubsB2B() {
           </div>
         </div>
       </section>
+
+      <OnboardingTutorials audience="Club" />
 
       <section className="bg-creme py-16 lg:py-24">
         <div className="container mx-auto px-4">
