@@ -68,3 +68,27 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
 export const getJournalArticle = (id?: string) => JOURNAL_ARTICLES.find((article) => article.id === id);
 export const filterJournalArticles = (category: typeof JOURNAL_CATEGORIES[number]) =>
   category === 'Tous' ? JOURNAL_ARTICLES : JOURNAL_ARTICLES.filter((article) => article.category === category);
+/**
+ * Tutos de prise en main d'Athlace. Un tuto sans `videoUrl` ni `articleId` n'est pas encore produit :
+ * il n'apparaît qu'aux admins (emplacement à remplir). `href` pointe vers la fonction réelle du site.
+ */
+export interface JournalTutorial {
+  id: string;
+  title: string;
+  audience: 'Sportif' | 'Club';
+  href: string;
+  action: string;
+  soon?: boolean;
+  videoUrl?: string;
+  articleId?: string;
+}
+
+export const JOURNAL_TUTORIALS: JournalTutorial[] = [
+  { id: 'trouver-un-club', title: 'Trouver un club près de chez toi', audience: 'Sportif', href: '/clubs/', action: 'Ouvrir la recherche' },
+  { id: 'favoris', title: 'Enregistrer tes clubs favoris', audience: 'Sportif', href: '/compte/inscription/', action: 'Créer mon compte' },
+  { id: 'reclamer-sa-fiche', title: 'Retrouver et réclamer la fiche de ton club', audience: 'Club', href: '/pour-les-clubs/#trouver-ma-fiche', action: 'Retrouver ma fiche' },
+  { id: 'remplir-sa-fiche', title: 'Bien remplir ta fiche club', audience: 'Club', href: '/pour-les-clubs/', action: 'Voir l’espace club' },
+  { id: 'gerer-son-club', title: 'Gérer ton club avec Athlace Club', audience: 'Club', href: '/pour-les-clubs/', action: 'Découvrir l’offre club', soon: true },
+];
+
+export const isTutorialPublished = (t: JournalTutorial) => Boolean(t.videoUrl || t.articleId);
