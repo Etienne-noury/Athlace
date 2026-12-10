@@ -89,7 +89,7 @@ export function HeroSection() {
                   onChange={(value) => { setSearchQuery(value); if (value.trim()) setAroundMe(false); }}
                   onPickSport={(id) => { setSelectedDiscipline(id); setSelectedSub('all'); }}
                   placeholder="Ta ville, ton sport ou un club…"
-                  inputClassName="pl-12 h-14 text-base border border-nuit/50 bg-creme focus-visible:ring-primary"
+                  inputClassName="pl-12 h-14 text-base border border-nuit/60 bg-creme focus-visible:ring-primary"
                 />
                 <DisciplineFilter
                   sport={selectedDiscipline}
@@ -100,7 +100,7 @@ export function HeroSection() {
                   showSub={false}
                   layout="inline"
                   className="w-full lg:w-auto"
-                  triggerClassName="h-14 w-full lg:w-64 border border-nuit/50 bg-creme"
+                  triggerClassName="h-14 w-full lg:w-64 border border-nuit/60 bg-creme"
                   contentClassName="z-[2000]"
                 />
                 <Button type="submit" size="lg" className="h-14 px-8 text-base font-bold active:translate-y-px">

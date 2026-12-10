@@ -56,7 +56,7 @@ export function Footer() {
               <img src="/logos/logotype-creme-lime.png" alt="Athlace" className="h-24 lg:h-28 w-auto object-contain" />
             </div>
             <p className="text-creme text-sm leading-relaxed">
-              Le répertoire national des clubs sportifs en France. Trouvez, comparez et inscrivez-vous aux clubs près de chez vous.
+              Le répertoire national des clubs sportifs en France. Trouve, compare et inscris-toi dans un club près de chez toi.
             </p>
             <div className="flex gap-3">
               {socialLinks.map((social) => (

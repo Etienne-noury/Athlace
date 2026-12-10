@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { sportCover } from '@/lib/photos';
 import { useAvailableDisciplines, formatClubCount } from '@/hooks/useAvailableDisciplines';
@@ -43,7 +42,7 @@ export function SportsTypoIndex({ items, className }: { items: Item[]; className
                       isActive ? 'opacity-100' : 'opacity-0',
                     )}
                   >
-                    Voir <ArrowRight className="h-4 w-4" />
+                    Voir les clubs
                   </span>
                 )}
               </span>

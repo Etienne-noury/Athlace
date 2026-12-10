@@ -334,7 +334,7 @@ export default function Recherche() {
             >
               <SheetHeader>
                 <SheetTitle>Filtres</SheetTitle>
-                <SheetDescription>Affinez votre recherche</SheetDescription>
+                <SheetDescription>Affine ta recherche</SheetDescription>
               </SheetHeader>
               <div className="space-y-6 mt-6 flex-1">
                 {/* Same filters as sidebar */}
@@ -379,8 +379,8 @@ export default function Recherche() {
           <section className="mb-6">
             <h1 className="text-2xl lg:text-3xl font-black text-foreground mb-2">{pageHeading}</h1>
             <p className="text-muted-foreground">
-              {locationPending ? 'Localisation en cours… Autorisez l’accès à votre position si votre navigateur le demande.' : isLoading ? 'Recherche en cours…' : <>{totalCount} club{totalCount > 1 ? 's' : ''} trouvé{totalCount > 1 ? 's' : ''}</>}
-              {!locationPending && !isLoading && aroundRequested && visitorPosition ? `${searchResult.radiusKm ? ` dans un rayon de ${searchResult.radiusKm} km` : ''} autour de vous${placeName ? ` (${placeName})` : ''}` : ''}
+              {locationPending ? 'Localisation en cours… Autorise l’accès à ta position si ton navigateur le demande.' : isLoading ? 'Recherche en cours…' : <>{totalCount} club{totalCount > 1 ? 's' : ''} trouvé{totalCount > 1 ? 's' : ''}</>}
+              {!locationPending && !isLoading && aroundRequested && visitorPosition ? `${searchResult.radiusKm ? ` dans un rayon de ${searchResult.radiusKm} km` : ''} autour de toi${placeName ? ` (${placeName})` : ''}` : ''}
               {!isLoading && !aroundRequested && nearCity && searchResult.radiusKm ? ` dans un rayon de ${searchResult.radiusKm} km autour ${/^[aeiouyhàâéèêîôûAEIOUYHÉÈÊ]/.test(nearCity.name) ? "d’" : "de "}${nearCity.name}` : ''}
             </p>
             {aroundRequested && locationStatus === 'unavailable' && (

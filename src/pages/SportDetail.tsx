@@ -217,7 +217,7 @@ export default function SportDetail() {
       {practices.length > 0 && (
         <section id="pratiques" className="scroll-mt-32 container mx-auto px-4 pt-12 space-y-5">
           <h2 className="font-sans text-2xl lg:text-3xl font-black">
-            {sport.parentId ? `Les autres pratiques : ${root.name}` : 'Choisissez votre façon de pratiquer'}
+            {sport.parentId ? `Les autres pratiques : ${root.name}` : 'Choisis ta façon de pratiquer'}
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {practices.map((p) => (
@@ -291,7 +291,7 @@ export default function SportDetail() {
                 ))}
               <Button variant="outline" className="self-start" asChild>
                 <Link to={allClubsUrl}>
-                  Chercher près de chez moi <ArrowRight className="ml-2 h-4 w-4" />
+                  Chercher près de chez moi
                 </Link>
               </Button>
             </div>

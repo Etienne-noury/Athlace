@@ -76,7 +76,7 @@ const navItems: NavItem[] = [
 type MenuLink = { label: string; description: string; href: string | null; icon: typeof Compass };
 
 const localisationMenuLinks: MenuLink[] = [
-  { label: 'Autour de moi', description: 'Les clubs proches de votre position', href: '/clubs/?autour=1', icon: LocateFixed },
+  { label: 'Autour de moi', description: 'Les clubs proches de ta position', href: '/clubs/?autour=1', icon: LocateFixed },
   { label: 'Par ville', description: 'Cherchez parmi toutes les villes', href: '/clubs/tout/?onglet=villes', icon: MapPin },
   { label: 'Par département', description: 'Tous les départements, en un clic', href: '/clubs/tout/?onglet=departements', icon: Map },
   { label: 'Par région', description: 'Les clubs région par région', href: '/clubs/tout/?onglet=regions', icon: Map },

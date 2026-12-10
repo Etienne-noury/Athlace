@@ -81,7 +81,7 @@ export default function Favorites() {
         ) : favorites.length === 0 ? (
           <div className="text-center py-16 border border-dashed border-border rounded-2xl bg-muted">
             <img src="/brand/picto-info-bleu.svg" alt="" className="h-16 w-auto mx-auto mb-4" />
-            <p className="text-muted-foreground">Vous n'avez pas encore de club favori.</p>
+            <p className="text-muted-foreground">Tu n'as pas encore de club favori.</p>
             <Button className="mt-4" asChild>
               <Link to="/clubs/">Découvrir des clubs</Link>
             </Button>

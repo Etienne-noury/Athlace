@@ -18,11 +18,11 @@ export default function Recruitment() {
         <div className="space-y-4">
           <div className="bg-card border border-border rounded-xl p-6">
             <h2 className="font-sans text-xl font-black">Développeur full-stack</h2>
-            <p className="text-sm text-muted-foreground mt-1">Paris · CDI · Développement</p>
+            <p className="text-sm text-muted-foreground mt-1">Paris, CDI, développement</p>
           </div>
           <div className="bg-card border border-border rounded-xl p-6">
             <h2 className="font-sans text-xl font-black">Chargé de partenariats clubs</h2>
-            <p className="text-sm text-muted-foreground mt-1">Paris / Lyon · CDI · Commercial</p>
+            <p className="text-sm text-muted-foreground mt-1">Paris ou Lyon, CDI, commercial</p>
           </div>
         </div>
         <Button className="mt-8" asChild>

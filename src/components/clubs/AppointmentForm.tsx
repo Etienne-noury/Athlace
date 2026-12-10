@@ -27,7 +27,7 @@ export function AppointmentForm() {
     } catch { setError("L'envoi a échoué, réessayez dans un instant."); }
     finally { setSending(false); }
   };
-  if (done) return <div className="py-8 text-center" role="status"><CheckCircle className="h-10 w-10 mx-auto text-primary mb-4" /><p className="text-xl font-bold">Merci ! Nous revenons vers vous sous 48 h pour fixer un créneau.</p></div>;
+  if (done) return <div className="py-8 text-center" role="status"><CheckCircle className="h-10 w-10 mx-auto text-primary mb-4" /><p className="text-xl font-bold">Merci ! Nous revenons vers toi sous 48 h pour fixer un créneau.</p></div>;
   const field = (key: Exclude<keyof typeof form, 'needs' | 'message'>, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => <div className="space-y-2"><Label htmlFor={`rdv-${key}`}>{label}</Label><Input id={`rdv-${key}`} value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} {...props} /></div>;
   return <form onSubmit={submit} noValidate className="grid gap-4 sm:grid-cols-2">
     {field('club_name', 'Nom du club *', { required: true, maxLength: 200, autoComplete: 'organization' })}

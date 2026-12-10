@@ -5,6 +5,7 @@ import { PHOTO_CREDITS } from '@/data/photo-credits';
 import { usePublishedFederations } from '@/hooks/usePublishedFederations';
 import { getSportPhoto, getSportSchema, PHOTO_SLOT_SUBJECT, type PhotoSlot } from './sport-media';
 import '@/styles/sport-guide.css';
+import { Medal, Trophy, Brain, Compass, Dumbbell, Footprints, Gauge, Handshake, Heart, HeartPulse, Landmark, Leaf, MoveHorizontal, Palette, PersonStanding, ShieldCheck, Sparkles, Target, Zap, type LucideIcon } from 'lucide-react';
 
 /** Matériel du sport, même référentiel que l'étape 4 du questionnaire club (src/data/club-form-catalog.ts). */
 export interface SportEquipment { provided: string[]; toBuy: string[] }
@@ -36,25 +37,25 @@ function Equipment({ equipment, dark }: { equipment?: SportEquipment; dark?: boo
  * (voir docs/PHOTOS-ET-SCHEMAS.md).
  */
 
-const BENEFIT_ICONS: [RegExp, string][] = [
-  [/endurance|cardio|souffle|santé cardio/i, '🫀'],
-  [/force|puissance|renforcement|haut du corps|densité/i, '💪'],
-  [/vitesse|explosiv|réflexe|détente/i, '⚡'],
-  [/équilibre|gainage|posture|glisse/i, '🧘'],
-  [/souplesse/i, '🤸'],
-  [/équipe|collectif|cohésion|solidarit|lien social|convivialit|mixit|fair-play|équipage|intergénération|avec son chien|lien avec/i, '🤝'],
-  [/concentration|patience|calme|mental|réflexion|logique|mémoire|stratégi|tactique|lecture|décision|précision|sang-froid/i, '🧠'],
-  [/confiance|courage|dépassement|maîtrise|stress|émotions|ténacité|persévérance/i, '🦁'],
-  [/coordination|adresse|dextérité|habileté|agilité/i, '🎯'],
-  [/nature|plein air|découverte|contact|émerveillement|liberté|mer|océan|curiosit/i, '🌿'],
-  [/patrimoine/i, '🏛️'],
-  [/santé|bien-être|sans chocs|sans contact|à vie|toute la vie/i, '❤️'],
-  [/autonomie|responsabilit|rigueur|discipline|gestion du risque|orientation|météo/i, '🧭'],
-  [/expression|artistique|rythme|respect|éducation/i, '🎨'],
-  [/sensation|pilotage|culture/i, '🎢'],
-  [/marche|course|polyvalence|jambes/i, '🏃'],
+const BENEFIT_ICONS: [RegExp, LucideIcon][] = [
+  [/endurance|cardio|souffle|santé cardio/i, HeartPulse],
+  [/force|puissance|renforcement|haut du corps|densité/i, Dumbbell],
+  [/vitesse|explosiv|réflexe|détente/i, Zap],
+  [/équilibre|gainage|posture|glisse/i, PersonStanding],
+  [/souplesse/i, MoveHorizontal],
+  [/équipe|collectif|cohésion|solidarit|lien social|convivialit|mixit|fair-play|équipage|intergénération|avec son chien|lien avec/i, Handshake],
+  [/concentration|patience|calme|mental|réflexion|logique|mémoire|stratégi|tactique|lecture|décision|précision|sang-froid/i, Brain],
+  [/confiance|courage|dépassement|maîtrise|stress|émotions|ténacité|persévérance/i, ShieldCheck],
+  [/coordination|adresse|dextérité|habileté|agilité/i, Target],
+  [/nature|plein air|découverte|contact|émerveillement|liberté|mer|océan|curiosit/i, Leaf],
+  [/patrimoine/i, Landmark],
+  [/santé|bien-être|sans chocs|sans contact|à vie|toute la vie/i, Heart],
+  [/autonomie|responsabilit|rigueur|discipline|gestion du risque|orientation|météo/i, Compass],
+  [/expression|artistique|rythme|respect|éducation/i, Palette],
+  [/sensation|pilotage|culture/i, Gauge],
+  [/marche|course|polyvalence|jambes/i, Footprints],
 ];
-const benefitIcon = (t: string) => BENEFIT_ICONS.find(([r]) => r.test(t))?.[1] ?? '✨';
+const benefitIcon = (t: string): LucideIcon => BENEFIT_ICONS.find(([r]) => r.test(t))?.[1] ?? Sparkles;
 const sentences = (t: string) => t.split(/(?<=[.!])\s+(?=[A-ZÀ-Ý])/).map((x) => x.trim()).filter(Boolean);
 const BUDGET_LABEL = ['', 'Accessible', 'Modéré', 'Élevé'];
 
@@ -210,7 +211,7 @@ const SPORT_NAV: [string, string][] = [
 export function SportGuideSection({ id, name, guide, icon, verifiedOn, equipment }: { id: string; name: string; guide: SportGuide; icon: string; verifiedOn: string; equipment?: SportEquipment }) {
   const r = guide.repere;
   const ageLabel = r?.age ?? 'Tout âge';
-  const extra = [...guide.offres.map((o) => `🎈 ${o}`), ...guide.handi.map((o) => `♿ ${o}`)];
+  const extra = [...guide.offres, ...guide.handi.map((o) => `Handisport : ${o}`)];
   const comp = [...guide.competitions].reverse();
   const n = guide.budget.niveau;
 
@@ -302,7 +303,7 @@ export function SportGuideSection({ id, name, guide, icon, verifiedOn, equipment
           </div>
           <div className="pyr-side">
             <SectionHead index={6} label="Compétitions" title="Compétitions, du club au haut niveau" />
-            <div className="medal">{comp.length > 1 ? '🏆' : '🎖️'}</div>
+            <div className="medal">{comp.length > 1 ? <Trophy aria-hidden className="h-14 w-14" /> : <Medal aria-hidden className="h-14 w-14" />}</div>
             <h3>{comp.length > 1 ? 'Monte les marches' : 'Le plaisir avant tout'}</h3>
             <p>
               {comp.length > 1
@@ -319,7 +320,7 @@ export function SportGuideSection({ id, name, guide, icon, verifiedOn, equipment
           <div className="bb">
             <div className="benef">
               {guide.bienfaits.map((b) => (
-                <div className="bf" key={b}><div className="ic">{benefitIcon(b)}</div><b>{b}</b></div>
+                <div className="bf" key={b}><div className="ic">{(() => { const Icon = benefitIcon(b); return <Icon aria-hidden className="h-5 w-5" />; })()}</div><b>{b}</b></div>
               ))}
             </div>
             <div className="budget">
@@ -403,7 +404,7 @@ export function DisciplineGuideSection({
             <p>{guide.pourQui}</p>
           </div>
           <div>
-            <h3 className="subh">🎒 Matériel et tenue</h3>
+            <h3 className="subh">Matériel et tenue</h3>
             <ul className="checks dark">{sentences(guide.materiel).map((x) => <li key={x}>{x}</li>)}</ul>
             <Equipment equipment={equipment} dark />
           </div>

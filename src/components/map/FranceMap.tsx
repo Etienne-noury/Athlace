@@ -423,7 +423,6 @@ export function FranceMap({
       const key = `${club.coordinates.lat.toFixed(5)},${club.coordinates.lng.toFixed(5)}`;
       if ((byPosition.get(key)?.length ?? 0) > 1) return;
       const discipline = getDisciplineById(club.discipline);
-      const icon = discipline?.icon ?? "🏆";
       const disciplineName = club.disciplineName;
 
       const marker = L.marker([club.coordinates.lat, club.coordinates.lng], { title: club.name, alt: club.name });
@@ -444,13 +443,10 @@ export function FranceMap({
       popup.style.minWidth = "220px";
       const tags = document.createElement("div");
       tags.style.cssText = "margin-bottom:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;";
-      const iconEl = document.createElement("span");
-      iconEl.style.fontSize = "20px";
-      iconEl.textContent = icon;
       const disciplineEl = document.createElement("span");
       disciplineEl.style.cssText = "font-size:12px; padding:2px 8px; border-radius:999px; background: hsl(var(--muted)); color: hsl(var(--muted-foreground));";
       disciplineEl.textContent = disciplineName;
-      tags.append(iconEl, disciplineEl);
+      tags.append(disciplineEl);
       const nameEl = document.createElement("div");
       nameEl.style.cssText = "font-weight:600; color:hsl(var(--foreground)); margin-bottom:4px;";
       nameEl.textContent = club.name;

@@ -797,7 +797,7 @@ function AdminShell({ lastRefresh, stats, dataSection }: {
         <Link to="/" className="mb-1 hidden px-3 lg:block" aria-label="Retour au site Athlace">
           <img src="/logos/logotype-creme-lime.png" alt="Athlace" className="h-9 w-auto" />
         </Link>
-        <p className="mb-5 hidden px-3 text-micro font-bold uppercase tracking-wider text-lime lg:block">Administration</p>
+        <p className="mb-5 hidden px-3 text-sm font-bold text-lime lg:block">Administration</p>
         {NAV.map(({ id, label, icon: Icon, soon }) => {
           const on = section === id;
           const n = badges[id] ?? 0;

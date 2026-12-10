@@ -42,9 +42,9 @@ function InfoCard({ question, answer, text, action, to, photo, tone }: InfoCardP
       {/* Verso : réponse + action */}
       <div
         className={cn(
-          'absolute inset-0 flex flex-col items-center justify-center gap-6 p-8 text-center opacity-0 transition-opacity duration-300',
-          'group-hover:opacity-100 group-focus-within:opacity-100',
-          open && 'opacity-100',
+          'absolute inset-0 flex flex-col items-center justify-center gap-6 p-8 text-center invisible opacity-0 transition-[opacity,visibility] duration-300',
+          'group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100',
+          open && 'visible opacity-100',
           tone === 'bleu' ? 'bg-bleu-athlace text-creme' : 'bg-lime text-nuit',
         )}
       >
@@ -54,7 +54,7 @@ function InfoCard({ question, answer, text, action, to, photo, tone }: InfoCardP
           to={to}
           className={cn(
             'mt-4 rounded-pill px-6 py-3 text-sm font-bold transition-colors',
-            tone === 'bleu' ? 'bg-creme text-bleu-athlace hover:bg-blanc' : 'bg-nuit text-creme hover:bg-nuit/85',
+            tone === 'bleu' ? 'bg-creme text-bleu-athlace hover:bg-blanc focus-visible:outline-lime' : 'bg-nuit text-creme hover:bg-nuit/85 focus-visible:outline-nuit',
           )}
         >
           {action}
