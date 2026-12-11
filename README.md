@@ -14,7 +14,7 @@ Le projet est édité avec [Lovable](https://lovable.dev) : les modifications fa
 
 | Dossier | Rôle |
 | --- | --- |
-| `src/pages/` | Une page = une route (voir `src/App.tsx` pour la table des routes). Une page trop longue est découpée dans un sous-dossier à son nom (ex. `my-club/` pour « Mon club »). |
+| `src/pages/` | Une page = une route (voir `src/App.tsx` pour la table des routes). Une page trop longue est découpée dans un sous-dossier à son nom (ex. `my-club/` pour « Mon club », `admin/` pour l'administration : coquille `AdminShell.tsx` et lecture des fichiers d'import `import-parsers.ts`). |
 | `src/components/` | Composants réutilisables, rangés par domaine (`clubs`, `map`, `search`, `admin`, `auth`, `layout`…). `ui/` = composants shadcn générés. |
 | `src/lib/` | Logique sans affichage : accès aux données (`api/`), authentification (`auth.tsx`), formulaire club (`club-form.ts`), helpers (`safe-url.ts`, `geo.ts`…). |
 | `src/hooks/` | Hooks React partagés. |
@@ -33,7 +33,8 @@ Presque tous sont imposés par les outils, qui vont les chercher à cet endroit 
 | --- | --- |
 | `package.json`, `package-lock.json` | Dépendances npm et scripts (`dev`, `build`, `lint`, `test`). Le lockfile fige les versions exactes. |
 | `index.html` | Page HTML d'entrée chargée par Vite ; le code démarre dans `src/main.tsx`. |
-| `vite.config.ts` | Configuration unique : serveur de développement, build (alias `@/` vers `src/`, plugins Lovable), traitement du CSS (Tailwind, préfixes) et tests Vitest (environnement navigateur simulé, fichiers dans `src/test/`). |
+| `vite.config.ts` | Serveur de développement, build (alias `@/` vers `src/`, plugins Lovable) et tests Vitest (environnement navigateur simulé, fichiers dans `src/test/`). |
+| `postcss.config.js` | Traitement du CSS (Tailwind, préfixes navigateurs). Doit rester un fichier à part : l'aperçu Lovable ne trouve Tailwind que par lui (écran blanc sinon, voir `AGENTS.md`). |
 | `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json` | TypeScript : réglages communs, code du site, fichiers de configuration. |
 | `eslint.config.js` | Règles de qualité du code (`npm run lint`). |
 | `tailwind.config.ts` | Tailwind CSS : couleurs et polices de la charte. |
@@ -68,4 +69,5 @@ Les variables nécessaires sont dans `.env` (URL et clé publique Supabase, clé
 - Supprimer son compte efface toutes ses données (fonction `delete-account` + cascade en base).
 - Tout lien externe affiché sur le site passe par `safeExternalUrl` (`src/lib/safe-url.ts`).
 - Aucune donnée venant de la base n'est insérée comme HTML brut : textes affichés par React ou, pour les popups de carte Leaflet, via des éléments DOM et `textContent`.
-- Tests de sécurité permanents dans `src/test/security/` (lancés avec `npm test`) : ils échouent si un motif dangereux réapparaît (HTML brut construit avec des données, `innerHTML`, `dangerouslySetInnerHTML` hors liste blanche).
+- Tests de sécurité permanents dans `src/test/security/` (lancés avec `npm test`) : ils échouent si un motif dangereux réapparaît (HTML brut construit avec des données, `innerHTML`, `dangerouslySetInnerHTML` hors liste blanche), si une fonction edge admin oublie `requireAdmin`, si une nouvelle fonction edge n'est pas classée (admin ou publique, avec la raison), si une fonction désactive la vérification du JWT sans être prévue, ou si le site écrit dans `user_roles`.
+- Le rôle admin vient uniquement de la table `user_roles`, que personne ne peut écrire depuis l'API (aucune policy d'écriture, aucun droit d'insertion) : un admin s'ajoute à la main dans la base. `src/test/security/verifications-base.sql` rassemble les vérifications de la base à relancer en lecture seule (RLS, policies, fonctions, rôle admin, contacts).
