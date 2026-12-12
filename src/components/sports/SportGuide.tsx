@@ -4,6 +4,7 @@ import { safeExternalUrl } from '@/lib/safe-url';
 import type { DisciplineGuide, GuideSource, SportGuide } from '@/data/sport-guides';
 import { PHOTO_CREDITS } from '@/data/photo-credits';
 import { usePublishedFederations } from '@/hooks/usePublishedFederations';
+import { getProgression } from '@/data/sport-progression';
 import { getSportPhoto, getSportSchema, PHOTO_SLOT_SUBJECT, type PhotoSlot } from './sport-media';
 import '@/styles/sport-guide.css';
 
@@ -167,31 +168,43 @@ function PourQui({ n, ids, name, title, text, tags }: { n: number; ids: string[]
   );
 }
 
-function Progresser({ n, guide }: { n: number; guide: SportGuide }) {
-  // Les compétitions sont rangées de la base (local) au sommet (international) dans les fiches.
-  const comp = guide.competitions;
-  const stairs = comp.length > 1;
-  const tone = (i: number) => (i === comp.length - 1 ? 'top' : i === comp.length - 2 ? 'blue' : i === Math.floor((comp.length - 1) / 2) ? 'line' : '');
+function Progresser({ n, id, guide }: { n: number; id: string; guide: SportGuide }) {
+  const { marches, aCote, libre } = getProgression(id, guide.competitions);
+  const stairs = marches.length > 1;
+  const list = stairs ? aCote : [...marches, ...aCote];
+  const last = marches.length - 1;
+  const tone = (i: number) => (i === last ? 'top' : i === last - 1 ? 'blue' : i === last - 2 && last >= 3 ? 'line' : '');
   return (
     <section className="sec" id="sf-progresser">
       <div className="container mx-auto px-4 col wide">
         <Head
           n={n}
           label="Progresser"
-          title={stairs ? 'Monte les marches, à ton rythme' : 'Progresse à ton rythme'}
+          title={stairs ? 'Monte les marches, à ton rythme' : libre ? 'Progresse à ton rythme' : 'Si tu veux te mesurer aux autres'}
           lead={stairs
             ? "La compétition commence près de chez toi. Tu t'arrêtes à la marche qui te plaît : beaucoup pratiquent toute leur vie en loisir."
-            : 'Ici, pas de course aux titres : on progresse pour soi et avec les autres.'}
+            : libre
+              ? 'Ici, pas de course aux titres : on progresse pour soi et avec les autres.'
+              : "La compétition n'est jamais obligatoire. Si l'envie te prend, voici ce qui existe."}
         />
         {guide.niveaux.length > 0 && (
           <ol className="levels">{guide.niveaux.map((lv, i) => <li key={i}><span className="num">{i + 1}</span><span>{lv}</span></li>)}</ol>
         )}
-        {comp.length > 0 && (
-          <ol className="stairs" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(${comp.length > 4 ? 180 : 220}px, 100%), 1fr))` }}>
-            {comp.map((c, i) => (
-              <li key={i} className={tone(i)} style={{ minHeight: `${stairs ? 130 + (150 * i) / (comp.length - 1) : 130}px` }}>{c}</li>
+        {stairs && (
+          <ol className="stairs" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(${marches.length > 4 ? 170 : 210}px, 100%), 1fr))` }}>
+            {marches.map((c, i) => (
+              <li key={i} className={tone(i)} style={{ minHeight: `${130 + (150 * i) / last}px` }}>
+                <small>{i === 0 ? 'Pour commencer' : i === last ? 'Le sommet' : `Marche ${i + 1}`}</small>
+                <span>{c}</span>
+              </li>
             ))}
           </ol>
+        )}
+        {list.length > 0 && (
+          <div className="aside">
+            {stairs && <span className="lbl">Et aussi, en parallèle</span>}
+            <ul>{list.map((c) => <li key={c}>{c}</li>)}</ul>
+          </div>
         )}
       </div>
     </section>
@@ -338,7 +351,7 @@ export function SportGuideSection({
       <Materiel n={3} ids={ids} name={name} text={guide.materiel} equipment={equipment} />
       <Bienfaits n={4} guide={guide} title="Ce que ce sport t'apporte" />
       <PourQui n={5} ids={ids} name={name} title="À qui s'adresse ce sport ?" text={guide.pourQui} tags={tags} />
-      <Progresser n={6} guide={guide} />
+      <Progresser n={6} id={id} guide={guide} />
       <Practices
         n={7}
         practices={practices}

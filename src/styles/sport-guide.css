@@ -48,6 +48,7 @@
 .sf .num { flex: none; width: 36px; height: 36px; border-radius: 12px; background: var(--sf-lime); color: var(--sf-navy); display: flex; align-items: center; justify-content: center; font-weight: 900; }
 
 @media (max-width: 767px) {
+  .sf .stairs li { min-height: 0 !important; }
   .sf .sec { padding-top: 64px; }
   .sf .sec.band { margin-top: 64px; padding-top: 56px; padding-bottom: 56px; }
   .sf .split { gap: 32px; }
@@ -108,7 +109,12 @@
 .sf .levels { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 10px; }
 .sf .levels li { display: flex; gap: 14px; align-items: flex-start; font-size: 15px; line-height: 23px; }
 .sf .stairs { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; align-items: end; }
-.sf .stairs li { background: var(--sf-white); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; align-items: flex-end; font-size: 14px; line-height: 21px; font-weight: 700; }
+.sf .stairs li { background: var(--sf-white); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; font-size: 14px; line-height: 21px; font-weight: 700; }
+.sf .stairs small { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; }
+.sf .aside { display: flex; flex-direction: column; gap: 10px; }
+.sf .aside .lbl { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sf-blue); }
+.sf .aside ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+.sf .aside li { background: var(--sf-white); border-radius: 20px; padding: 18px 22px; border-left: 4px solid var(--sf-blue); font-size: 15px; line-height: 23px; }
 .sf .stairs li.line { background: var(--sf-cream); border: 2px solid var(--sf-blue); }
 .sf .stairs li.blue { background: var(--sf-blue); color: var(--sf-cream); }
 .sf .stairs li.top { background: var(--sf-navy); color: var(--sf-lime); }
