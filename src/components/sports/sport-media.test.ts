@@ -46,8 +46,16 @@ describe('schémas des fiches sport', () => {
     expect(Object.keys(SPORT_SCHEMA_TEXTS).filter((k) => !__media.schemaKeys.includes(k))).toEqual([]);
   });
 
+  it('chaque sport a son schéma, avec une ligne de légende par pastille numérotée', () => {
+    expect(Object.entries(SPORT_GUIDES).filter(([id, g]) => g.schema !== id).map(([id]) => id)).toEqual([]);
+    for (const key of __media.schemaKeys) {
+      const { svg, legend } = getSportSchema(key)!;
+      expect((svg ?? '').match(/<circle[^>]*r="21"/g)?.length, key).toBe(legend.length);
+    }
+  });
+
   it('les couleurs de la charte passent par les variables CSS', () => {
-    const svg = getSportSchema('rugby')!.svg;
+    const svg = getSportSchema('basketball')!.svg;
     expect(svg).toContain('hsl(var(--bleu-athlace))');
     expect(svg).not.toMatch(/#415CAF/i);
   });

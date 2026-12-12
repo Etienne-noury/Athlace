@@ -66,7 +66,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 5 ans",
       "ageMin": 5
     },
-    "schema": "foot",
+    "schema": "football",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -121,7 +121,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Jeunes (flag), puis contact",
       "ageMin": null
     },
-    "schema": "fa",
+    "schema": "football-americain",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -229,7 +229,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès l'école de rugby",
       "ageMin": null
     },
-    "schema": "rugby",
+    "schema": "rugby-a-xiii",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -281,7 +281,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 5 ans",
       "ageMin": 5
     },
-    "schema": "basket",
+    "schema": "basketball",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -338,7 +338,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 3 ans",
       "ageMin": 3
     },
-    "schema": "hand",
+    "schema": "handball",
     "offres": [
       "BabyHand"
     ],
@@ -450,7 +450,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 5 ans",
       "ageMin": 5
     },
-    "schema": "hockey",
+    "schema": "hockey-sur-gazon",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -502,7 +502,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 4 ans",
       "ageMin": 4
     },
-    "schema": "rink",
+    "schema": "hockey-sur-glace",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -554,7 +554,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 6 ans",
       "ageMin": 6
     },
-    "schema": "baseball",
+    "schema": "baseball-softball",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -610,7 +610,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 8 ans",
       "ageMin": 8
     },
-    "schema": "ultimate",
+    "schema": "ultimate-et-disc",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -662,7 +662,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Cavaliers à l'aise",
       "ageMin": null
     },
-    "schema": null,
+    "schema": "polo",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -766,7 +766,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 6 ans",
       "ageMin": 6
     },
-    "schema": "bad",
+    "schema": "badminton",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -818,7 +818,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 4 ans",
       "ageMin": 4
     },
-    "schema": "tt",
+    "schema": "tennis-de-table",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -922,7 +922,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès les bébés nageurs",
       "ageMin": null
     },
-    "schema": "pool",
+    "schema": "natation",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -974,7 +974,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 8 ans",
       "ageMin": 8
     },
-    "schema": null,
+    "schema": "plongee-et-sports-sous-marins",
     "offres": [
       "Plongée enfant"
     ],
@@ -1031,7 +1031,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 16 ans",
       "ageMin": 16
     },
-    "schema": null,
+    "schema": "chasse-sous-marine",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -1134,7 +1134,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 10 ans",
       "ageMin": 10
     },
-    "schema": "rowing",
+    "schema": "aviron",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -1186,7 +1186,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 8 ans",
       "ageMin": 8
     },
-    "schema": "slalomwater",
+    "schema": "canoe-kayak",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -1238,7 +1238,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 7 ans",
       "ageMin": 7
     },
-    "schema": null,
+    "schema": "surf",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -1290,7 +1290,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 6 ans",
       "ageMin": 6
     },
-    "schema": null,
+    "schema": "ski-nautique-et-wakeboard",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -1341,7 +1341,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Ados et adultes",
       "ageMin": null
     },
-    "schema": null,
+    "schema": "motonautique",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -1391,7 +1391,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 8 ans",
       "ageMin": 8
     },
-    "schema": "pool",
+    "schema": "sauvetage-et-secourisme",
     "offres": [
       "Formations"
     ],
@@ -1443,7 +1443,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 4 ans",
       "ageMin": 4
     },
-    "schema": "tatami",
+    "schema": "judo-jujitsu",
     "offres": [],
     "handi": [
       "Para judo"
@@ -1497,7 +1497,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 4 ans",
       "ageMin": 4
     },
-    "schema": "tatami",
+    "schema": "karate",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -1549,7 +1549,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 4 ans",
       "ageMin": 4
     },
-    "schema": "octagon",
+    "schema": "taekwondo",
     "offres": [],
     "handi": [
       "Handi Taekwondo"
@@ -1608,7 +1608,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 6 ans",
       "ageMin": 6
     },
-    "schema": "tatami",
+    "schema": "aikido",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -1661,7 +1661,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 5 ans",
       "ageMin": 5
     },
-    "schema": "tatami",
+    "schema": "arts-martiaux-chinois",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -1711,7 +1711,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 6 ans",
       "ageMin": 6
     },
-    "schema": "ring",
+    "schema": "boxe-anglaise",
     "offres": [
       "École de boxe"
     ],
@@ -1769,7 +1769,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 6 ans",
       "ageMin": 6
     },
-    "schema": "ring",
+    "schema": "savate-boxe-francaise",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -1824,7 +1824,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 7 ans",
       "ageMin": 7
     },
-    "schema": "ring",
+    "schema": "kick-boxing-muay-thai",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -1875,7 +1875,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Ados et adultes",
       "ageMin": null
     },
-    "schema": "ring",
+    "schema": "boxe-americaine",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -1925,7 +1925,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 3 ans (baby lutte)",
       "ageMin": null
     },
-    "schema": "wrestle",
+    "schema": "lutte",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -1977,7 +1977,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 5 ans",
       "ageMin": 5
     },
-    "schema": "piste",
+    "schema": "escrime",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -2029,7 +2029,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 3 ans",
       "ageMin": 3
     },
-    "schema": "track",
+    "schema": "athletisme",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -2090,7 +2090,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 4 ans",
       "ageMin": 4
     },
-    "schema": "flow3",
+    "schema": "triathlon",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -2146,7 +2146,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 8 ans",
       "ageMin": 8
     },
-    "schema": "flow5",
+    "schema": "pentathlon-moderne",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -2200,7 +2200,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 6 ans",
       "ageMin": 6
     },
-    "schema": "orient",
+    "schema": "course-d-orientation",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -2256,7 +2256,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Tout âge",
       "ageMin": null
     },
-    "schema": null,
+    "schema": "randonnee-pedestre",
     "offres": [
       "Randochallenges (Participation)"
     ],
@@ -2310,7 +2310,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 5 ans",
       "ageMin": 5
     },
-    "schema": "climb",
+    "schema": "escalade",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -2362,7 +2362,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Enfants, ados et adultes",
       "ageMin": null
     },
-    "schema": null,
+    "schema": "alpinisme-et-montagne",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -2417,7 +2417,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 8 ans",
       "ageMin": 8
     },
-    "schema": null,
+    "schema": "speleologie",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -2467,7 +2467,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 5 ans",
       "ageMin": 5
     },
-    "schema": null,
+    "schema": "cyclisme",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -2519,7 +2519,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Tout âge",
       "ageMin": null
     },
-    "schema": null,
+    "schema": "cyclotourisme",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -2577,7 +2577,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 3 ans",
       "ageMin": 3
     },
-    "schema": null,
+    "schema": "equitation",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -2683,7 +2683,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Ados et adultes",
       "ageMin": null
     },
-    "schema": null,
+    "schema": "sports-canins-et-traineau",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -2737,7 +2737,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 7 ans",
       "ageMin": 7
     },
-    "schema": null,
+    "schema": "peche-sportive",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -2788,7 +2788,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 3 ans",
       "ageMin": 3
     },
-    "schema": "slalom",
+    "schema": "ski",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -2840,7 +2840,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 4 ans",
       "ageMin": 4
     },
-    "schema": null,
+    "schema": "sports-de-glace",
     "offres": [],
     "handi": [
       "Para Sports de Glace"
@@ -2898,7 +2898,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 4 ans",
       "ageMin": 4
     },
-    "schema": null,
+    "schema": "roller-et-skateboard",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -2950,7 +2950,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 7 ans",
       "ageMin": 7
     },
-    "schema": null,
+    "schema": "char-a-voile",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3005,7 +3005,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 15 mois (baby gym)",
       "ageMin": null
     },
-    "schema": null,
+    "schema": "gymnastique",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3057,7 +3057,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 4 ans",
       "ageMin": 4
     },
-    "schema": null,
+    "schema": "danse",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3109,7 +3109,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 10 ans",
       "ageMin": 10
     },
-    "schema": null,
+    "schema": "halterophilie-musculation-et-force",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3165,7 +3165,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 5 ans",
       "ageMin": 5
     },
-    "schema": null,
+    "schema": "twirling-baton",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3220,7 +3220,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 6 ans",
       "ageMin": 6
     },
-    "schema": null,
+    "schema": "double-dutch",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3270,7 +3270,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 6 ans",
       "ageMin": 6
     },
-    "schema": null,
+    "schema": "sport-automobile",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3326,7 +3326,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 6 ans",
       "ageMin": 6
     },
-    "schema": null,
+    "schema": "motocyclisme",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3377,7 +3377,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 7 ans",
       "ageMin": 7
     },
-    "schema": null,
+    "schema": "voitures-radiocommandees",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3427,7 +3427,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 8 ans",
       "ageMin": 8
     },
-    "schema": null,
+    "schema": "aeromodelisme",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3478,7 +3478,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Ados et adultes",
       "ageMin": null
     },
-    "schema": "para",
+    "schema": "parachutisme",
     "offres": [
       "Tandem",
       "PAC",
@@ -3533,7 +3533,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 14 ans",
       "ageMin": 14
     },
-    "schema": null,
+    "schema": "vol-en-planeur",
     "offres": [
       "Vols Découverte",
       "École de pilotage",
@@ -3591,7 +3591,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 14 ans",
       "ageMin": 14
     },
-    "schema": null,
+    "schema": "vol-libre",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3645,7 +3645,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 15 ans",
       "ageMin": 15
     },
-    "schema": null,
+    "schema": "ulm",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3695,7 +3695,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès l'adolescence",
       "ageMin": null
     },
-    "schema": null,
+    "schema": "aviation",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3745,7 +3745,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Ados et adultes",
       "ageMin": null
     },
-    "schema": null,
+    "schema": "helicoptere",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3794,7 +3794,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Ados et adultes",
       "ageMin": null
     },
-    "schema": null,
+    "schema": "aerostation",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3843,7 +3843,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 8 ans",
       "ageMin": 8
     },
-    "schema": "shoot",
+    "schema": "tir-sportif",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3895,7 +3895,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 8 ans",
       "ageMin": 8
     },
-    "schema": "archery",
+    "schema": "tir-a-l-arc",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3947,7 +3947,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 12 ans",
       "ageMin": 12
     },
-    "schema": null,
+    "schema": "ball-trap",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -3997,7 +3997,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Tout âge",
       "ageMin": null
     },
-    "schema": "javelot",
+    "schema": "javelot-tir-sur-cible",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -4046,7 +4046,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 8 ans",
       "ageMin": 8
     },
-    "schema": "billiard",
+    "schema": "billard",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -4097,7 +4097,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 6 ans",
       "ageMin": 6
     },
-    "schema": "bowling",
+    "schema": "bowling-et-quilles",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -4152,7 +4152,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Tout âge",
       "ageMin": null
     },
-    "schema": "petanque",
+    "schema": "petanque-et-jeu-provencal",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -4204,7 +4204,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 8 ans",
       "ageMin": 8
     },
-    "schema": "petanque",
+    "schema": "sport-boules",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -4254,7 +4254,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 5 ans",
       "ageMin": 5
     },
-    "schema": "chess",
+    "schema": "echecs",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -4306,7 +4306,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 6 ans",
       "ageMin": 6
     },
-    "schema": "fronton",
+    "schema": "pelote-basque",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -4356,7 +4356,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Jeunes et adultes",
       "ageMin": null
     },
-    "schema": "gagne",
+    "schema": "longue-paume",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -4410,7 +4410,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Jeunes et adultes",
       "ageMin": null
     },
-    "schema": null,
+    "schema": "balle-au-tambourin",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -4461,7 +4461,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Jeunes et adultes",
       "ageMin": null
     },
-    "schema": "gagne",
+    "schema": "ballon-au-poing",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -4514,7 +4514,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès l'adolescence",
       "ageMin": null
     },
-    "schema": null,
+    "schema": "course-camarguaise",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -4563,7 +4563,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès l'adolescence",
       "ageMin": null
     },
-    "schema": null,
+    "schema": "course-landaise",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -4613,7 +4613,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Dès 6 ans",
       "ageMin": 6
     },
-    "schema": null,
+    "schema": "joute-et-sauvetage-nautique",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -4663,7 +4663,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Tout âge",
       "ageMin": null
     },
-    "schema": null,
+    "schema": "handisport",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -4713,7 +4713,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "age": "Tout âge",
       "ageMin": null
     },
-    "schema": null,
+    "schema": "sport-adapte",
     "offres": [],
     "handi": [],
     "niveaux": [
@@ -4912,7 +4912,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Loisir"
     ],
-    "schema": "hand"
+    "schema": "handball"
   },
   "handball--hand-a-4": {
     "accroche": "Un handball sur petit terrain, à 4 contre 4 : on touche plus le ballon et on marque plus.",
@@ -5086,7 +5086,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Haut niveau"
     ],
-    "schema": "pool"
+    "schema": "natation"
   },
   "plongee-et-sports-sous-marins--photo-et-video": {
     "accroche": "Rapporter des images du monde sous-marin : cadrage, lumière et patience.",
@@ -5332,7 +5332,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Formation"
     ],
-    "schema": "pool"
+    "schema": "sauvetage-et-secourisme"
   },
   "judo-jujitsu--judo": {
     "accroche": "Projeter, contrôler au sol, respecter son partenaire : le judo, sport éducatif par excellence.",
@@ -5352,7 +5352,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Enfants"
     ],
-    "schema": "tatami"
+    "schema": "judo-jujitsu"
   },
   "judo-jujitsu--taiso": {
     "accroche": "La préparation physique du judo, sans combat ni chute : idéal pour se remettre en forme.",
@@ -5390,7 +5390,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Self-défense"
     ],
-    "schema": "tatami"
+    "schema": "judo-jujitsu"
   },
   "judo-jujitsu--kendo": {
     "accroche": "L'escrime japonaise : sabre de bambou, armure, cris et précision.",
@@ -5409,7 +5409,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Technique"
     ],
-    "schema": "tatami"
+    "schema": null
   },
   "judo-jujitsu--self-defense": {
     "accroche": "Apprendre des gestes simples et efficaces pour se protéger.",
@@ -5428,7 +5428,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Self-défense"
     ],
-    "schema": "tatami"
+    "schema": "judo-jujitsu"
   },
   "judo-jujitsu--kata": {
     "accroche": "Des enchaînements codifiés réalisés à deux, notés sur leur précision et leur beauté.",
@@ -5447,7 +5447,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Technique"
     ],
-    "schema": "tatami"
+    "schema": "judo-jujitsu"
   },
   "judo-jujitsu--iaido": {
     "accroche": "L'art de dégainer et de trancher au sabre, en gestes lents et précis.",
@@ -5483,7 +5483,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Compétition"
     ],
-    "schema": "tatami"
+    "schema": "judo-jujitsu"
   },
   "judo-jujitsu--kyudo": {
     "accroche": "Le tir à l'arc japonais, pratiqué comme une voie de concentration.",
@@ -5667,7 +5667,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Loisir"
     ],
-    "schema": "ring"
+    "schema": "boxe-anglaise"
   },
   "lutte--lutte": {
     "accroche": "Lutte libre, gréco-romaine et féminine : les styles olympiques de la lutte.",
@@ -5686,7 +5686,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Enfants"
     ],
-    "schema": "wrestle"
+    "schema": "lutte"
   },
   "lutte--grappling": {
     "accroche": "Le combat de saisie sans kimono : clés, étranglements et contrôles, sans aucune frappe.",
@@ -5704,7 +5704,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Compétition"
     ],
-    "schema": "tatami"
+    "schema": "judo-jujitsu"
   },
   "lutte--sambo": {
     "accroche": "L'art martial russe qui mêle projections et clés de jambes.",
@@ -5722,7 +5722,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Compétition"
     ],
-    "schema": "wrestle"
+    "schema": "lutte"
   },
   "randonnee-pedestre--randonnee-pedestre": {
     "accroche": "Marcher en groupe sur les sentiers, à la journée ou à la demi-journée : le grand classique des clubs de rando.",
@@ -5914,7 +5914,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Loisir"
     ],
-    "schema": "slalom"
+    "schema": "ski"
   },
   "ski--snowboard": {
     "accroche": "Glisser sur une planche unique : en piste, en snowpark ou en boardercross.",
@@ -5990,7 +5990,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Compétition"
     ],
-    "schema": "shoot"
+    "schema": "tir-sportif"
   },
   "ski--rollerski": {
     "accroche": "Des skis à roulettes pour s'entraîner au ski de fond toute l'année.",
@@ -7172,7 +7172,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Découverte",
       "Formation"
     ],
-    "schema": "para"
+    "schema": "parachutisme"
   },
   "parachutisme--ascensionnel": {
     "accroche": "S'élever sous un parachute tracté par un véhicule ou un bateau, puis redescendre en douceur.",
@@ -7339,7 +7339,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Loisir"
     ],
-    "schema": "billiard"
+    "schema": null
   },
   "billard--blackball": {
     "accroche": "Le billard anglais à billes de couleur : empoche les tiennes, puis la noire.",
@@ -7358,7 +7358,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Loisir"
     ],
-    "schema": "billiard"
+    "schema": "billard"
   },
   "billard--americain": {
     "accroche": "Le billard à billes numérotées : 8-pool, 9-pool, 10-pool.",
@@ -7377,7 +7377,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Loisir"
     ],
-    "schema": "billiard"
+    "schema": "billard"
   },
   "billard--snooker": {
     "accroche": "Le billard britannique sur grande table, très stratégique.",
@@ -7395,6 +7395,6 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Compétition"
     ],
-    "schema": "billiard"
+    "schema": "billard"
   }
 };

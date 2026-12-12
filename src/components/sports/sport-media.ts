@@ -99,7 +99,10 @@ for (const [path, raw] of Object.entries(schemaFiles)) {
   const key = path.split('/').pop()!.replace(/\.svg$/, '');
   const text = SPORT_SCHEMA_TEXTS[key];
   if (!text) continue;
-  const svg = toBrandColors(raw).replace(/<svg\b/, `<svg role="img" aria-label="${text.cap.replace(/"/g, '&quot;')}"`);
+  const svg = toBrandColors(raw)
+    .replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '')
+    .replace(/<svg\b([^>]*?)\srole="[^"]*"/, '<svg$1')
+    .replace(/<svg\b/, `<svg role="img" aria-label="${text.cap.replace(/"/g, '&quot;')}"`);
   SCHEMAS[key] = { ...text, svg };
 }
 for (const [path, src] of Object.entries(schemaImages)) {
