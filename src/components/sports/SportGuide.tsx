@@ -1,63 +1,39 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { safeExternalUrl } from '@/lib/safe-url';
 import type { DisciplineGuide, GuideSource, SportGuide } from '@/data/sport-guides';
 import { PHOTO_CREDITS } from '@/data/photo-credits';
 import { usePublishedFederations } from '@/hooks/usePublishedFederations';
 import { getSportPhoto, getSportSchema, PHOTO_SLOT_SUBJECT, type PhotoSlot } from './sport-media';
 import '@/styles/sport-guide.css';
-import { Medal, Trophy, Brain, Compass, Dumbbell, Footprints, Gauge, Handshake, Heart, HeartPulse, Landmark, Leaf, MoveHorizontal, Palette, PersonStanding, ShieldCheck, Sparkles, Target, Zap, type LucideIcon } from 'lucide-react';
+
+/**
+ * Fiches des pages /sports/:sportId/, format validé le 12/12/2026 (maquette « Carnet de match ») :
+ * principe, comment ça se joue, matériel, bienfaits, pour qui, progression, façons de pratiquer,
+ * puis la recherche de club et les sources (rendues par la page). La page enveloppe le tout dans
+ * <div className="sf"> pour que le sommaire reste collant jusqu'aux clubs ; styles dans src/styles/sport-guide.css. Photos : src/assets/sport-photos (voir docs/PHOTOS-ET-SCHEMAS.md).
+ */
 
 /** Matériel du sport, même référentiel que l'étape 4 du questionnaire club (src/data/club-form-catalog.ts). */
 export interface SportEquipment { provided: string[]; toBuy: string[] }
 
-function Equipment({ equipment, dark }: { equipment?: SportEquipment; dark?: boolean }) {
-  if (!equipment || (!equipment.provided.length && !equipment.toBuy.length)) return null;
-  return (
-    <div className={`equip${dark ? ' dark' : ''}`}>
-      {equipment.provided.length > 0 && (
-        <div>
-          <h3>Souvent fourni par le club</h3>
-          <div className="tags">{equipment.provided.map((x) => <span key={x}>{x}</span>)}</div>
-        </div>
-      )}
-      {equipment.toBuy.length > 0 && (
-        <div>
-          <h3>À prévoir soi-même</h3>
-          <div className="tags">{equipment.toBuy.map((x) => <span key={x}>{x}</span>)}</div>
-        </div>
-      )}
-    </div>
-  );
-}
+/** Une façon de pratiquer (sous-discipline) affichée en bas de fiche. */
+export interface Practice { id: string; name: string; count: number; accroche?: string }
 
-/**
- * Fiches « Comprendre le sport » des pages /sports/:sportId/, mise en page reprise de la maquette
- * validée (styles dans src/styles/sport-guide.css). Chaque cadre photo affiche la photo déposée dans
- * src/assets/sport-photos/<id>/<emplacement>.jpg, sinon un décor aux couleurs de la marque
- * (voir docs/PHOTOS-ET-SCHEMAS.md).
- */
-
-const BENEFIT_ICONS: [RegExp, LucideIcon][] = [
-  [/endurance|cardio|souffle|santé cardio/i, HeartPulse],
-  [/force|puissance|renforcement|haut du corps|densité/i, Dumbbell],
-  [/vitesse|explosiv|réflexe|détente/i, Zap],
-  [/équilibre|gainage|posture|glisse/i, PersonStanding],
-  [/souplesse/i, MoveHorizontal],
-  [/équipe|collectif|cohésion|solidarit|lien social|convivialit|mixit|fair-play|équipage|intergénération|avec son chien|lien avec/i, Handshake],
-  [/concentration|patience|calme|mental|réflexion|logique|mémoire|stratégi|tactique|lecture|décision|précision|sang-froid/i, Brain],
-  [/confiance|courage|dépassement|maîtrise|stress|émotions|ténacité|persévérance/i, ShieldCheck],
-  [/coordination|adresse|dextérité|habileté|agilité/i, Target],
-  [/nature|plein air|découverte|contact|émerveillement|liberté|mer|océan|curiosit/i, Leaf],
-  [/patrimoine/i, Landmark],
-  [/santé|bien-être|sans chocs|sans contact|à vie|toute la vie/i, Heart],
-  [/autonomie|responsabilit|rigueur|discipline|gestion du risque|orientation|météo/i, Compass],
-  [/expression|artistique|rythme|respect|éducation/i, Palette],
-  [/sensation|pilotage|culture/i, Gauge],
-  [/marche|course|polyvalence|jambes/i, Footprints],
-];
-const benefitIcon = (t: string): LucideIcon => BENEFIT_ICONS.find(([r]) => r.test(t))?.[1] ?? Sparkles;
 const sentences = (t: string) => t.split(/(?<=[.!])\s+(?=[A-ZÀ-Ý])/).map((x) => x.trim()).filter(Boolean);
 const BUDGET_LABEL = ['', 'Accessible', 'Modéré', 'Élevé'];
+
+/**
+ * Première photo trouvée, emplacement par emplacement (la fiche, puis le sport parent) : une
+ * sous-discipline n'a qu'une photo « principe », déjà en en-tête, donc on prend d'abord celles du parent.
+ */
+function findPhoto(ids: string[], slots: PhotoSlot[]): { id: string; slot: PhotoSlot; src: string } | undefined {
+  for (const slot of slots) for (const id of ids) {
+    const src = getSportPhoto(id, slot);
+    if (src) return { id, slot, src };
+  }
+  return undefined;
+}
 
 /** Crédit obligatoire pour les photos sous licence CC BY / CC BY-SA. */
 function PhotoCredit({ id, slot }: { id: string; slot: PhotoSlot }) {
@@ -72,70 +48,178 @@ function PhotoCredit({ id, slot }: { id: string; slot: PhotoSlot }) {
   );
 }
 
-function Photo({ id, slot, name, icon, variant = '' }: { id: string; slot: PhotoSlot; name: string; icon?: string; variant?: '' | 'v2' | 'v3' }) {
-  const src = getSportPhoto(id, slot);
-  if (src) {
-    return (
-      <div className="photo">
-        <img src={src} alt={`${name} : ${PHOTO_SLOT_SUBJECT[slot]}`} loading="lazy" decoding="async" />
-        <PhotoCredit id={id} slot={slot} />
-      </div>
-    );
-  }
+function Photo({ ids, slots, name }: { ids: string[]; slots: PhotoSlot[]; name: string }) {
+  const p = findPhoto(ids, slots);
+  if (!p) return <div className="photo" aria-hidden><div className="pat" /></div>;
   return (
-    <div className={`photo ${variant}`} aria-hidden>
-      <div className="pat" />
+    <div className="photo">
+      <img src={p.src} alt={`${name} : ${PHOTO_SLOT_SUBJECT[p.slot]}`} loading="lazy" decoding="async" />
+      <PhotoCredit id={p.id} slot={p.slot} />
     </div>
   );
 }
 
-// Le numéro et le libellé d'onglet ne sont plus affichés au-dessus du titre (ils doublaient le titre).
-function SectionHead({ title, intro }: { index: number; label: string; title: string; intro?: string }) {
+function Head({ n, label, title, lead, dark }: { n: number; label: string; title: string; lead?: string; dark?: boolean }) {
   return (
-    <div className="sh">
+    <div className="head">
+      <span className={`kicker${dark ? ' dark' : ''}`}>{String(n).padStart(2, '0')} · {label}</span>
       <h2>{title}</h2>
-      {intro && <p>{intro}</p>}
+      {lead && <p className="lead">{lead}</p>}
     </div>
   );
 }
 
-function Rules({ items, schemaKey, threeCols }: { items: string[]; schemaKey: string | null; threeCols?: boolean }) {
+/** Étapes numérotées, avec le schéma du terrain à côté quand il existe. */
+function Steps({ items, schemaKey }: { items: string[]; schemaKey: string | null }) {
   const schema = getSportSchema(schemaKey);
-  const list = (cls: string) => (
-    <div className={cls}>
-      {items.map((r, i) => (
-        <div className="rule" key={i}><div className="k">{i + 1}</div><p>{r}</p></div>
-      ))}
-    </div>
+  const list = (
+    <ol className={`steps${schema ? '' : ' grid2'}`}>
+      {items.map((t, i) => {
+        // « Le hors-jeu : … » → le début s'affiche en gras quand la phrase a un intitulé court.
+        const m = t.match(/^([^:]{3,48})\s:\s(.+)$/);
+        return (
+          <li key={i}>
+            <span className="num">{i + 1}</span>
+            <span>{m ? <><b>{m[1]}</b> : {m[2]}</> : t}</span>
+          </li>
+        );
+      })}
+    </ol>
   );
-  if (!schema) return list(threeCols ? 'rules r3' : 'rules');
+  if (!schema) return list;
   return (
-    <div className="rules-wrap">
-      {list('rules stack')}
+    <div className="jeu">
       <figure className="schema">
-        <figcaption className="cap">{schema.cap}</figcaption>
         {/* SVG du dépôt (src/assets/sport-schemas), sans contenu utilisateur */}
         <div dangerouslySetInnerHTML={{ __html: schema.svg }} />
-        <ol>{schema.legend.map((l, i) => <li key={i}>{l}</li>)}</ol>
+        <figcaption>
+          <b>{schema.cap}</b>
+          <ol>{schema.legend.map((l, i) => <li key={i}>{l}</li>)}</ol>
+        </figcaption>
       </figure>
+      {list}
     </div>
   );
 }
 
-function AgeRuler({ age, label }: { age: number; label: string }) {
-  const pos = (Math.min(age, 70) / 70) * 100;
+function Materiel({ n, ids, name, text, equipment }: { n: number; ids: string[]; name: string; text: string; equipment?: SportEquipment }) {
+  const toBuy = equipment?.toBuy ?? [];
+  const provided = equipment?.provided ?? [];
   return (
-    <div className="ruler" aria-hidden>
-      <div className="track">
-        <div className="fill" style={{ left: `${pos}%` }} />
-        <div className={`pin${age < 12 ? ' lft' : ''}`} style={{ left: `${pos}%` }}>{label}</div>
+    <section className="sec" id="sf-materiel">
+      <div className="container mx-auto px-4 split">
+        <Photo ids={ids} slots={['materiel', 'galerie-3', 'principe']} name={name} />
+        <div className="col">
+          <Head n={n} label="Matériel" title="Ce qu'il te faut pour commencer" />
+          <p className="body">{text}</p>
+          {(toBuy.length > 0 || provided.length > 0) && (
+            <div className="equip">
+              {toBuy.length > 0 && (
+                <div className="card"><b>À prévoir toi-même</b><ul>{toBuy.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              )}
+              {provided.length > 0 && (
+                <div className="card blue"><b>Souvent fourni par le club</b><ul>{provided.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              )}
+            </div>
+          )}
+        </div>
       </div>
-      <div className="ticks">{['0', '10', '20', '30', '40', '50', '60', '70+'].map((t) => <span key={t}>{t}</span>)}</div>
-    </div>
+    </section>
   );
 }
 
-/** Menu de sections collant, avec la section visible surlignée. */
+function Bienfaits({ n, guide, title }: { n: number; guide: SportGuide; title: string }) {
+  const lvl = guide.budget.niveau;
+  return (
+    <section className="sec band lime" id="sf-bienfaits">
+      <div className="container mx-auto px-4 split top">
+        <div className="col">
+          <Head n={n} label="Bienfaits" title={title} dark />
+          <div className="budget">
+            <span className="lbl">Budget</span>
+            <span className="val">{'€'.repeat(lvl)} · {BUDGET_LABEL[lvl]}</span>
+            <p>{guide.budget.texte}</p>
+            <small>Les tarifs varient d'un club à l'autre : demande-les directement au club.</small>
+          </div>
+        </div>
+        <ul className="benef">
+          {guide.bienfaits.map((b) => <li key={b}>{b}</li>)}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function PourQui({ n, ids, name, title, text, tags }: { n: number; ids: string[]; name: string; title: string; text: string; tags: string[] }) {
+  return (
+    <section className="sec" id="sf-pourqui">
+      <div className="container mx-auto px-4 split">
+        <div className="col">
+          <Head n={n} label="Pour qui" title={title} />
+          <p className="lead">{text}</p>
+          {tags.length > 0 && (
+            <div className="tags">{tags.map((t, i) => <span key={t} className={i === 0 ? 'dark' : undefined}>{t}</span>)}</div>
+          )}
+        </div>
+        <Photo ids={ids} slots={['galerie-1', 'galerie-3', 'principe']} name={name} />
+      </div>
+    </section>
+  );
+}
+
+function Progresser({ n, guide }: { n: number; guide: SportGuide }) {
+  // Les compétitions sont rangées de la base (local) au sommet (international) dans les fiches.
+  const comp = guide.competitions;
+  const stairs = comp.length > 1;
+  const tone = (i: number) => (i === comp.length - 1 ? 'top' : i === comp.length - 2 ? 'blue' : i === Math.floor((comp.length - 1) / 2) ? 'line' : '');
+  return (
+    <section className="sec" id="sf-progresser">
+      <div className="container mx-auto px-4 col wide">
+        <Head
+          n={n}
+          label="Progresser"
+          title={stairs ? 'Monte les marches, à ton rythme' : 'Progresse à ton rythme'}
+          lead={stairs
+            ? "La compétition commence près de chez toi. Tu t'arrêtes à la marche qui te plaît : beaucoup pratiquent toute leur vie en loisir."
+            : 'Ici, pas de course aux titres : on progresse pour soi et avec les autres.'}
+        />
+        {guide.niveaux.length > 0 && (
+          <ol className="levels">{guide.niveaux.map((lv, i) => <li key={i}><span className="num">{i + 1}</span><span>{lv}</span></li>)}</ol>
+        )}
+        {comp.length > 0 && (
+          <ol className="stairs" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(${comp.length > 4 ? 180 : 220}px, 100%), 1fr))` }}>
+            {comp.map((c, i) => (
+              <li key={i} className={tone(i)} style={{ minHeight: `${stairs ? 130 + (150 * i) / (comp.length - 1) : 130}px` }}>{c}</li>
+            ))}
+          </ol>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function Practices({ n, practices, label, title, lead }: { n: number; practices: Practice[]; label: string; title: string; lead: string }) {
+  if (!practices.length) return null;
+  return (
+    <section className="sec" id="sf-formats">
+      <div className="container mx-auto px-4 col wide">
+        <Head n={n} label={label} title={title} lead={lead} />
+        <div className="formats">
+          {practices.map((p) => (
+            <Link key={p.id} to={`/sports/${p.id}/`} className="card">
+              <span className="pill">{p.count > 0 ? `${p.count} club${p.count > 1 ? 's' : ''}` : 'Bientôt sur Athlace'}</span>
+              <b>{p.name}</b>
+              {p.accroche && <span className="txt">{p.accroche}</span>}
+              <span className="go">Voir la fiche</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Sommaire collant, avec la section visible surlignée. */
 function SubNav({ items }: { items: [string, string][] }) {
   const [active, setActive] = useState(items[0]?.[0]);
   useEffect(() => {
@@ -148,30 +232,30 @@ function SubNav({ items }: { items: [string, string][] }) {
       { rootMargin: '-35% 0px -55% 0px' },
     );
     els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    // Revenu en haut de page (au-dessus de la première section) : on resurligne la première entrée.
+    const onScroll = () => { if (els[0] && els[0].getBoundingClientRect().top > window.innerHeight * 0.45) setActive(items[0]?.[0]); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener('scroll', onScroll); };
   }, [items]);
+  const go = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
   return (
-    <nav className="subnav" aria-label="Sections de la fiche">
+    <nav className="subnav" aria-label="Sommaire de la fiche">
       <div className="container mx-auto px-4 bar">
-        {items.map(([id, label]) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            className={active === id ? 'on' : undefined}
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-            }}
-          >
-            {label}
+        {items.map(([id, label], i) => (
+          <a key={id} href={`#${id}`} className={active === id ? 'on' : undefined} onClick={go(id)}>
+            {i + 1} · {label}
           </a>
         ))}
+        <a href="#clubs" className="cta" onClick={go('clubs')}>Trouver un club</a>
       </div>
     </nav>
   );
 }
 
-function Sources({ sources, verifiedOn, note }: { sources: GuideSource[]; verifiedOn: string; note?: string }) {
+export function GuideSources({ sources, verifiedOn, note }: { sources: GuideSource[]; verifiedOn: string; note?: string }) {
   // Sources sur le site d'une fédération sans accord écrit : citées en texte, sans lien.
   const { canLink } = usePublishedFederations();
   const links = sources
@@ -179,15 +263,12 @@ function Sources({ sources, verifiedOn, note }: { sources: GuideSource[]; verifi
     .filter((s): s is GuideSource & { href: string } => !!s.href);
   if (!links.length) return null;
   return (
-    <section className="srcband">
-      <div className="container mx-auto px-4 in">
-        <div>
-          <h4>Sources de cette fiche</h4>
-          <div className="vd">
-            Informations vérifiées auprès des fédérations le {verifiedOn}
-            {note ? `. ${note}` : ''}. Les règlements évoluent : le site fédéral fait foi.
-          </div>
-        </div>
+    <section className="srcs">
+      <div className="container mx-auto px-4">
+        <p>
+          Informations vérifiées auprès des fédérations le {verifiedOn}
+          {note ? `. ${note}` : ''}. Les règlements évoluent : le site fédéral fait foi.
+        </p>
         <ul>
           {links.map((s) => (
             <li key={s.href}>{canLink(s.href) ? <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label} ↗</a> : <span>{s.label}</span>}</li>
@@ -198,226 +279,124 @@ function Sources({ sources, verifiedOn, note }: { sources: GuideSource[]; verifi
   );
 }
 
-const SPORT_NAV: [string, string][] = [
-  ['sg-principe', 'Le principe'],
-  ['sg-jeu', 'Comment on joue'],
-  ['sg-materiel', 'Matériel'],
-  ['sg-pourqui', 'Pour qui'],
-  ['sg-niveaux', 'Progression'],
-  ['sg-competitions', 'Compétitions'],
-  ['sg-bienfaits', 'Bienfaits & budget'],
-];
-
-export function SportGuideSection({ id, name, guide, icon, verifiedOn, equipment }: { id: string; name: string; guide: SportGuide; icon: string; verifiedOn: string; equipment?: SportEquipment }) {
-  const r = guide.repere;
-  const ageLabel = r?.age ?? 'Tout âge';
-  const extra = [...guide.offres, ...guide.handi.map((o) => `Handisport : ${o}`)];
-  const comp = [...guide.competitions].reverse();
-  const n = guide.budget.niveau;
-
+/** Les trois repères du principe (format, lieu, âge), le dernier sur fond nuit. */
+function KeyCards({ items }: { items: [string, string][] }) {
+  const shown = items.filter(([, v]) => v && v !== '—');
+  if (!shown.length) return null;
   return (
-    <div className="sg">
-      <div className="container mx-auto px-4">
-        <div className="facts">
-          <div className="fact"><div><small>Format</small><b>{r?.format ?? '—'}</b></div></div>
-          <div className="fact"><div><small>Où</small><b>{r?.lieu ?? '—'}</b></div></div>
-          <div className="fact"><div><small>Âge</small><b>{ageLabel}</b></div></div>
-          <div className="fact"><div><small>Budget</small><b>{'€'.repeat(n)}, {BUDGET_LABEL[n]}</b></div></div>
-        </div>
-      </div>
-
-      <SubNav items={SPORT_NAV} />
-
-      <section className="sp" id="sg-principe">
-        <div className="container mx-auto px-4 split">
-          <div>
-            <SectionHead index={1} label="Le principe" title="Le principe en 30 secondes" />
-            <p className="bigtext">{guide.principe}</p>
-          </div>
-          <Photo id={id} slot="principe" name={name} icon={icon} variant="v2" />
-        </div>
-      </section>
-
-      <section className="sp white" id="sg-jeu">
-        <div className="container mx-auto px-4">
-          <SectionHead
-            index={2}
-            label="Comment on joue"
-            title="Comment on joue"
-            intro={guide.schema ? "Les règles essentielles, et le terrain en un coup d'œil." : 'Les règles essentielles pour comprendre ta première séance.'}
-          />
-          <Rules items={guide.jeu} schemaKey={guide.schema} />
-        </div>
-      </section>
-
-      <section className="sp" style={{ paddingBottom: 0 }}>
-        <div className="container mx-auto px-4 gallery">
-          <Photo id={id} slot="galerie-1" name={name} variant="v3" />
-          <Photo id={id} slot="galerie-2" name={name} />
-          <Photo id={id} slot="galerie-3" name={name} variant="v2" />
-        </div>
-      </section>
-
-      <section className="sp" id="sg-materiel">
-        <div className="container mx-auto px-4 split rev">
-          <div>
-            <SectionHead index={3} label="Matériel" title="Matériel et tenue" intro="Ce qu'il te faut pour commencer." />
-            <ul className="checks">{sentences(guide.materiel).map((x) => <li key={x}>{x}</li>)}</ul>
-            <Equipment equipment={equipment} />
-          </div>
-          <Photo id={id} slot="materiel" name={name} icon={icon} variant="v3" />
-        </div>
-      </section>
-
-      <section className="sp navy" id="sg-pourqui">
-        <div className="container mx-auto px-4 agebox">
-          <div>
-            <SectionHead index={4} label="Pour qui" title="Pour qui, dès quel âge" />
-            <div className="agetag">{ageLabel}</div>
-            {r?.ageMin != null && <AgeRuler age={r.ageMin} label={ageLabel} />}
-          </div>
-          <div>
-            <p>{guide.pourQui}</p>
-            {extra.length > 0 && <div className="ptags">{extra.map((x) => <span key={x}>{x}</span>)}</div>}
-          </div>
-        </div>
-      </section>
-
-      <section className="sp" id="sg-niveaux">
-        <div className="container mx-auto px-4">
-          <SectionHead index={5} label="Progression" title="Niveaux et progression" intro="Chacun avance à son rythme, du premier entraînement au niveau qui te plaît." />
-          <div className="steps" style={{ gridTemplateColumns: `repeat(${guide.niveaux.length}, 1fr)` }}>
-            {guide.niveaux.map((lv, i) => (
-              <div className="step" key={i}><div className="dot">{i + 1}</div><div className="card">{lv}</div></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="sp white" id="sg-competitions">
-        <div className="container mx-auto px-4 pyr-wrap">
-          <div className="pyr">
-            {comp.map((c, i) => (
-              <div className="lv" key={i} style={{ width: `${comp.length > 1 ? 55 + (45 * i) / (comp.length - 1) : 100}%` }}>{c}</div>
-            ))}
-          </div>
-          <div className="pyr-side">
-            <SectionHead index={6} label="Compétitions" title="Compétitions, du club au haut niveau" />
-            <div className="medal">{comp.length > 1 ? <Trophy aria-hidden className="h-14 w-14" /> : <Medal aria-hidden className="h-14 w-14" />}</div>
-            <h3>{comp.length > 1 ? 'Monte les marches' : 'Le plaisir avant tout'}</h3>
-            <p>
-              {comp.length > 1
-                ? "La compétition commence près de chez toi. Tu peux t'arrêter à l'étage qui te convient : beaucoup de pratiquants jouent toute leur vie en loisir."
-                : 'Ici, pas de course aux titres : on progresse pour soi et avec les autres.'}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="sp" id="sg-bienfaits">
-        <div className="container mx-auto px-4">
-          <SectionHead index={7} label="Bienfaits & budget" title="Bienfaits et budget" intro="Ce que ce sport t'apporte, et ce qu'il coûte." />
-          <div className="bb">
-            <div className="benef">
-              {guide.bienfaits.map((b) => (
-                <div className="bf" key={b}><div className="ic">{(() => { const Icon = benefitIcon(b); return <Icon aria-hidden className="h-5 w-5" />; })()}</div><b>{b}</b></div>
-              ))}
-            </div>
-            <div className="budget">
-              <h3>Budget indicatif</h3>
-              <div className="gauge">
-                {[1, 2, 3].map((i) => <span key={i} className={i <= n ? 'on' : undefined}>{'€'.repeat(i)}</span>)}
-              </div>
-              <div className="lv">{BUDGET_LABEL[n]}</div>
-              <p>{guide.budget.texte}</p>
-              <small>Les tarifs varient d'un club à l'autre : demande-les directement au club.</small>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Sources sources={guide.sources} verifiedOn={verifiedOn} />
+    <div className="keys">
+      {shown.map(([k, v], i) => (
+        <div key={k} className={`card${i === shown.length - 1 ? ' dark' : ''}`}><small>{k}</small><b>{v}</b></div>
+      ))}
     </div>
   );
 }
 
-const DISC_NAV: [string, string][] = [
-  ['sg-dprincipe', 'Le principe'],
-  ['sg-dpratique', 'En pratique'],
-  ['sg-dpourqui', 'Pour qui & matériel'],
-];
+export function SportGuideSection({
+  id, name, guide, equipment, practices = [],
+}: {
+  id: string; name: string; guide: SportGuide; equipment?: SportEquipment; practices?: Practice[];
+}) {
+  const r = guide.repere;
+  const ids = [id];
+  const tags = [r?.age ?? '', ...guide.offres, ...guide.handi.map((o) => `Handisport : ${o}`)].filter(Boolean);
+  const nav: [string, string][] = [
+    ['sf-principe', 'Le principe'],
+    ['sf-jeu', 'Comment ça se joue'],
+    ['sf-materiel', 'Matériel'],
+    ['sf-bienfaits', 'Bienfaits'],
+    ['sf-pourqui', 'Pour qui'],
+    ['sf-progresser', 'Progresser'],
+    ...(practices.length ? [['sf-formats', 'Les façons de pratiquer'] as [string, string]] : []),
+  ];
+  return (
+    <>
+      <SubNav items={nav} />
+
+      <section className="sec" id="sf-principe">
+        <div className="container mx-auto px-4 split top">
+          <div className="col">
+            <Head n={1} label="Le principe" title="Le principe en 30 secondes" />
+            <p className="lead">{guide.principe}</p>
+          </div>
+          <KeyCards items={[['Format', r?.format ?? ''], ['Où', r?.lieu ?? ''], ['Âge', r?.age ?? '']]} />
+        </div>
+      </section>
+
+      <section className="sec" id="sf-jeu">
+        <div className="container mx-auto px-4 col wide">
+          <Head
+            n={2}
+            label="Comment ça se joue"
+            title="L'essentiel, étape par étape"
+            lead={guide.schema ? 'Les règles à connaître pour ta première séance, et le terrain en un coup d’œil.' : 'Les règles à connaître pour ta première séance.'}
+          />
+          <Steps items={guide.jeu} schemaKey={guide.schema} />
+        </div>
+      </section>
+
+      <Materiel n={3} ids={ids} name={name} text={guide.materiel} equipment={equipment} />
+      <Bienfaits n={4} guide={guide} title="Ce que ce sport t'apporte" />
+      <PourQui n={5} ids={ids} name={name} title="À qui s'adresse ce sport ?" text={guide.pourQui} tags={tags} />
+      <Progresser n={6} guide={guide} />
+      <Practices
+        n={7}
+        practices={practices}
+        label="Les façons de pratiquer"
+        title="Plusieurs façons de pratiquer"
+        lead="Selon ton âge, ton envie et ton temps, choisis la formule qui te ressemble, puis ouvre sa fiche."
+      />
+    </>
+  );
+}
 
 export function DisciplineGuideSection({
-  id,
-  name,
-  parentName,
-  guide,
-  parentGuide,
-  icon,
-  verifiedOn,
-  equipment,
+  id, parentId, name, parentName, guide, parentGuide, equipment, siblings = [],
 }: {
-  id: string;
-  name: string;
-  parentName: string;
-  guide: DisciplineGuide;
-  parentGuide?: SportGuide;
-  icon: string;
-  verifiedOn: string;
-  equipment?: SportEquipment;
+  id: string; parentId: string; name: string; parentName: string; guide: DisciplineGuide; parentGuide?: SportGuide;
+  equipment?: SportEquipment; siblings?: Practice[];
 }) {
+  const ids = [id, parentId];
+  const nav: [string, string][] = [
+    ['sf-principe', 'Le principe'],
+    ['sf-jeu', 'Comment ça se pratique'],
+    ['sf-materiel', 'Matériel'],
+    ...(parentGuide ? [['sf-bienfaits', 'Bienfaits'] as [string, string]] : []),
+    ['sf-pourqui', 'Pour qui'],
+    ...(siblings.length ? [['sf-formats', 'Les autres pratiques'] as [string, string]] : []),
+  ];
+  let n = 3;
   return (
-    <div className="sg">
-      <div className="container mx-auto px-4">
-        <div className="facts">
-          <div className="fact"><div><small>Format</small><b>{guide.format}</b></div></div>
-          <div className="fact"><div><small>Où</small><b>{guide.lieu}</b></div></div>
-          <div className="fact"><div><small>Âge</small><b>{guide.age}</b></div></div>
-          <div className="fact"><div><small>Esprit</small><b>{guide.tags.join(', ')}</b></div></div>
-        </div>
-      </div>
+    <>
+      <SubNav items={nav} />
 
-      <SubNav items={DISC_NAV} />
-
-      <section className="sp" id="sg-dprincipe">
-        <div className="container mx-auto px-4 split">
-          <div>
-            <SectionHead index={1} label="Le principe" title="Le principe" />
-            <p className="bigtext">{guide.principe}</p>
+      <section className="sec" id="sf-principe">
+        <div className="container mx-auto px-4 split top">
+          <div className="col">
+            <Head n={1} label="Le principe" title="Le principe en 30 secondes" />
+            <p className="lead">{guide.principe}</p>
           </div>
-          <Photo id={id} slot="principe" name={name} icon={icon} variant="v2" />
+          <KeyCards items={[['Format', guide.format], ['Où', guide.lieu], ['Âge', guide.age]]} />
         </div>
       </section>
 
-      <section className="sp white" id="sg-dpratique">
-        <div className="container mx-auto px-4">
-          <SectionHead index={2} label="En pratique" title="Comment ça se pratique" />
-          <Rules items={guide.pratique} schemaKey={guide.schema} threeCols />
+      <section className="sec" id="sf-jeu">
+        <div className="container mx-auto px-4 col wide">
+          <Head n={2} label="Comment ça se pratique" title="L'essentiel, étape par étape" lead={`Ce qui distingue cette pratique, au sein du ${parentName.toLowerCase()} ou à côté.`} />
+          <Steps items={guide.pratique} schemaKey={guide.schema} />
         </div>
       </section>
 
-      <section className="sp navy" id="sg-dpourqui">
-        <div className="container mx-auto px-4 agebox">
-          <div>
-            <SectionHead index={3} label="Pour qui & matériel" title="Pour qui, et avec quoi ?" />
-            <div className="agetag">{guide.age}</div>
-            <p>{guide.pourQui}</p>
-          </div>
-          <div>
-            <h3 className="subh">Matériel et tenue</h3>
-            <ul className="checks dark">{sentences(guide.materiel).map((x) => <li key={x}>{x}</li>)}</ul>
-            <Equipment equipment={equipment} dark />
-          </div>
-        </div>
-      </section>
-
-      {parentGuide && (
-        <Sources
-          sources={parentGuide.sources}
-          verifiedOn={verifiedOn}
-          note={`${name} reprend les sources du sport ${parentName}`}
-        />
-      )}
-    </div>
+      <Materiel n={n++} ids={ids} name={name} text={guide.materiel} equipment={equipment} />
+      {parentGuide && <Bienfaits n={n++} guide={parentGuide} title="Ce que cette pratique t'apporte" />}
+      <PourQui n={n++} ids={ids} name={name} title="À qui s'adresse cette pratique ?" text={guide.pourQui} tags={[guide.age, ...guide.tags]} />
+      <Practices
+        n={n++}
+        practices={siblings}
+        label="Les autres pratiques"
+        title={`Les autres façons de pratiquer : ${parentName}`}
+        lead="Envie d'essayer autre chose ? Chaque formule a sa fiche."
+      />
+    </>
   );
 }
