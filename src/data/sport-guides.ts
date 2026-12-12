@@ -75,8 +75,10 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
       "Pratiques loisirs encadrées par la FFF : foot à 5, futsal, beach soccer, Fit Foot, foot en marchant."
     ],
     "competitions": [
-      "Championnats de district (départementaux), puis de ligue (régionaux).",
-      "Championnats nationaux amateurs (National 3, National 2, National), puis Ligue 2 et Ligue 1 pour les pros.",
+      "Championnats de district (départementaux).",
+      "Championnats de ligue (régionaux).",
+      "Championnats nationaux amateurs : National 3, National 2, National.",
+      "Ligue 2 puis Ligue 1, chez les pros.",
       "Coupe de France, ouverte aux clubs amateurs comme professionnels.",
       "Compétitions féminines dédiées, jusqu'à l'Arkema Première Ligue et l'équipe de France."
     ],
