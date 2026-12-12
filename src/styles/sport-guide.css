@@ -66,10 +66,14 @@
 /* comment ça se joue */
 .sf .jeu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px; align-items: start; }
 .sf .schema { margin: 0; background: var(--sf-blue); color: var(--sf-cream); border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 16px; position: sticky; top: calc(var(--sf-header) + 76px); }
-.sf .schema svg { display: block; width: 100%; height: auto; }
+.sf .schema svg, .sf .schema img { display: block; width: 100%; height: auto; }
+.sf .schema img { border-radius: 16px; }
+.sf .schema.img { background: var(--sf-navy); }
 .sf .schema figcaption { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 21px; }
 .sf .schema figcaption b { font-size: 15px; }
-.sf .schema ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.sf .schema ol { margin: 0; padding: 0; list-style: none; counter-reset: repere; display: flex; flex-direction: column; gap: 8px; }
+.sf .schema ol li { counter-increment: repere; display: flex; gap: 10px; align-items: flex-start; }
+.sf .schema ol li::before { content: counter(repere); flex: none; width: 22px; height: 22px; margin-top: -1px; border-radius: 999px; background: var(--sf-lime); color: var(--sf-navy); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
 .sf .steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .sf .steps.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
 .sf .steps li { background: var(--sf-white); border-radius: 20px; padding: 18px 22px; display: flex; gap: 16px; align-items: flex-start; font-size: 16px; line-height: 25px; }

@@ -90,9 +90,13 @@ function Steps({ items, schemaKey }: { items: string[]; schemaKey: string | null
   if (!schema) return list;
   return (
     <div className="jeu">
-      <figure className="schema">
+      <figure className={`schema${schema.src ? ' img' : ''}`}>
         {/* SVG du dépôt (src/assets/sport-schemas), sans contenu utilisateur */}
-        <div dangerouslySetInnerHTML={{ __html: schema.svg }} />
+        {schema.src ? (
+          <img src={schema.src} alt={schema.cap} width={1464} height={798} loading="lazy" decoding="async" />
+        ) : (
+          <div dangerouslySetInnerHTML={{ __html: schema.svg ?? '' }} />
+        )}
         <figcaption>
           <b>{schema.cap}</b>
           <ol>{schema.legend.map((l, i) => <li key={i}>{l}</li>)}</ol>

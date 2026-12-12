@@ -3,7 +3,7 @@
  *
  * - Photos : src/assets/sport-photos/<id>/<emplacement>.<jpg|jpeg|png|webp|avif>
  *   <id> = id du sport (ex. « rugby ») ou de la discipline (ex. « rugby--competition-a-xv »).
- * - Schémas : src/assets/sport-schemas/<clé>.svg (titre et légende dans src/data/sport-schemas.ts).
+ * - Schémas : src/assets/sport-schemas/<clé>.svg, ou <clé>.webp pour un schéma en image (titre et légende dans src/data/sport-schemas.ts).
  *
  * Ajouter ou remplacer un fichier suffit : aucun code à toucher. Mode d'emploi : docs/PHOTOS-ET-SCHEMAS.md
  */
@@ -84,7 +84,15 @@ function toBrandColors(svg: string): string {
     });
 }
 
-export interface SportSchema { cap: string; legend: string[]; svg: string }
+/** Schéma vectoriel (`svg`, injecté en ligne) ou image (`src`, fichier .webp/.png/.jpg du même dossier). */
+export interface SportSchema { cap: string; legend: string[]; svg?: string; src?: string }
+
+/** Schémas livrés en image (PNG validés de la bibliothèque, convertis en WebP). Prioritaires sur un SVG de même clé. */
+const schemaImages = import.meta.glob('/src/assets/sport-schemas/*.{webp,png,jpg,jpeg}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>;
 
 const SCHEMAS: Record<string, SportSchema> = {};
 for (const [path, raw] of Object.entries(schemaFiles)) {
@@ -93,6 +101,11 @@ for (const [path, raw] of Object.entries(schemaFiles)) {
   if (!text) continue;
   const svg = toBrandColors(raw).replace(/<svg\b/, `<svg role="img" aria-label="${text.cap.replace(/"/g, '&quot;')}"`);
   SCHEMAS[key] = { ...text, svg };
+}
+for (const [path, src] of Object.entries(schemaImages)) {
+  const key = path.split('/').pop()!.replace(/\.\w+$/, '');
+  const text = SPORT_SCHEMA_TEXTS[key];
+  if (text) SCHEMAS[key] = { ...text, src };
 }
 
 export function getSportSchema(key: string | null): SportSchema | undefined {
