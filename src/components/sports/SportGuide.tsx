@@ -70,7 +70,7 @@ function Head({ n, label, title, lead, dark }: { n: number; label: string; title
   );
 }
 
-/** Étapes numérotées, avec le schéma du terrain à côté quand il existe. */
+/** Étapes du jeu (sans numéro : seuls les repères du schéma sont numérotés), avec le schéma à côté quand il existe. */
 function Steps({ items, schemaKey }: { items: string[]; schemaKey: string | null }) {
   const schema = getSportSchema(schemaKey);
   const list = (
@@ -80,7 +80,6 @@ function Steps({ items, schemaKey }: { items: string[]; schemaKey: string | null
         const m = t.match(/^([^:]{3,48})\s:\s(.+)$/);
         return (
           <li key={i}>
-            <span className="num">{i + 1}</span>
             <span>{m ? <><b>{m[1]}</b> : {m[2]}</> : t}</span>
           </li>
         );
@@ -90,9 +89,13 @@ function Steps({ items, schemaKey }: { items: string[]; schemaKey: string | null
   if (!schema) return list;
   return (
     <div className="jeu">
-      <figure className="schema">
+      <figure className={`schema${schema.src ? ' img' : ''}`}>
         {/* SVG du dépôt (src/assets/sport-schemas), sans contenu utilisateur */}
-        <div dangerouslySetInnerHTML={{ __html: schema.svg }} />
+        {schema.src ? (
+          <img src={schema.src} alt={schema.cap} width={1464} height={798} loading="lazy" decoding="async" />
+        ) : (
+          <div dangerouslySetInnerHTML={{ __html: schema.svg ?? '' }} />
+        )}
         <figcaption>
           <b>{schema.cap}</b>
           <ol>{schema.legend.map((l, i) => <li key={i}>{l}</li>)}</ol>

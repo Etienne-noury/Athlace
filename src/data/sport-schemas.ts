@@ -1,355 +1,374 @@
 /**
- * Schémas annotés des fiches sport.
+ * Schémas des fiches sport (bibliothèque Athlace, décembre 2026).
  *
- * Le dessin de chaque schéma est un fichier SVG dans src/assets/sport-schemas/<clé>.svg :
- * on peut l'ouvrir et le modifier dans n'importe quel éditeur (Figma, Illustrator, Inkscape, VS Code).
- * Ici, on modifie seulement le titre et la légende. La légende suit l'ordre des repères numérotés du dessin.
- * Le sport (ou la discipline) qui affiche un schéma est choisi par le champ « schema » de src/data/sport-guides.ts.
+ * Un dessin SVG par sport dans src/assets/sport-schemas/<id du sport>.svg, au même style pour tous :
+ * 960 × 640, fond nuit, lignes crème, repères numérotés en pastilles lime. On peut l'ouvrir et le modifier
+ * dans n'importe quel éditeur (Figma, Illustrator, Inkscape, VS Code).
+ * Ici : le titre et la légende. La légende suit l'ordre des pastilles numérotées du dessin, une entrée par pastille
+ * (sport-media.test.ts le vérifie). Le champ « schema » de src/data/sport-guides.ts choisit le schéma d'une fiche.
  * Mode d'emploi complet : docs/PHOTOS-ET-SCHEMAS.md
  */
 export interface SportSchemaText { cap: string; legend: string[] }
 
 export const SPORT_SCHEMA_TEXTS: Record<string, SportSchemaText> = {
-  "foot": {
+  "football": {
     cap: "Le terrain de football",
-    legend: [
-      "Le but : le ballon doit franchir entièrement la ligne pour qu'il y ait but.",
-      "La surface de réparation : seul endroit où le gardien peut prendre le ballon à la main.",
-      "Le point de penalty, pour les fautes commises dans la surface.",
-      "Le rond central : le coup d'envoi se donne ici, au début et après chaque but.",
-      "La ligne médiane sépare les deux camps.",
-    ],
+    legend: ["But", "Surface de réparation", "Point de penalty", "Rond central", "Ligne médiane"],
+  },
+  "football-americain": {
+    cap: "Le terrain de football américain",
+    legend: ["Poteaux", "Zone d'en-but", "Lignes de yards", "Milieu du terrain", "Ligne à atteindre"],
   },
   "rugby": {
     cap: "Le terrain de rugby",
-    legend: [
-      "L'en-but : aplatis le ballon ici pour marquer un essai.",
-      "Les poteaux : la transformation, la pénalité et le drop doivent passer au-dessus de la barre.",
-      "La ligne des 22 mètres, repère pour les renvois et le jeu au pied.",
-      "La ligne médiane : le coup d'envoi se fait d'ici.",
-      "Les passes à la main se font toujours vers l'arrière.",
-    ],
+    legend: ["Poteaux", "En-but", "Ligne de but", "Ligne des 22 m", "Ligne médiane"],
   },
-  "fa": {
-    cap: "Le terrain de football américain",
-    legend: [
-      "L'end zone : porte ou attrape le ballon ici pour marquer un touchdown (6 points).",
-      "La ligne de mêlée : l'action repart d'ici à chaque tentative.",
-      "La ligne à atteindre : 10 yards à gagner en 4 tentatives pour garder le ballon.",
-      "Les poteaux : le field goal (3 points) passe entre eux.",
-    ],
+  "rugby-a-xiii": {
+    cap: "Le terrain de rugby à XIII",
+    legend: ["Poteaux", "En-but", "Ligne de but", "Ligne des 20 m", "Ligne médiane"],
   },
-  "basket": {
+  "basketball": {
     cap: "Le terrain de basket",
-    legend: [
-      "Le panier, à 3,05 m de hauteur.",
-      "La raquette : un attaquant ne peut pas y rester plus de 3 secondes.",
-      "La ligne de lancer franc : chaque lancer réussi vaut 1 point.",
-      "La ligne à 3 points : un panier marqué derrière elle vaut 3 points.",
-    ],
+    legend: ["Panier", "Raquette", "Ligne à trois points", "Rond central", "Ligne médiane"],
   },
-  "hand": {
+  "handball": {
     cap: "Le terrain de handball",
-    legend: [
-      "La zone des 6 mètres : réservée au gardien. Les tirs se font en suspension au-dessus.",
-      "La ligne des 9 mètres (pointillés) : on y tire les jets francs.",
-      "Le point des 7 mètres : c'est le penalty du handball.",
-      "Le but, défendu par le gardien.",
-    ],
+    legend: ["But", "Zone du gardien", "Ligne des 7 m", "Ligne des 9 m", "Ligne médiane"],
   },
   "volley": {
     cap: "Le terrain de volley",
-    legend: [
-      "Le filet sépare les deux équipes : on ne le touche pas.",
-      "La ligne d'attaque à 3 m : les joueurs arrière doivent sauter derrière elle pour attaquer.",
-      "Le camp adverse : le point est gagné quand le ballon y touche le sol.",
-      "La zone de service, derrière la ligne de fond. Les 6 joueurs tournent chaque fois que l'équipe récupère le service.",
-    ],
+    legend: ["Filet", "Ligne centrale", "Ligne d'attaque", "Zone arrière", "Ligne de fond"],
   },
-  "hockey": {
+  "hockey-sur-gazon": {
     cap: "Le terrain de hockey sur gazon",
-    legend: [
-      "Le cercle : un but n'est valable que si le tir part de l'intérieur.",
-      "La ligne des 23 m, repère pour les remises en jeu.",
-      "Le but, protégé par un gardien très équipé.",
-      "La ligne médiane : engagement au début et après chaque but.",
-    ],
+    legend: ["But", "Cercle de tir", "Point de penalty", "Ligne des 23 m", "Ligne médiane"],
   },
-  "rink": {
-    cap: "La patinoire de hockey sur glace",
-    legend: [
-      "Les lignes bleues : on n'entre pas dans la zone adverse avant le palet (hors-jeu).",
-      "La ligne centrale, où a lieu l'engagement d'ouverture.",
-      "Le but et la zone du gardien (enclave).",
-      "Les cercles de mise en jeu, après chaque arrêt de jeu.",
-    ],
+  "hockey-sur-glace": {
+    cap: "La patinoire de hockey",
+    legend: ["But", "Zone du gardien", "Ligne bleue", "Point d'engagement central", "Ligne rouge"],
   },
-  "baseball": {
+  "baseball-softball": {
     cap: "Le terrain de baseball",
-    legend: [
-      "Le marbre : le batteur y frappe la balle, et y revient pour marquer.",
-      "Le monticule, d'où le lanceur envoie la balle.",
-      "Les bases : après la frappe, cours de base en base dans ce sens.",
-      "Le champ extérieur, où les défenseurs essaient d'attraper la balle.",
-    ],
+    legend: ["Marbre", "Première base", "Monticule du lanceur", "Champ intérieur", "Champ extérieur"],
   },
-  "ultimate": {
+  "ultimate-et-disc": {
     cap: "Le terrain d'ultimate",
-    legend: [
-      "La zone d'en-but : attrape le disque ici pour marquer.",
-      "Le porteur du disque ne court pas : il pivote sur un pied et a 10 secondes pour passer.",
-      "On avance uniquement par des passes vers un coéquipier démarqué.",
-    ],
+    legend: ["En-but de départ", "Aire de jeu", "En-but adverse", "Ligne de touche", "Passe du disque"],
+  },
+  "polo": {
+    cap: "Le terrain de polo",
+    legend: ["But", "Lignes de pénalité", "Milieu du terrain", "Joueur à cheval", "Balle et maillet"],
   },
   "tennis": {
     cap: "Le court de tennis",
-    legend: [
-      "Le filet : la balle doit passer au-dessus.",
-      "Le carré de service : ton service doit rebondir dans le carré en diagonale.",
-      "Le couloir : il fait partie du terrain uniquement en double.",
-      "La ligne de fond : on sert derrière elle.",
-    ],
+    legend: ["Filet", "Ligne de service", "Carré de service", "Ligne latérale de double", "Couloir de double"],
   },
-  "bad": {
+  "badminton": {
     cap: "Le terrain de badminton",
-    legend: [
-      "Le filet, plus haut qu'au tennis : le volant ne doit jamais toucher le sol dans ton camp.",
-      "La ligne de service court : le service doit tomber au-delà.",
-      "La ligne de service long en double.",
-      "Les couloirs latéraux : ils comptent en double, pas en simple.",
-    ],
+    legend: ["Filet", "Zone de service", "Demi-terrain", "Ligne de fond", "Ligne de côté"],
   },
-  "tt": {
+  "tennis-de-table": {
     cap: "La table de tennis de table",
-    legend: [
-      "Le filet, au milieu de la table.",
-      "La ligne centrale : en double, le service se fait en diagonale, d'une moitié droite à l'autre.",
-      "Au service, la balle rebondit d'abord dans ton camp…",
-      "…puis une fois dans le camp adverse.",
-    ],
+    legend: ["Filet", "Demi-table", "Demi-table adverse", "Ligne de fond", "Ligne de côté"],
   },
   "squash": {
-    cap: "Le court de squash (vu de dessus)",
-    legend: [
-      "Le mur avant : chaque frappe doit l'atteindre, entre la ligne basse et la ligne haute.",
-      "La ligne courte : au service, la balle doit retomber derrière elle.",
-      "Le carré de service : un pied dedans au moment de servir.",
-      "Les deux joueurs partagent le même espace et doivent se laisser passer.",
-    ],
+    cap: "Le court de squash, vu de dessus",
+    legend: ["Mur frontal", "Carré de service", "Ligne de séparation", "Ligne médiane", "Zone arrière"],
   },
-  "pool": {
+  "natation": {
     cap: "Le bassin de natation",
-    legend: [
-      "Les plots de départ : on plonge à partir d'eux (sauf en dos).",
-      "Les lignes d'eau délimitent les couloirs : chaque nageur reste dans le sien.",
-      "Au virage, il faut toucher le mur avant de repartir.",
-    ],
+    legend: ["Plots de départ", "Couloir", "Mur de virage", "Ligne au fond du bassin", "Ligne d'eau"],
+  },
+  "plongee-et-sports-sous-marins": {
+    cap: "La plongée sous-marine",
+    legend: ["Bouteille", "Masque et détendeur", "Palmes", "Bulles et surface", "Fond marin"],
+  },
+  "chasse-sous-marine": {
+    cap: "Le milieu de la chasse sous-marine",
+    legend: ["Apnéiste", "Masque et tuba", "Poisson", "Surface de l'eau", "Fond marin"],
   },
   "voile": {
     cap: "Un parcours de régate",
-    legend: [
-      "La ligne de départ, entre le bateau du comité et une bouée.",
-      "La bouée au vent, à contourner avant de redescendre.",
-      "Impossible d'aller droit face au vent : on tire des bords en zigzag.",
-    ],
+    legend: ["Ligne de départ", "Bouée au vent", "Bouée de parcours", "Bouée sous le vent", "Ligne d'arrivée"],
   },
-  "rowing": {
-    cap: "Le bassin de course",
-    legend: [
-      "Le départ, aligné : tous les bateaux partent ensemble.",
-      "Chaque équipage reste dans son couloir balisé.",
-      "La ligne d'arrivée : c'est la pointe avant du bateau qui compte.",
-    ],
+  "aviron": {
+    cap: "Le bassin d’aviron",
+    legend: ["Départ", "Couloir", "Repère intermédiaire", "Repère de distance", "Arrivée"],
   },
-  "slalomwater": {
-    cap: "Un parcours de slalom en canoë-kayak",
-    legend: [
-      "Portes vertes : à franchir dans le sens du courant.",
-      "Portes rouges : à franchir en remontant le courant.",
-      "Toucher un piquet ou manquer une porte ajoute des secondes de pénalité.",
-    ],
+  "canoe-kayak": {
+    cap: "Un parcours de slalom",
+    legend: ["Départ", "Porte de slalom", "Porte de slalom", "Trajectoire", "Arrivée"],
   },
-  "tatami": {
-    cap: "L'aire de combat",
-    legend: [
-      "La surface de combat : sortir de cette zone peut être pénalisé.",
-      "La zone de sécurité, autour, pour protéger les chutes.",
-      "Les marques de départ : les combattants se saluent ici avant et après l'affrontement.",
-    ],
+  "surf": {
+    cap: "Le spot de surf",
+    legend: ["Plage", "Zone d'attente", "Déferlement", "Face de la vague", "Zone de sortie"],
   },
-  "octagon": {
+  "ski-nautique-et-wakeboard": {
+    cap: "Le wakeboard tracté",
+    legend: ["Bateau tracteur", "Corde de traction", "Pratiquant sur planche", "Direction du bateau", "Bouée de parcours"],
+  },
+  "motonautique": {
+    cap: "Un circuit de motonautisme",
+    legend: ["Embarcation motorisée", "Concurrent", "Bouée de virage", "Ligne de départ et d’arrivée", "Sens du parcours"],
+  },
+  "sauvetage-et-secourisme": {
+    cap: "Le sauvetage sportif en mer",
+    legend: ["Zone de plage", "Sauveteur", "Bouée tube de sauvetage", "Bouée de repère", "Trajet du sauveteur"],
+  },
+  "judo-jujitsu": {
+    cap: "Le tatami",
+    legend: ["Centre du tatami", "Zone de combat", "Zone de combat adverse", "Limite de combat", "Zone de sécurité"],
+  },
+  "karate": {
+    cap: "L'aire de combat de karaté",
+    legend: ["Karatéka en garde", "Technique de jambe", "Aire de combat", "Limite de l'aire", "Zone de sécurité"],
+  },
+  "taekwondo": {
     cap: "L'aire de combat de taekwondo",
-    legend: [
-      "L'octogone : la surface de combat.",
-      "La zone de sécurité.",
-      "Les marques de départ des deux combattants.",
-    ],
+    legend: ["Technique de jambe", "Adversaire en garde", "Aire de combat", "Limite octogonale", "Zone de sécurité"],
   },
-  "wrestle": {
-    cap: "Le tapis de lutte",
-    legend: [
-      "La zone centrale de combat ; on reprend au centre après chaque arrêt.",
-      "La zone de passivité (bande colorée) : attention à ne pas reculer.",
-      "La surface de protection, autour du cercle.",
-    ],
+  "aikido": {
+    cap: "Le tatami d’aïkido",
+    legend: ["Partenaire", "Partenaire", "Tatami", "Limite de pratique", "Espace de sécurité"],
   },
-  "ring": {
-    cap: "Le ring",
-    legend: [
-      "Les coins : chaque boxeur a le sien, où il retrouve son entraîneur entre les rounds.",
-      "Les cordes délimitent le ring.",
-      "L'arbitre, au centre, peut arrêter le combat à tout moment.",
-    ],
+  "arts-martiaux-chinois": {
+    cap: "L'aire de pratique",
+    legend: ["Posture de taolu", "Posture de garde", "Aire de pratique", "Limite de l'aire", "Zone périphérique"],
   },
-  "piste": {
-    cap: "La piste d'escrime",
-    legend: [
-      "La ligne centrale de la piste.",
-      "Les lignes de mise en garde : chaque escrimeur commence derrière la sienne.",
-      "La zone d'avertissement : reculer au-delà de la fin de piste donne une touche à l'adversaire.",
-    ],
+  "boxe-anglaise": {
+    cap: "Le ring de boxe",
+    legend: ["Boxeur", "Adversaire", "Coin du ring", "Cordes", "Bordure extérieure"],
   },
-  "track": {
-    cap: "Le stade d'athlétisme",
-    legend: [
-      "La piste de 400 m et ses couloirs : en sprint, chacun reste dans le sien.",
-      "La ligne d'arrivée.",
-      "La piste d'élan et le sautoir pour les sauts.",
-      "Les aires de lancer, au centre du stade.",
-    ],
+  "savate-boxe-francaise": {
+    cap: "Le ring de savate",
+    legend: ["Technique de pied", "Adversaire", "Coin du ring", "Cordes", "Bordure extérieure"],
   },
-  "flow3": {
-    cap: "L'enchaînement du triathlon",
-    legend: [
-      "On part dans l'eau, souvent en départ groupé.",
-      "Les transitions (T1, T2) : on change d'équipement, et le chrono tourne.",
-      "On termine par la course à pied. Le premier à franchir la ligne gagne.",
-    ],
+  "kick-boxing-muay-thai": {
+    cap: "Le ring de kick-boxing",
+    legend: ["Combattant", "Adversaire", "Coin du ring", "Cordes", "Bordure extérieure"],
   },
-  "flow5": {
-    cap: "Le déroulé du pentathlon moderne",
-    legend: [
-      "Les épreuves s'enchaînent dans la même journée ; les points s'additionnent.",
-      "Le laser run final : course et tir alternés, le premier arrivé gagne le pentathlon.",
-    ],
+  "boxe-americaine": {
+    cap: "Le ring de full-contact",
+    legend: ["Combattant", "Adversaire", "Coin du ring", "Cordes", "Bordure extérieure"],
   },
-  "orient": {
-    cap: "Une carte de course d'orientation",
-    legend: [
-      "Le départ (triangle).",
-      "Les balises à trouver dans l'ordre : l'itinéraire entre deux balises est libre.",
-      "L'arrivée (double cercle).",
-    ],
+  "lutte": {
+    cap: "L'aire de lutte",
+    legend: ["Lutteur", "Adversaire", "Cercle central", "Zone de passivité", "Zone de protection"],
   },
-  "climb": {
-    cap: "Une voie d'escalade",
-    legend: [
-      "Les prises d'une même couleur forment une voie : on n'utilise que celles-là.",
-      "Les dégaines : le grimpeur y passe sa corde au fur et à mesure.",
-      "Le relais, en haut de la voie : l'assureur te redescend en douceur.",
-    ],
+  "escrime": {
+    cap: "La piste d’escrime",
+    legend: ["Ligne médiane", "Ligne de mise en garde", "Limite arrière", "Escrimeur", "Adversaire"],
+  },
+  "athletisme": {
+    cap: "La piste et le stade",
+    legend: ["Ligne de départ et d’arrivée", "Couloirs", "Virage", "Aire centrale", "Aire de saute"],
+  },
+  "triathlon": {
+    cap: "Les trois épreuves du triathlon",
+    legend: ["Natation", "Transition 1", "Cyclisme", "Transition 2", "Course à pied"],
+  },
+  "pentathlon-moderne": {
+    cap: "Les épreuves du pentathlon moderne",
+    legend: ["Escrime", "Natation", "Parcours d'obstacles", "Tir laser", "Course à pied"],
+  },
+  "course-d-orientation": {
+    cap: "Une course d’orientation",
+    legend: ["Départ", "Balise de contrôle", "Choix d'itinéraire", "Balise de contrôle", "Arrivée"],
+  },
+  "randonnee-pedestre": {
+    cap: "Une randonnée",
+    legend: ["Départ", "Randonneur", "Sentier", "Relief", "Destination"],
+  },
+  "escalade": {
+    cap: "Le mur d’escalade",
+    legend: ["Mur", "Prises", "Grimpeur", "Corde", "Zone de réception"],
+  },
+  "alpinisme-et-montagne": {
+    cap: "L'ascension d'un sommet",
+    legend: ["Départ", "Alpiniste", "Itinéraire", "Sommet", "Versant"],
+  },
+  "speleologie": {
+    cap: "Une grotte en coupe",
+    legend: ["Entrée", "Spéléologue", "Puits", "Galerie", "Zone d'eau"],
+  },
+  "cyclisme": {
+    cap: "Une course sur route",
+    legend: ["Départ", "Route", "Cycliste", "Sens de course", "Arrivée"],
+  },
+  "cyclotourisme": {
+    cap: "Une sortie à vélo",
+    legend: ["Départ", "Vélo équipé", "Itinéraire", "Point d'étape", "Destination"],
+  },
+  "equitation": {
+    cap: "Un parcours de saut d’obstacles",
+    legend: ["Carrière", "Obstacle", "Cheval et selle", "Obstacle", "Trajectoire"],
   },
   "golf": {
     cap: "Un trou de golf",
-    legend: [
-      "Le départ : premier coup, souvent le plus long.",
-      "Le fairway, l'herbe tondue qui mène au green. Gare à l'eau !",
-      "Le bunker, une fosse de sable piégeuse.",
-      "Le green et le drapeau : on y joue au putter jusqu'au trou.",
-    ],
+    legend: ["Aire de départ", "Fairway", "Bunker", "Obstacle d'eau", "Green et trou"],
   },
-  "slalom": {
-    cap: "Une piste de slalom",
-    legend: [
-      "Les portes : il faut passer entre les deux piquets de chaque porte.",
-      "On alterne les virages à gauche et à droite, au plus près des piquets.",
-      "Le chrono s'arrête à la ligne d'arrivée ; une porte manquée élimine.",
-    ],
+  "sports-canins-et-traineau": {
+    cap: "Une course de traîneau",
+    legend: ["Traîneau", "Chien de traction", "Attelage", "Piste", "Arrivée"],
   },
-  "archery": {
-    cap: "La cible de tir à l'arc",
-    legend: [
-      "Le centre jaune rapporte 10 points (et 9 pour l'anneau autour).",
-      "Plus la flèche est loin du centre, moins elle rapporte : 1 point pour l'anneau blanc extérieur.",
-    ],
+  "peche-sportive": {
+    cap: "La pêche au bord de l’eau",
+    legend: ["Pêcheur", "Canne", "Flotteur", "Poisson", "Berge"],
   },
-  "shoot": {
-    cap: "La cible de tir sportif",
-    legend: [
-      "Le 10, au centre : la zone la plus précieuse.",
-      "Les zones extérieures rapportent de moins en moins de points.",
-    ],
+  "ski": {
+    cap: "Un slalom",
+    legend: ["Départ", "Porte de slalom", "Skieur", "Porte de slalom", "Arrivée"],
   },
-  "javelot": {
-    cap: "La cible de javelot tir sur cible",
-    legend: [
-      "Le petit cercle central : 2 points.",
-      "Entre le petit et le grand cercle : 1 point.",
-    ],
+  "sports-de-glace": {
+    cap: "La patinoire",
+    legend: ["Patineur", "Patins", "Sens de déplacement", "Piste", "Bord de piste"],
   },
-  "billiard": {
+  "roller-et-skateboard": {
+    cap: "Le skatepark",
+    legend: ["Rampe", "Plan incliné", "Skateur", "Rail", "Rampe opposée"],
+  },
+  "char-a-voile": {
+    cap: "Le char à voile sur la plage",
+    legend: ["Vent", "Voile", "Châssis", "Roue", "Déplacement"],
+  },
+  "gymnastique": {
+    cap: "Les agrès",
+    legend: ["Praticable au sol", "Gymnaste", "Poutre", "Tapis", "Barres"],
+  },
+  "danse": {
+    cap: "L'espace de danse",
+    legend: ["Posture", "Mouvement", "Repère spatial", "Déplacement", "Espace de danse"],
+  },
+  "halterophilie-musculation-et-force": {
+    cap: "Le plateau d’haltérophilie",
+    legend: ["Barre", "Disques", "Disques", "Athlète", "Plateau"],
+  },
+  "twirling-baton": {
+    cap: "L'aire de twirling",
+    legend: ["Athlète", "Bâton", "Trajectoire du bâton", "Appuis", "Aire de pratique"],
+  },
+  "double-dutch": {
+    cap: "Le double dutch",
+    legend: ["Tourneur", "Tourneur", "Sauteur", "Première corde", "Deuxième corde"],
+  },
+  "sport-automobile": {
+    cap: "Un circuit automobile",
+    legend: ["Ligne de départ", "Voiture", "Concurrent", "Virage", "Zone des stands"],
+  },
+  "motocyclisme": {
+    cap: "Un circuit moto",
+    legend: ["Ligne de départ", "Moto", "Concurrent", "Virage", "Sens de circulation"],
+  },
+  "voitures-radiocommandees": {
+    cap: "Une piste de voitures radiocommandées",
+    legend: ["Voiture RC", "Concurrent", "Virage", "Repère de départ", "Zone de pilotage"],
+  },
+  "aeromodelisme": {
+    cap: "Le terrain d’aéromodélisme",
+    legend: ["Aéromodèle", "Pilote", "Radiocommande", "Piste", "Trajectoire"],
+  },
+  "parachutisme": {
+    cap: "Un saut en parachute",
+    legend: ["Avion", "Sortie de l'avion", "Voile", "Parachutiste", "Zone d'atterrissage"],
+  },
+  "vol-en-planeur": {
+    cap: "Le vol en planeur",
+    legend: ["Planeur", "Ascendance", "Trajectoire", "Relief", "Zone de sol"],
+  },
+  "vol-libre": {
+    cap: "Le parapente",
+    legend: ["Voile de parapente", "Suspentes", "Pilote", "Déplacement", "Relief"],
+  },
+  "ulm": {
+    cap: "L'ULM pendulaire",
+    legend: ["Aile", "Extrémité de l'aile", "Habitacle", "Structure", "Train roulant"],
+  },
+  "aviation": {
+    cap: "La piste d'aérodrome",
+    legend: ["Avion", "Seuil de piste", "Seuil opposé", "Axe de piste", "Bord de piste"],
+  },
+  "helicoptere": {
+    cap: "L'hélicoptère et l'hélisurface",
+    legend: ["Rotor principal", "Pale", "Rotor de queue", "Hélisurface", "Cabine"],
+  },
+  "aerostation": {
+    cap: "La montgolfière",
+    legend: ["Enveloppe", "Fuseaux de l'enveloppe", "Brûleur", "Nacelle", "Sol"],
+  },
+  "tir-sportif": {
+    cap: "Le stand de tir",
+    legend: ["Poste de tir", "Ligne de séparation", "Couloir", "Cible", "Centre de cible"],
+  },
+  "tir-a-l-arc": {
+    cap: "Le pas de tir à l’arc",
+    legend: ["Arc", "Corde", "Ligne de séparation", "Cible", "Centre de cible"],
+  },
+  "ball-trap": {
+    cap: "Le terrain de ball-trap",
+    legend: ["Zone de pratique", "Lanceur de plateaux", "Plateau", "Plateau", "Limite de zone"],
+  },
+  "javelot-tir-sur-cible": {
+    cap: "Le pas de tir au javelot",
+    legend: ["Javelot", "Pointe", "Limite de zone", "Cible", "Centre"],
+  },
+  "billard": {
     cap: "La table de billard",
-    legend: [
-      "La bille blanche : c'est la seule que tu frappes avec la queue.",
-      "Les poches (au billard anglais, américain et au snooker). Le billard français n'en a pas.",
-      "Les billes de couleur, à empocher selon les règles du jeu choisi.",
-    ],
+    legend: ["Queue", "Bille blanche", "Billes de jeu", "Poche", "Bande"],
   },
-  "bowling": {
+  "bowling-et-quilles": {
     cap: "La piste de bowling",
-    legend: [
-      "La ligne de faute : ne la dépasse pas en lançant.",
-      "Les flèches de visée, pour viser sans regarder les quilles.",
-      "Les 10 quilles, disposées en triangle.",
-    ],
+    legend: ["Boule", "Ligne de faute", "Piste", "Rigole", "Quilles"],
   },
-  "petanque": {
+  "petanque-et-jeu-provencal": {
     cap: "Le terrain de pétanque",
-    legend: [
-      "Le cercle de lancer : on lance les pieds joints, sans sortir.",
-      "Le but (cochonnet) : la cible à approcher.",
-      "Pointer, c'est approcher le but ; tirer, c'est déloger la boule adverse.",
-    ],
+    legend: ["Cercle de lancer", "Trajectoire", "But (cochonnet)", "Boules", "Limite de terrain"],
   },
-  "chess": {
+  "sport-boules": {
+    cap: "Le terrain de sport boules",
+    legend: ["Zone de lancement", "Ligne de jeu", "Trajectoire", "But", "Boule"],
+  },
+  "echecs": {
     cap: "L'échiquier",
-    legend: [
-      "Les blancs, toujours en premier. Chaque joueur a 16 pièces.",
-      "Les noirs répondent : on joue chacun son tour.",
-      "64 cases : le but est de mettre le roi adverse échec et mat.",
-    ],
+    legend: ["Pièces noires", "Pions noirs", "Cases de l'échiquier", "Pions blancs", "Pièces blanches"],
   },
-  "fronton": {
-    cap: "Le fronton de pelote basque",
-    legend: [
-      "Le fronton : la pelote doit frapper le mur…",
-      "…au-dessus de la ligne de faute (rouge).",
-      "La cancha, l'aire de jeu : la pelote doit y retomber avant d'être reprise.",
-    ],
+  "pelote-basque": {
+    cap: "Le fronton",
+    legend: ["Fronton", "Ligne de repère", "Joueur", "Pelote", "Limite du terrain"],
   },
-  "gagne": {
-    cap: "Un jeu de gagne-terrain",
-    legend: [
-      "La ligne qui sépare les deux camps (pas de filet).",
-      "La chasse : l'endroit où la balle s'est arrêtée, qui sert de repère pour gagner du terrain.",
-      "Les équipes se renvoient la balle ; on change de camp au fil des chasses.",
-    ],
+  "longue-paume": {
+    cap: "Le terrain de longue paume",
+    legend: ["Joueur", "Ligne de repère", "Séparation des camps", "Balle", "Adversaire"],
   },
-  "para": {
-    cap: "Les étapes d'un saut",
-    legend: [
-      "Le largage depuis l'avion.",
-      "La chute libre : quelques dizaines de secondes de vol.",
-      "L'ouverture du parachute, puis le pilotage de la voile.",
-      "L'atterrissage, sur une zone balisée.",
-    ],
+  "balle-au-tambourin": {
+    cap: "Le terrain de balle au tambourin",
+    legend: ["Joueur", "Tambourin", "Balle", "Ligne médiane", "Adversaire"],
+  },
+  "ballon-au-poing": {
+    cap: "Le terrain de ballon au poing",
+    legend: ["Joueur", "Ballon", "Repère de séparation", "Adversaire", "Ligne de jeu"],
+  },
+  "course-camarguaise": {
+    cap: "L'arène de la course camarguaise",
+    legend: ["Taureau", "Attributs à décrocher", "Raseteur", "Aire de course", "Barrière"],
+  },
+  "course-landaise": {
+    cap: "L'arène de la course landaise",
+    legend: ["Vache landaise", "Sauteur", "Trajectoire", "Accès à l'arène", "Limite de l'arène"],
+  },
+  "joute-et-sauvetage-nautique": {
+    cap: "La joute nautique",
+    legend: ["Barque", "Jouteur", "Jouteur adverse", "Barque adverse", "Zone de rencontre"],
+  },
+  "handisport": {
+    cap: "Un exemple : le basket fauteuil",
+    legend: ["Sportif en fauteuil", "Adversaire", "Ballon", "Aire de jeu", "Zone de jeu"],
+  },
+  "sport-adapte": {
+    cap: "Des ateliers de sport adapté",
+    legend: ["Atelier de déplacement", "Atelier de coordination", "Ballon", "Atelier d'équilibre", "Espace de pratique"],
   },
   "curling": {
     cap: "La piste de curling",
-    legend: [
-      "Le lanceur glisse depuis le bloc de départ et lâche la pierre avant la ligne.",
-      "La maison : les pierres les plus proches du centre marquent.",
-      "Les balayeurs frottent la glace devant la pierre pour l'aider à aller plus loin et plus droit.",
-    ],
+    legend: ["Bloc de départ", "Ligne de lâcher", "Balayage", "La maison", "Le bouton"],
   },
 };

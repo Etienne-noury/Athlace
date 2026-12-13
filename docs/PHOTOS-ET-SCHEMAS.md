@@ -58,7 +58,7 @@ Un test automatique (`npm test`) signale les dossiers ou emplacements mal nommé
 
 Chaque schéma est en deux morceaux :
 
-- **le dessin** : `src/assets/sport-schemas/<clé>.svg` (ex. `rugby.svg`) ;
+- **le dessin** : `src/assets/sport-schemas/<id du sport>.svg` (ex. `rugby.svg`, `tennis-de-table.svg`), tous au même style : 960 × 640, fond nuit, lignes crème, repères numérotés en pastilles lime ;
 - **le titre et la légende** : `src/data/sport-schemas.ts`. La légende suit l'ordre des repères numérotés ①②③ du dessin.
 
 ### Retoucher un dessin
@@ -72,11 +72,11 @@ Les couleurs de la charte sont écrites en clair dans les fichiers : `#415CAF` (
 
 ### Changer le titre ou la légende
 
-Sur GitHub, ouvre `src/data/sport-schemas.ts`, clique sur le crayon (**Edit this file**), modifie le texte entre guillemets, puis **Commit changes**. Si tu ajoutes ou retires un repère numéroté dans le dessin, ajoute ou retire la ligne de légende correspondante.
+Sur GitHub, ouvre `src/data/sport-schemas.ts`, clique sur le crayon (**Edit this file**), modifie le texte entre guillemets, puis **Commit changes**. Si tu ajoutes ou retires un repère numéroté dans le dessin, ajoute ou retire la ligne de légende correspondante : un test vérifie qu'il y a autant de lignes que de pastilles.
 
 ### Changer de schéma, ou en créer un nouveau
 
-- Le schéma affiché par un sport est indiqué par le champ `"schema"` de ce sport dans `src/data/sport-guides.ts` (ex. `"schema": "tatami"`). Mets `null` pour ne pas afficher de schéma.
+- Le schéma affiché par un sport est indiqué par le champ `"schema"` de ce sport dans `src/data/sport-guides.ts` (ex. `"schema": "judo-jujitsu"`). Mets `null` pour ne pas afficher de schéma.
 - Pour un nouveau schéma : dépose `src/assets/sport-schemas/<nouvelle-clé>.svg`, ajoute son titre et sa légende dans `src/data/sport-schemas.ts`, puis mets `"schema": "<nouvelle-clé>"` sur le sport.
 
 ## 3. Plus tard : dépôt depuis l'interface Athlace
@@ -87,95 +87,95 @@ Déposer les photos directement depuis l'administration du site est possible : i
 
 | Sport | Dossier photos | Schéma |
 | --- | --- | --- |
-| Football | `football` | `foot.svg` |
-| Football américain | `football-americain` | `fa.svg` |
+| Football | `football` | `football.svg` |
+| Football américain | `football-americain` | `football-americain.svg` |
 | Rugby | `rugby` | `rugby.svg` |
-| Rugby à XIII | `rugby-a-xiii` | `rugby.svg` |
-| Basketball | `basketball` | `basket.svg` |
-| Handball | `handball` | `hand.svg` |
+| Rugby à XIII | `rugby-a-xiii` | `rugby-a-xiii.svg` |
+| Basketball | `basketball` | `basketball.svg` |
+| Handball | `handball` | `handball.svg` |
 | Volley | `volley` | `volley.svg` |
-| Hockey sur gazon | `hockey-sur-gazon` | `hockey.svg` |
-| Hockey sur glace | `hockey-sur-glace` | `rink.svg` |
-| Baseball, softball | `baseball-softball` | `baseball.svg` |
-| Ultimate et disc | `ultimate-et-disc` | `ultimate.svg` |
-| Polo | `polo` | - |
+| Hockey sur gazon | `hockey-sur-gazon` | `hockey-sur-gazon.svg` |
+| Hockey sur glace | `hockey-sur-glace` | `hockey-sur-glace.svg` |
+| Baseball, softball | `baseball-softball` | `baseball-softball.svg` |
+| Ultimate et disc | `ultimate-et-disc` | `ultimate-et-disc.svg` |
+| Polo | `polo` | `polo.svg` |
 | Tennis | `tennis` | `tennis.svg` |
-| Badminton | `badminton` | `bad.svg` |
-| Tennis de table | `tennis-de-table` | `tt.svg` |
+| Badminton | `badminton` | `badminton.svg` |
+| Tennis de table | `tennis-de-table` | `tennis-de-table.svg` |
 | Squash | `squash` | `squash.svg` |
-| Natation | `natation` | `pool.svg` |
-| Plongée et sports sous-marins | `plongee-et-sports-sous-marins` | - |
-| Chasse sous-marine | `chasse-sous-marine` | - |
+| Natation | `natation` | `natation.svg` |
+| Plongée et sports sous-marins | `plongee-et-sports-sous-marins` | `plongee-et-sports-sous-marins.svg` |
+| Chasse sous-marine | `chasse-sous-marine` | `chasse-sous-marine.svg` |
 | Voile | `voile` | `voile.svg` |
-| Aviron | `aviron` | `rowing.svg` |
-| Canoë-kayak | `canoe-kayak` | `slalomwater.svg` |
-| Surf | `surf` | - |
-| Ski nautique et wakeboard | `ski-nautique-et-wakeboard` | - |
-| Motonautique | `motonautique` | - |
-| Sauvetage et secourisme | `sauvetage-et-secourisme` | `pool.svg` |
-| Judo-jujitsu | `judo-jujitsu` | `tatami.svg` |
-| Karaté | `karate` | `tatami.svg` |
-| Taekwondo | `taekwondo` | `octagon.svg` |
-| Aïkido | `aikido` | `tatami.svg` |
-| Arts martiaux chinois | `arts-martiaux-chinois` | `tatami.svg` |
-| Boxe anglaise | `boxe-anglaise` | `ring.svg` |
-| Savate boxe française | `savate-boxe-francaise` | `ring.svg` |
-| Kick-boxing, muay thaï | `kick-boxing-muay-thai` | `ring.svg` |
-| Boxe américaine | `boxe-americaine` | `ring.svg` |
-| Lutte | `lutte` | `wrestle.svg` |
-| Escrime | `escrime` | `piste.svg` |
-| Athlétisme | `athletisme` | `track.svg` |
-| Triathlon | `triathlon` | `flow3.svg` |
-| Pentathlon moderne | `pentathlon-moderne` | `flow5.svg` |
-| Course d'orientation | `course-d-orientation` | `orient.svg` |
-| Randonnée pédestre | `randonnee-pedestre` | - |
-| Escalade | `escalade` | `climb.svg` |
-| Alpinisme et montagne | `alpinisme-et-montagne` | - |
-| Spéléologie | `speleologie` | - |
-| Cyclisme | `cyclisme` | - |
-| Cyclotourisme | `cyclotourisme` | - |
-| Équitation | `equitation` | - |
+| Aviron | `aviron` | `aviron.svg` |
+| Canoë-kayak | `canoe-kayak` | `canoe-kayak.svg` |
+| Surf | `surf` | `surf.svg` |
+| Ski nautique et wakeboard | `ski-nautique-et-wakeboard` | `ski-nautique-et-wakeboard.svg` |
+| Motonautique | `motonautique` | `motonautique.svg` |
+| Sauvetage et secourisme | `sauvetage-et-secourisme` | `sauvetage-et-secourisme.svg` |
+| Judo-jujitsu | `judo-jujitsu` | `judo-jujitsu.svg` |
+| Karaté | `karate` | `karate.svg` |
+| Taekwondo | `taekwondo` | `taekwondo.svg` |
+| Aïkido | `aikido` | `aikido.svg` |
+| Arts martiaux chinois | `arts-martiaux-chinois` | `arts-martiaux-chinois.svg` |
+| Boxe anglaise | `boxe-anglaise` | `boxe-anglaise.svg` |
+| Savate boxe française | `savate-boxe-francaise` | `savate-boxe-francaise.svg` |
+| Kick-boxing, muay thaï | `kick-boxing-muay-thai` | `kick-boxing-muay-thai.svg` |
+| Boxe américaine | `boxe-americaine` | `boxe-americaine.svg` |
+| Lutte | `lutte` | `lutte.svg` |
+| Escrime | `escrime` | `escrime.svg` |
+| Athlétisme | `athletisme` | `athletisme.svg` |
+| Triathlon | `triathlon` | `triathlon.svg` |
+| Pentathlon moderne | `pentathlon-moderne` | `pentathlon-moderne.svg` |
+| Course d'orientation | `course-d-orientation` | `course-d-orientation.svg` |
+| Randonnée pédestre | `randonnee-pedestre` | `randonnee-pedestre.svg` |
+| Escalade | `escalade` | `escalade.svg` |
+| Alpinisme et montagne | `alpinisme-et-montagne` | `alpinisme-et-montagne.svg` |
+| Spéléologie | `speleologie` | `speleologie.svg` |
+| Cyclisme | `cyclisme` | `cyclisme.svg` |
+| Cyclotourisme | `cyclotourisme` | `cyclotourisme.svg` |
+| Équitation | `equitation` | `equitation.svg` |
 | Golf | `golf` | `golf.svg` |
-| Sports canins et traîneau | `sports-canins-et-traineau` | - |
-| Pêche sportive | `peche-sportive` | - |
-| Ski | `ski` | `slalom.svg` |
-| Sports de glace | `sports-de-glace` | - |
-| Roller et skateboard | `roller-et-skateboard` | - |
-| Char à voile | `char-a-voile` | - |
-| Gymnastique | `gymnastique` | - |
-| Danse | `danse` | - |
-| Haltérophilie, musculation et force | `halterophilie-musculation-et-force` | - |
-| Twirling bâton | `twirling-baton` | - |
-| Double dutch | `double-dutch` | - |
-| Sport automobile | `sport-automobile` | - |
-| Motocyclisme | `motocyclisme` | - |
-| Voitures radiocommandées | `voitures-radiocommandees` | - |
-| Aéromodélisme | `aeromodelisme` | - |
-| Parachutisme | `parachutisme` | `para.svg` |
-| Vol en planeur | `vol-en-planeur` | - |
-| Vol libre | `vol-libre` | - |
-| ULM | `ulm` | - |
-| Aviation | `aviation` | - |
-| Hélicoptère | `helicoptere` | - |
-| Aérostation | `aerostation` | - |
-| Tir sportif | `tir-sportif` | `shoot.svg` |
-| Tir à l'arc | `tir-a-l-arc` | `archery.svg` |
-| Ball-trap | `ball-trap` | - |
-| Javelot tir sur cible | `javelot-tir-sur-cible` | `javelot.svg` |
-| Billard | `billard` | `billiard.svg` |
-| Bowling et quilles | `bowling-et-quilles` | `bowling.svg` |
-| Pétanque et jeu provençal | `petanque-et-jeu-provencal` | `petanque.svg` |
-| Sport boules | `sport-boules` | `petanque.svg` |
-| Échecs | `echecs` | `chess.svg` |
-| Pelote basque | `pelote-basque` | `fronton.svg` |
-| Longue paume | `longue-paume` | `gagne.svg` |
-| Balle au tambourin | `balle-au-tambourin` | - |
-| Ballon au poing | `ballon-au-poing` | `gagne.svg` |
-| Course camarguaise | `course-camarguaise` | - |
-| Course landaise | `course-landaise` | - |
-| Joute et sauvetage nautique | `joute-et-sauvetage-nautique` | - |
-| Handisport | `handisport` | - |
-| Sport adapté | `sport-adapte` | - |
+| Sports canins et traîneau | `sports-canins-et-traineau` | `sports-canins-et-traineau.svg` |
+| Pêche sportive | `peche-sportive` | `peche-sportive.svg` |
+| Ski | `ski` | `ski.svg` |
+| Sports de glace | `sports-de-glace` | `sports-de-glace.svg` |
+| Roller et skateboard | `roller-et-skateboard` | `roller-et-skateboard.svg` |
+| Char à voile | `char-a-voile` | `char-a-voile.svg` |
+| Gymnastique | `gymnastique` | `gymnastique.svg` |
+| Danse | `danse` | `danse.svg` |
+| Haltérophilie, musculation et force | `halterophilie-musculation-et-force` | `halterophilie-musculation-et-force.svg` |
+| Twirling bâton | `twirling-baton` | `twirling-baton.svg` |
+| Double dutch | `double-dutch` | `double-dutch.svg` |
+| Sport automobile | `sport-automobile` | `sport-automobile.svg` |
+| Motocyclisme | `motocyclisme` | `motocyclisme.svg` |
+| Voitures radiocommandées | `voitures-radiocommandees` | `voitures-radiocommandees.svg` |
+| Aéromodélisme | `aeromodelisme` | `aeromodelisme.svg` |
+| Parachutisme | `parachutisme` | `parachutisme.svg` |
+| Vol en planeur | `vol-en-planeur` | `vol-en-planeur.svg` |
+| Vol libre | `vol-libre` | `vol-libre.svg` |
+| ULM | `ulm` | `ulm.svg` |
+| Aviation | `aviation` | `aviation.svg` |
+| Hélicoptère | `helicoptere` | `helicoptere.svg` |
+| Aérostation | `aerostation` | `aerostation.svg` |
+| Tir sportif | `tir-sportif` | `tir-sportif.svg` |
+| Tir à l'arc | `tir-a-l-arc` | `tir-a-l-arc.svg` |
+| Ball-trap | `ball-trap` | `ball-trap.svg` |
+| Javelot tir sur cible | `javelot-tir-sur-cible` | `javelot-tir-sur-cible.svg` |
+| Billard | `billard` | `billard.svg` |
+| Bowling et quilles | `bowling-et-quilles` | `bowling-et-quilles.svg` |
+| Pétanque et jeu provençal | `petanque-et-jeu-provencal` | `petanque-et-jeu-provencal.svg` |
+| Sport boules | `sport-boules` | `sport-boules.svg` |
+| Échecs | `echecs` | `echecs.svg` |
+| Pelote basque | `pelote-basque` | `pelote-basque.svg` |
+| Longue paume | `longue-paume` | `longue-paume.svg` |
+| Balle au tambourin | `balle-au-tambourin` | `balle-au-tambourin.svg` |
+| Ballon au poing | `ballon-au-poing` | `ballon-au-poing.svg` |
+| Course camarguaise | `course-camarguaise` | `course-camarguaise.svg` |
+| Course landaise | `course-landaise` | `course-landaise.svg` |
+| Joute et sauvetage nautique | `joute-et-sauvetage-nautique` | `joute-et-sauvetage-nautique.svg` |
+| Handisport | `handisport` | `handisport.svg` |
+| Sport adapté | `sport-adapte` | `sport-adapte.svg` |
 
 ### Disciplines
 
