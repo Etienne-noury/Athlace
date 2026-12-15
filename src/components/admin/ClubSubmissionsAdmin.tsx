@@ -307,11 +307,13 @@ function SubmissionDetail({ sub, onDone }: { sub: Submission; onDone: () => void
     ...Object.entries(p.sport_answers ?? {}).map(([k, v]) => ({
       key: `sport:${k}`, label: answers.labels[k] ?? sportExtraLabel(k) ?? k, cur: answers.cur[k], next: v,
     })),
-  ].map((r) => ({ ...r, section: r.key.startsWith('sport:') ? 'Spécificités du sport' : sectionOf(r.key) }))
-    .filter((r) => isFilled(r.cur) || isFilled(r.next));
+  ].map((r) => ({ ...r, section: r.key.startsWith('sport:') ? 'Spécificités du sport' : sectionOf(r.key) }));
   const isChanged = (r: R) => isFilled(r.next) && norm(r.cur) !== norm(r.next) && !(typeof r.cur === 'string' && fmt(r.cur) === fmt(r.next));
   const changed = rows.filter(isChanged);
-  const same = rows.filter((r) => !isChanged(r));
+  // Champs laissés vides par le club (la valeur actuelle, s'il y en a une, est conservée à la validation).
+  const empty = rows.filter((r) => !isFilled(r.next) && !r.key.startsWith('sport:') && !['ambiance', 'events', 'volunteers', 'schedules', 'prices', 'sub_other'].includes(r.key));
+  const same = rows.filter((r) => isFilled(r.next) && !isChanged(r));
+  const [showEmpty, setShowEmpty] = useState(true);
 
   /** Enregistre la fiche corrigée par l'admin (la validation reprend ensuite exactement ces valeurs). */
   const persist = async (key: string, next: ClubPayload) => {
@@ -360,7 +362,7 @@ function SubmissionDetail({ sub, onDone }: { sub: Submission; onDone: () => void
   };
 
   const correctLink = `/compte/mon-club/?admin_submission=${sub.id}`;
-  const renderRow = (r: R, hl: boolean) => (
+  const renderRow = (r: R, hl: boolean, isEmpty = false) => (
     <div key={r.key} className={cn('grid gap-3 px-5 py-4 text-small md:grid-cols-[170px_minmax(0,1fr)_minmax(0,1fr)]', hl && 'bg-lime/10')}>
       <p className="font-bold text-nuit">{r.label}</p>
       <div className="space-y-1">
@@ -370,7 +372,16 @@ function SubmissionDetail({ sub, onDone }: { sub: Submission; onDone: () => void
       <div className="space-y-2">
         <p className="text-micro font-bold uppercase text-nuit/60 md:hidden">Proposé par le club</p>
         {editing === r.key ? (
-          <Editor value={r.next} field={r.key} onCancel={() => setEditing(null)} onSave={(v) => setField(r.key, v)} />
+          <Editor value={isFilled(r.next) ? r.next : r.cur ?? ''} field={r.key} onCancel={() => setEditing(null)} onSave={(v) => setField(r.key, v)} />
+        ) : isEmpty ? (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="rounded-pill bg-muted px-2 py-0.5 text-micro font-bold text-nuit/70">Non rempli</span>
+            {COMPLEX.has(r.key) ? (
+              <Link to={correctLink} className="inline-flex items-center gap-1 text-micro font-bold text-bleu-athlace hover:underline"><Pencil className="h-3 w-3" aria-hidden="true" />Compléter dans le questionnaire</Link>
+            ) : (
+              <button type="button" onClick={() => setEditing(r.key)} className="inline-flex items-center gap-1 text-micro font-bold text-bleu-athlace hover:underline"><Pencil className="h-3 w-3" aria-hidden="true" />Compléter</button>
+            )}
+          </div>
         ) : (
           <>
             <Value v={r.next} strong={hl} />
@@ -403,7 +414,7 @@ function SubmissionDetail({ sub, onDone }: { sub: Submission; onDone: () => void
     <div className="space-y-5 p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-creme p-4">
         <div className="space-y-1 text-small text-nuit">
-          <p><b>{changed.length}</b> changement{changed.length > 1 ? 's' : ''} proposé{changed.length > 1 ? 's' : ''}. Corrige ce qui est faux avant de valider : seule la version corrigée sera publiée.</p>
+          <p><b>{changed.length}</b> changement{changed.length > 1 ? 's' : ''} proposé{changed.length > 1 ? 's' : ''}. {empty.length > 0 && <> <b>{empty.length}</b> champ{empty.length > 1 ? 's' : ''} non rempli{empty.length > 1 ? 's' : ''}.</>} Corrige ce qui est faux avant de valider : seule la version corrigée sera publiée.</p>
           {edited && <p className="text-micro text-bleu-athlace">Corrigée par un admin le {new Date(edited).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</p>}
         </div>
         <Button asChild variant="outline" size="sm"><Link to={correctLink}><Pencil className="mr-1.5 h-4 w-4" />Ouvrir dans le questionnaire</Link></Button>
@@ -428,6 +439,26 @@ function SubmissionDetail({ sub, onDone }: { sub: Submission; onDone: () => void
               </section>
             );
           })}
+          {empty.length > 0 && (
+            <div className="overflow-hidden rounded-2xl ring-1 ring-black/10">
+              <button type="button" onClick={() => setShowEmpty(!showEmpty)} aria-expanded={showEmpty}
+                className="flex w-full items-center justify-between gap-2 bg-muted px-5 py-3 text-small font-bold text-nuit">
+                <span className="flex items-center gap-2"><ChevronDown className={cn('h-4 w-4 transition-transform', showEmpty && 'rotate-180')} />
+                  {empty.length} champ{empty.length > 1 ? 's' : ''} non rempli{empty.length > 1 ? 's' : ''} par le club</span>
+                <span className="text-micro font-normal text-nuit/70">La valeur actuelle est gardée</span>
+              </button>
+              {showEmpty && SECTIONS.map((sec) => {
+                const list = empty.filter((r) => r.section === sec.title);
+                if (!list.length) return null;
+                return (
+                  <div key={sec.title} className="border-t">
+                    <p className="bg-creme px-5 py-2 text-micro font-bold uppercase text-nuit/70">{sec.title} · {list.length}</p>
+                    <div className="divide-y">{list.map((r) => renderRow(r, false, true))}</div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
           {same.length > 0 && (
             <div className="overflow-hidden rounded-2xl ring-1 ring-black/10">
               <button type="button" onClick={() => setShowSame(!showSame)} aria-expanded={showSame}
