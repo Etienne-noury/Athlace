@@ -344,6 +344,13 @@
       "when": 1796165000000,
       "tag": "0048_club_contact_signed_in",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1797325000000,
+      "tag": "0049_admin_delete_submissions",
+      "breakpoints": true
     }
   ]
 }

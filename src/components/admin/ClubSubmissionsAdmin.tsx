@@ -9,6 +9,7 @@ import {
   Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from '@/hooks/use-toast';
+import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
 import { completionPercent, isFilled, prefillFromClub, type ClubPayload, type TeamDraft } from '@/lib/club-form';
 import { sportExtraLabel } from '@/data/club-form-catalog';
@@ -71,17 +72,34 @@ function SubmissionsList() {
   const qc = useQueryClient();
   const [params] = useSearchParams();
   const [openId, setOpenId] = useState<string | null>(params.get('fiche'));
+  const { user } = useAuth();
+  const [toDelete, setToDelete] = useState<{ id: string; name: string } | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const remove = async () => {
+    if (!toDelete) return;
+    setDeleting(true);
+    const { error, count } = await supabase.from('club_submissions').delete({ count: 'exact' }).eq('id', toDelete.id);
+    setDeleting(false);
+    if (error || !count) {
+      toast({ title: 'Suppression impossible', description: error?.message ?? 'Droit de suppression manquant côté base (migration 0049).', variant: 'destructive' });
+      return;
+    }
+    toast({ title: 'Brouillon supprimé' });
+    setToDelete(null);
+    qc.invalidateQueries({ queryKey: ['admin-submissions'] });
+    qc.invalidateQueries({ queryKey: ['admin-overview-submissions'] });
+  };
 
   const { data, isLoading } = useQuery({
     queryKey: ['admin-submissions'],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('club_submissions')
-        .select('id, club_id, role, affiliation_match, submitted_at, payload, status, current_step, updated_at')
+        .select('id, club_id, user_id, role, affiliation_match, submitted_at, payload, status, current_step, updated_at')
         .in('status', ['submitted', 'draft'])
         .order('updated_at', { ascending: false });
       if (error) throw error;
-      const subs = (data ?? []) as unknown as (Submission & { status: string; current_step: number | null; updated_at: string })[];
+      const subs = (data ?? []) as unknown as (Submission & { status: string; current_step: number | null; updated_at: string; user_id: string })[];
       const ids = [...new Set(subs.map((s) => s.club_id).filter(Boolean))] as string[];
       const names = new Map<string, string>();
       if (ids.length) {
@@ -126,7 +144,14 @@ function SubmissionsList() {
         <p className="px-1 pt-3 text-micro font-bold uppercase text-nuit/70">Brouillons · {drafts.length}</p>
         {drafts.map((s) => (
           <div key={s.id} className="space-y-2 rounded-2xl bg-blanc p-4 shadow-sm ring-1 ring-black/5">
-            <p className="text-small font-bold text-nuit">{s.clubName}</p>
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-small font-bold text-nuit">{s.clubName}</p>
+              <button type="button" onClick={() => setToDelete({ id: s.id, name: s.clubName })} aria-label={`Supprimer le brouillon ${s.clubName}`}
+                className="-mr-1 -mt-1 rounded-lg p-1 text-nuit/60 hover:bg-destructive/10 hover:text-destructive">
+                <Trash2 className="h-4 w-4" />
+              </button>
+            </div>
+            {s.user_id === user?.id && <span className="inline-block rounded-pill bg-creme px-2 py-0.5 text-micro font-bold text-bleu-athlace">Créé par toi</span>}
             <div className="h-1.5 rounded-full bg-muted" aria-hidden="true"><div className="h-1.5 rounded-full bg-bleu-athlace" style={{ width: `${s.pct}%` }} /></div>
             <p className="text-micro text-nuit/70">Étape {s.current_step ?? 1} sur 5 · {s.pct} % · modifié le {fmt(s.updated_at)}</p>
           </div>
@@ -147,6 +172,18 @@ function SubmissionsList() {
           </div>
         )}
       </div>
+      <Dialog open={!!toDelete} onOpenChange={(o) => !o && setToDelete(null)}>
+        <DialogContent>
+          <DialogHeader><DialogTitle>Supprimer ce brouillon ?</DialogTitle></DialogHeader>
+          <p className="text-small text-nuit/70">
+            Le brouillon de <b>{toDelete?.name}</b> sera supprimé définitivement, y compris côté club : s'il revient sur son questionnaire, il repartira de zéro.
+          </p>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setToDelete(null)}>Annuler</Button>
+            <Button variant="destructive" onClick={remove} disabled={deleting}>{deleting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Supprimer</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
