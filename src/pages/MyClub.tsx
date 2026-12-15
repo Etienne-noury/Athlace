@@ -2,7 +2,8 @@
 // Chaque étape est dans src/pages/my-club/ ; cette page gère le chargement, la sauvegarde et la navigation.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useIsAdmin } from '@/hooks/useIsAdmin';
 import { useQuery } from '@tanstack/react-query';
 import { Loader2, CheckCircle2 } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
@@ -42,6 +43,11 @@ async function loadClubPrefill(clubId: string) {
 export default function MyClub() {
   const { user, loading } = useAuth();
   const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const isAdmin = useIsAdmin();
+  // Mode correction : un admin ouvre la fiche envoyée par un club pour la corriger avant de la valider.
+  const adminSubId = params.get('admin_submission');
+  const adminMode = Boolean(adminSubId && isAdmin);
 
   const [ready, setReady] = useState(false);
   const [subId, setSubId] = useState<string | null>(null);
@@ -67,16 +73,19 @@ export default function MyClub() {
   // Chargement initial : brouillon existant, sinon club passé en paramètre.
   useEffect(() => {
     if (!user) return;
+    if (adminSubId && !isAdmin) return;
     let cancelled = false;
     (async () => {
-      const { data: sub } = await supabase
-        .from('club_submissions')
-        .select('*')
-        .eq('user_id', user.id)
-        .in('status', ['draft', 'submitted'])
-        .order('updated_at', { ascending: false })
-        .limit(1)
-        .maybeSingle();
+      const { data: sub } = adminMode
+        ? await supabase.from('club_submissions').select('*').eq('id', adminSubId!).maybeSingle()
+        : await supabase
+          .from('club_submissions')
+          .select('*')
+          .eq('user_id', user.id)
+          .in('status', ['draft', 'submitted'])
+          .order('updated_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
       if (cancelled) return;
       if (sub) {
         const payload = (sub.payload ?? {}) as ClubPayload;
@@ -103,7 +112,7 @@ export default function MyClub() {
       if (!cancelled) setReady(true);
     })();
     return () => { cancelled = true; };
-  }, [user, params]);
+  }, [user, params, adminMode, adminSubId, isAdmin]);
 
   const pickClub = async (id: string) => {
     const r = await loadClubPrefill(id);
@@ -144,8 +153,10 @@ export default function MyClub() {
     setSaving(true);
     setSaveState('saving');
     const flat = flattenPayload(p);
+    if (adminMode) (flat as Record<string, unknown>).admin_edited_at = new Date().toISOString();
     const row = {
-      user_id: user.id,
+      // En mode correction, la fiche reste celle du club : on ne change ni son auteur ni son statut.
+      ...(adminMode ? {} : { user_id: user.id }),
       club_id: p.club_id ?? null,
       role: p.role || null,
       affiliation_number: p.affiliation_number?.trim() || null,
@@ -155,7 +166,7 @@ export default function MyClub() {
     };
     const res = subId
       ? await supabase.from('club_submissions').update(row).eq('id', subId).select('id, status, affiliation_match').single()
-      : await supabase.from('club_submissions').insert(row).select('id, status, affiliation_match').single();
+      : await supabase.from('club_submissions').insert({ ...row, user_id: user.id }).select('id, status, affiliation_match').single();
     setSaving(false);
     if (res.error) {
       setSaveState('error');
@@ -168,7 +179,7 @@ export default function MyClub() {
     setStatus(res.data.status);
     setAffMatch(res.data.affiliation_match);
     return true;
-  }, [user, p, subId]);
+  }, [user, p, subId, adminMode]);
 
   // Enregistrement au fil de l'eau : chaque saisie est gardée, même si le club s'arrête en route.
   useEffect(() => {
@@ -189,6 +200,10 @@ export default function MyClub() {
   };
 
   const submit = async () => {
+    if (adminMode) {
+      if (await save(step)) navigate(`/admin?section=fiches&fiche=${subId}`);
+      return;
+    }
     if (!certify || missing.length) return;
     if (await save(step, { status: 'submitted' })) setDone(true);
   };
@@ -232,7 +247,13 @@ export default function MyClub() {
     <Layout>
       <section className="border-b border-border bg-muted py-8 lg:py-12">
         <div className="container mx-auto px-4">
-          <h1 className="font-sans text-3xl font-black text-nuit">Mon club</h1>
+          {adminMode && (
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-nuit px-4 py-3 text-creme">
+              <p className="text-small"><b>Mode correction admin</b> · vos modifications remplacent les réponses du club, qui reste l'auteur de la fiche.</p>
+              <Button asChild variant="secondary" size="sm"><Link to={`/admin?section=fiches&fiche=${adminSubId}`}>Retour à la validation</Link></Button>
+            </div>
+          )}
+          <h1 className="font-sans text-3xl font-black text-nuit">{adminMode ? `Corriger la fiche${club ? ` · ${club.name}` : ''}` : 'Mon club'}</h1>
           <p className="mt-2 text-nuit/70">
             4 étapes et un récapitulatif. Tout est enregistré au fil de l'eau : vous pouvez vous arrêter et reprendre plus tard.
             Vos réponses sont vérifiées par l'équipe Athlace avant publication.
@@ -273,8 +294,8 @@ export default function MyClub() {
               {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Suivant
             </Button>
           ) : (
-            <Button onClick={submit} disabled={!certify || missing.length > 0 || saving}>
-              {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Envoyer pour vérification
+            <Button onClick={submit} disabled={adminMode ? saving : !certify || missing.length > 0 || saving}>
+              {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}{adminMode ? 'Enregistrer les corrections' : 'Envoyer pour vérification'}
             </Button>
           )
         } />
