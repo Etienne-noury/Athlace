@@ -371,4 +371,36 @@ export const SPORT_SCHEMA_TEXTS: Record<string, SportSchemaText> = {
     cap: "La piste de curling",
     legend: ["Bloc de départ", "Ligne de lâcher", "Balayage", "La maison", "Le bouton"],
   },
+  "rugby--competition-a-xv": {
+    cap: "Une mêlée au rugby à XV",
+    legend: ["Mêlée : 8 avants de chaque côté", "Demi de mêlée", "Ligne des trois-quarts", "Arrière", "En-but : on y aplatit l'essai"],
+  },
+  "rugby--competition-a-x": {
+    cap: "Le rugby à X : moins de joueurs, plus d'espace",
+    legend: ["Mêlée à 5 joueurs", "Demi de mêlée", "Ligne d'attaque", "Grands espaces à exploiter", "En-but"],
+  },
+  "rugby--competition-a-7": {
+    cap: "Le rugby à 7 : sept joueurs sur un grand terrain",
+    legend: ["Mêlée à 3 joueurs", "Demi de mêlée", "Ailier lancé dans l'espace", "Essai dans l'en-but", "Transformation tentée en drop"],
+  },
+  "rugby--rugby-a-5-loisir-bien-etre": {
+    cap: "Le rugby à 5 : on touche au lieu de plaquer",
+    legend: ["En-but de 5 m", "Porteur du ballon", "Toucher à deux mains : l'action s'arrête", "Passe toujours vers l'arrière", "Défenseurs alignés"],
+  },
+  "rugby--rugby-loisir-avec-plaquage": {
+    cap: "Du plaquage au ruck",
+    legend: ["Plaquage à deux bras, de la taille aux pieds", "Ballon libéré au sol", "Ruck : les soutiens se lient au-dessus du ballon", "Ligne de hors-jeu de chaque camp", "Défense qui se replace"],
+  },
+  "rugby--rugby-sante": {
+    cap: "Une séance de rugby santé",
+    legend: ["Terrain réduit, adapté au groupe", "Échauffement en cercle", "Atelier de passes", "Plots de délimitation", "Petit jeu au toucher"],
+  },
+  "rugby--beach": {
+    cap: "Le terrain de beach rugby",
+    legend: ["Terrain de sable", "En-but", "Drapeaux de coin", "Un arbitre sur chaque ligne de touche", "Toucher à deux mains sur le maillot ou le short"],
+  },
+  "rugby--rugby-entreprises": {
+    cap: "Deux terrains de rugby à 5 sur un terrain de rugby",
+    legend: ["Terrain de rugby classique", "Terrain de rugby à 5 n° 1, tracé dans la largeur", "Terrain de rugby à 5 n° 2", "En-buts de 5 m", "Équipe d'entreprise, souvent mixte"],
+  },
 };

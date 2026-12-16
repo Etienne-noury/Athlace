@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { safeExternalUrl } from '@/lib/safe-url';
 import type { DisciplineGuide, GuideSource, SportGuide } from '@/data/sport-guides';
+import type { DisciplineFiche } from '@/data/discipline-fiches';
 import { PHOTO_CREDITS } from '@/data/photo-credits';
 import { usePublishedFederations } from '@/hooks/usePublishedFederations';
 import { getProgression } from '@/data/sport-progression';
@@ -134,7 +135,7 @@ function Materiel({ n, ids, name, text, equipment }: { n: number; ids: string[];
   );
 }
 
-function Bienfaits({ n, guide, title }: { n: number; guide: SportGuide; title: string }) {
+function Bienfaits({ n, guide, title }: { n: number; guide: Pick<SportGuide, 'bienfaits' | 'budget'>; title: string }) {
   const lvl = guide.budget.niveau;
   return (
     <section className="sec band lime" id="sf-bienfaits">
@@ -175,8 +176,10 @@ function PourQui({ n, ids, name, title, text, tags }: { n: number; ids: string[]
   );
 }
 
-function Progresser({ n, id, guide }: { n: number; id: string; guide: SportGuide }) {
-  const { marches, aCote, libre } = getProgression(id, guide.competitions);
+interface ProgressionData { marches: string[]; aCote?: string[]; libre?: boolean }
+
+function Progresser({ n, niveaux, progression }: { n: number; niveaux: string[]; progression: ProgressionData }) {
+  const { marches, aCote = [], libre = false } = progression;
   const stairs = marches.length > 1;
   const list = stairs ? aCote : [...marches, ...aCote];
   const last = marches.length - 1;
@@ -194,8 +197,8 @@ function Progresser({ n, id, guide }: { n: number; id: string; guide: SportGuide
               ? 'Ici, pas de course aux titres : on progresse pour soi et avec les autres.'
               : "La compétition n'est jamais obligatoire. Si l'envie te prend, voici ce qui existe."}
         />
-        {guide.niveaux.length > 0 && (
-          <ol className="levels">{guide.niveaux.map((lv, i) => <li key={i}><span className="num">{i + 1}</span><span>{lv}</span></li>)}</ol>
+        {niveaux.length > 0 && (
+          <ol className="levels">{niveaux.map((lv, i) => <li key={i}><span className="num">{i + 1}</span><span>{lv}</span></li>)}</ol>
         )}
         {stairs && (
           <ol className="stairs" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(${marches.length > 4 ? 170 : 210}px, 100%), 1fr))` }}>
@@ -430,7 +433,7 @@ export function SportGuideSection({
       <Materiel n={3} ids={ids} name={name} text={guide.materiel} equipment={equipment} />
       <Bienfaits n={4} guide={guide} title="Ce que ce sport t'apporte" />
       <PourQui n={5} ids={ids} name={name} title="À qui s'adresse ce sport ?" text={guide.pourQui} tags={tags} />
-      <Progresser n={6} id={id} guide={guide} />
+      <Progresser n={6} niveaux={guide.niveaux} progression={getProgression(id, guide.competitions)} />
       <Practices
         n={7}
         practices={practices}
@@ -443,19 +446,21 @@ export function SportGuideSection({
 }
 
 export function DisciplineGuideSection({
-  id, parentId, name, parentName, guide, parentGuide, equipment, siblings = [],
+  id, parentId, name, parentName, guide, parentGuide, fiche, equipment,
 }: {
   id: string; parentId: string; name: string; parentName: string; guide: DisciplineGuide; parentGuide?: SportGuide;
-  equipment?: SportEquipment; siblings?: Practice[];
+  fiche?: DisciplineFiche; equipment?: SportEquipment;
 }) {
+  // Photos : en-tête = photo propre (dans la page) ; Matériel et Pour qui reprennent celles du sport parent.
   const ids = [id, parentId];
+  const benef = fiche ?? parentGuide;
   const nav: [string, string][] = [
     ['sf-principe', 'Le principe'],
     ['sf-jeu', 'Comment ça se pratique'],
     ['sf-materiel', 'Matériel'],
-    ...(parentGuide ? [['sf-bienfaits', 'Bienfaits'] as [string, string]] : []),
+    ...(benef ? [['sf-bienfaits', 'Bienfaits'] as [string, string]] : []),
     ['sf-pourqui', 'Pour qui'],
-    ...(siblings.length ? [['sf-formats', 'Les autres pratiques'] as [string, string]] : []),
+    ...(fiche ? [['sf-progresser', 'Progresser'] as [string, string]] : []),
   ];
   let n = 3;
   return (
@@ -474,21 +479,21 @@ export function DisciplineGuideSection({
 
       <section className="sec" id="sf-jeu">
         <div className="container mx-auto px-4 col wide">
-          <Head n={2} label="Comment ça se pratique" title="L'essentiel, étape par étape" lead={`Ce qui distingue cette pratique, au sein du ${parentName.toLowerCase()} ou à côté.`} />
-          <Steps items={guide.pratique} schemaKey={guide.schema} />
+          <Head n={2} label="Comment ça se pratique" title="L'essentiel, étape par étape" />
+          <Steps items={fiche?.jeu ?? guide.pratique} schemaKey={guide.schema} />
         </div>
       </section>
 
-      <Materiel n={n++} ids={ids} name={name} text={guide.materiel} equipment={equipment} />
-      {parentGuide && <Bienfaits n={n++} guide={parentGuide} title="Ce que cette pratique t'apporte" />}
-      <PourQui n={n++} ids={ids} name={name} title="À qui s'adresse cette pratique ?" text={guide.pourQui} tags={[guide.age, ...guide.tags]} />
-      <Practices
+      <Materiel
         n={n++}
-        practices={siblings}
-        label="Les autres pratiques"
-        title={`Les autres façons de pratiquer : ${parentName}`}
-        lead="Envie d'essayer autre chose ? Chaque formule a sa fiche."
+        ids={ids}
+        name={name}
+        text={guide.materiel}
+        equipment={fiche ? { toBuy: fiche.toBuy, provided: fiche.provided } : equipment}
       />
+      {benef && <Bienfaits n={n++} guide={benef} title="Ce que cette pratique t'apporte" />}
+      <PourQui n={n++} ids={ids} name={name} title="À qui s'adresse cette pratique ?" text={guide.pourQui} tags={[guide.age, ...guide.tags]} />
+      {fiche && <Progresser n={n++} niveaux={fiche.niveaux} progression={fiche.progression} />}
     </>
   );
 }

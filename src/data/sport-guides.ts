@@ -8,6 +8,9 @@ export const GUIDES_VERIFIED_ON = "16 novembre 2026";
 
 export interface GuideSource { label: string; url: string }
 
+export { DISCIPLINE_FICHES } from './discipline-fiches';
+export type { DisciplineFiche } from './discipline-fiches';
+
 export interface SportGuide {
   federation: string | null;
   federationCodes: string[];
@@ -4760,7 +4763,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Compétition"
     ],
-    "schema": "rugby"
+    "schema": "rugby--competition-a-xv"
   },
   "rugby--competition-a-x": {
     "accroche": "Un rugby plus aéré et plus rapide, à 10 joueurs : plus de course, plus de ballons touchés.",
@@ -4779,7 +4782,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Plein air"
     ],
-    "schema": "rugby"
+    "schema": "rugby--competition-a-x"
   },
   "rugby--competition-a-7": {
     "accroche": "La version olympique du rugby : 7 joueurs sur un grand terrain, des matchs éclairs et beaucoup de vitesse.",
@@ -4798,7 +4801,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Haut niveau"
     ],
-    "schema": "rugby"
+    "schema": "rugby--competition-a-7"
   },
   "rugby--rugby-a-5-loisir-bien-etre": {
     "accroche": "Du rugby sans plaquage ni mêlée, mixte et convivial : la meilleure façon de découvrir ou de reprendre.",
@@ -4818,7 +4821,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Santé",
       "Découverte"
     ],
-    "schema": null
+    "schema": "rugby--rugby-a-5-loisir-bien-etre"
   },
   "rugby--rugby-loisir-avec-plaquage": {
     "accroche": "Le vrai rugby avec contact, mais sans la pression du classement : pour le plaisir du jeu et de la troisième mi-temps.",
@@ -4836,7 +4839,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Loisir"
     ],
-    "schema": null
+    "schema": "rugby--rugby-loisir-avec-plaquage"
   },
   "rugby--rugby-sante": {
     "accroche": "Bouger pour sa santé avec un ballon ovale : une pratique douce, encadrée par des éducateurs formés.",
@@ -4855,7 +4858,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Santé",
       "Loisir"
     ],
-    "schema": null
+    "schema": "rugby--rugby-sante"
   },
   "rugby--beach": {
     "accroche": "Le rugby les pieds dans le sable, en équipes réduites et en tournois festifs l'été.",
@@ -4875,7 +4878,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Plein air"
     ],
-    "schema": null
+    "schema": "rugby--beach"
   },
   "rugby--rugby-entreprises": {
     "accroche": "Jouer au rugby entre collègues : cohésion d'équipe garantie, sur le terrain comme au bureau.",
@@ -4893,7 +4896,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Loisir"
     ],
-    "schema": null
+    "schema": "rugby--rugby-entreprises"
   },
   "handball--handball-a-7": {
     "accroche": "Le handball classique : 6 joueurs de champ et un gardien, en salle, en championnat.",
