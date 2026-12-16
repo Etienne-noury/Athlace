@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { safeExternalUrl } from '@/lib/safe-url';
 import type { DisciplineGuide, GuideSource, SportGuide } from '@/data/sport-guides';
@@ -235,13 +235,42 @@ function Practices({ n, practices, label, title, lead }: { n: number; practices:
   );
 }
 
-/** Sommaire collant, avec la section visible surlignée. */
+/** Hauteur occupée en haut d'écran par l'en-tête du site et le sommaire collant. */
+function stickyOffset(nav: HTMLElement | null) {
+  if (!nav) return document.querySelector<HTMLElement>('header.sticky')?.offsetHeight ?? 0;
+  // Position collée du sommaire (sous l'en-tête) + sa hauteur = bas du sommaire une fois collé.
+  return (parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight;
+}
+
+/**
+ * Sommaire collant, avec la section visible surlignée. Un clic amène le haut de la section pile sous le
+ * sommaire : décalage mesuré (en-tête + sommaire, publié dans --sf-offset pour scroll-margin), puis
+ * recalage une fois le défilement fini, au cas où une image chargée en route a décalé la page.
+ */
 function SubNav({ items }: { items: [string, string][] }) {
   const [active, setActive] = useState(items[0]?.[0]);
+  const navRef = useRef<HTMLElement>(null);
+  const jumping = useRef(false);
+  const ids = items.map(([id]) => id).join(',');
+
   useEffect(() => {
-    const els = items.map(([id]) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
+    const nav = navRef.current;
+    const root = nav?.closest<HTMLElement>('.sf');
+    if (!nav || !root) return;
+    const publish = () => root.style.setProperty('--sf-offset', `${stickyOffset(nav)}px`);
+    publish();
+    const ro = new ResizeObserver(publish);
+    ro.observe(nav);
+    const header = document.querySelector<HTMLElement>('header.sticky');
+    if (header) ro.observe(header);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const els = ids.split(',').map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
     const io = new IntersectionObserver(
       (entries) => {
+        if (jumping.current) return;
         const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible[0]) setActive(visible[0].target.id);
       },
@@ -249,19 +278,39 @@ function SubNav({ items }: { items: [string, string][] }) {
     );
     els.forEach((e) => io.observe(e));
     // Revenu en haut de page (au-dessus de la première section) : on resurligne la première entrée.
-    const onScroll = () => { if (els[0] && els[0].getBoundingClientRect().top > window.innerHeight * 0.45) setActive(items[0]?.[0]); };
+    const onScroll = () => {
+      if (!jumping.current && els[0] && els[0].getBoundingClientRect().top > window.innerHeight * 0.45) setActive(els[0].id);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => { io.disconnect(); window.removeEventListener('scroll', onScroll); };
-  }, [items]);
+  }, [ids]);
+
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById(id);
+    if (!el) return;
+    const target = () => Math.max(0, el.getBoundingClientRect().top + window.scrollY - stickyOffset(navRef.current));
+    jumping.current = true;
+    if (id !== 'clubs') setActive(id);
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: target(), behavior: smooth ? 'smooth' : 'auto' });
+    let done = false;
+    const settle = () => {
+      if (done) return;
+      done = true;
+      window.removeEventListener('scrollend', settle);
+      if (Math.abs(window.scrollY - target()) > 1) window.scrollTo({ top: target(), behavior: 'auto' });
+      window.setTimeout(() => { jumping.current = false; }, 100);
+    };
+    window.addEventListener('scrollend', settle);
+    window.setTimeout(settle, smooth ? 1200 : 50); // navigateurs sans « scrollend »
   };
+
   return (
-    <nav className="subnav" aria-label="Sommaire de la fiche">
+    <nav ref={navRef} className="subnav" aria-label="Sommaire de la fiche">
       <div className="container mx-auto px-4 bar">
         {items.map(([id, label], i) => (
-          <a key={id} href={`#${id}`} className={active === id ? 'on' : undefined} onClick={go(id)}>
+          <a key={id} href={`#${id}`} className={active === id ? 'on' : undefined} aria-current={active === id ? 'true' : undefined} onClick={go(id)}>
             {i + 1} · {label}
           </a>
         ))}
