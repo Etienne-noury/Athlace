@@ -16,18 +16,24 @@ import { slugifyDiscipline } from '@/data/disciplines';
 export function ClubCardVisual({ club, className, children }: { club: EnrichedClub; className?: string; children?: React.ReactNode }) {
   const [broken, setBroken] = useState(false);
   const [photoBroken, setPhotoBroken] = useState(false);
+  const [logoSize, setLogoSize] = useState<{ w: number; h: number } | null>(null);
   const logoUrl = useClubMediaUrl(club.logoUrl ?? null);
   const clubPhotoUrl = useClubMediaUrl(club.row?.photo_urls?.[0] ?? null);
   const logo = logoUrl && !broken ? logoUrl : null;
   const clubPhoto = clubPhotoUrl && !photoBroken ? clubPhotoUrl : null;
   const illustration = clubPhoto || logo ? undefined : sportCover(club.discipline ? slugifyDiscipline(club.discipline) : null);
   return (
-    <div className={cn('relative overflow-hidden', logo && !clubPhoto ? 'bg-blanc border border-nuit/10' : 'bg-creme', className)}>
+    <div className={cn('relative overflow-hidden', logo && !clubPhoto ? 'bg-blanc' : 'bg-creme', className)}>
       {clubPhoto ? (
         <img src={clubPhoto} onError={() => setPhotoBroken(true)} alt={`Photo de ${club.name}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       ) : logo ? (
-        <div className="absolute inset-0 flex items-center justify-center p-[14%]">
-          <img src={logo} onError={() => setBroken(true)} alt={`Logo de ${club.name}`} loading="lazy" className="max-h-full max-w-full object-contain" />
+        <div className="absolute inset-0 flex items-center justify-center p-[10%]">
+          {/* Fond gris ou blanc des logos fédéraux fondu dans la carte (multiply) ; jamais agrandi
+              au-delà de 2× sa taille réelle, pour rester net. */}
+          <img src={logo} onError={() => setBroken(true)} alt={`Logo de ${club.name}`} loading="lazy" decoding="async"
+            onLoad={(e) => setLogoSize({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
+            style={logoSize ? { width: logoSize.w * 2, height: logoSize.h * 2 } : undefined}
+            className="max-h-full max-w-full object-contain mix-blend-multiply [filter:brightness(1.08)_contrast(1.08)]" />
         </div>
       ) : illustration ? (
         <>

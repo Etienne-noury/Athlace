@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
 import L from "leaflet";
 import { MapPin, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -47,35 +48,39 @@ interface ClusterCell {
   lat: number;
   lng: number;
   cnt: number;
+  /** Connu quand la cellule ne contient qu'un club issu des positions déjà chargées. */
+  id?: string;
 }
 
 interface MapPoint { id: string; lat: number; lng: number }
 /** Zone affichée par la carte : bornes, centre et rayon (centre vers le bord le plus proche). */
 export interface MapView { latMin: number; latMax: number; lngMin: number; lngMax: number; lat: number; lng: number; radiusKm: number }
 
-/** Pin Athlace : le symbole (Atlas) avec contour et ombre portée, pointe en bas au centre. */
+/** Pin Athlace : le « A » du logotype (arche sans barre), en vectoriel, contour blanc et ombre portée. */
+const PIN_A_SVG = '<svg viewBox="-24 -24 453 480" aria-hidden="true"><path d="M163 5h77l165 427H285L217 125h-30L118 432H0z" /></svg>';
 const athlacePin = () => L.divIcon({
-  html: '<img src="/logos/symbole-bleu-lime.png" alt="" draggable="false" />',
+  html: PIN_A_SVG,
   className: "athlace-pin",
-  iconSize: L.point(24, 44),
-  iconAnchor: L.point(12, 44),
-  popupAnchor: L.point(0, -40),
-  tooltipAnchor: L.point(12, -24),
+  iconSize: L.point(34, 36),
+  iconAnchor: L.point(17, 34),
+  popupAnchor: L.point(0, -32),
+  tooltipAnchor: L.point(16, -18),
 });
 interface Proximity { lat: number; lng: number; radiusKm: number }
 const WORLD_BOUNDS = { latMin: -90, latMax: 90, lngMin: -180, lngMax: 180 };
 
 function aggregatePoints(points: MapPoint[], precision: number): ClusterCell[] {
-  const cells = new Map<string, { lat: number; lng: number; cnt: number }>();
+  const cells = new Map<string, { lat: number; lng: number; cnt: number; id?: string }>();
   for (const point of points) {
     const key = `${Math.floor(point.lat / precision)},${Math.floor(point.lng / precision)}`;
     const cell = cells.get(key) ?? { lat: 0, lng: 0, cnt: 0 };
     cell.lat += point.lat;
     cell.lng += point.lng;
     cell.cnt += 1;
+    cell.id = point.id.replace(/^fed:/, '');
     cells.set(key, cell);
   }
-  return [...cells.values()].map((cell) => ({ lat: cell.lat / cell.cnt, lng: cell.lng / cell.cnt, cnt: cell.cnt }));
+  return [...cells.values()].map((cell) => ({ lat: cell.lat / cell.cnt, lng: cell.lng / cell.cnt, cnt: cell.cnt, id: cell.cnt === 1 ? cell.id : undefined }));
 }
 
 interface FranceMapProps {
@@ -121,6 +126,7 @@ export function FranceMap({
   focusRequest,
   className = "",
 }: FranceMapProps) {
+  const navigate = useNavigate();
   const onViewChangeRef = useRef(onViewChange);
   onViewChangeRef.current = onViewChange;
   // Les déplacements faits par le code (recentrage) ne doivent pas être pris pour un geste du visiteur.
@@ -390,8 +396,31 @@ export function FranceMap({
     layer.clearLayers();
 
     resultMarkersRef.current.clear();
+    // Un seul club dans la zone : directement le pin du club, cliquable, sans devoir zoomer.
+    const openClub = (id: string) => (onClubClick ? onClubClick(id) : navigate(`/club/${encodeURIComponent(id)}`));
+    const findClubAt = async (cell: ClusterCell) => {
+      const d = 0.00002;
+      let query = supabase.from('clubs_public').select('id')
+        .gte('latitude', cell.lat - d).lte('latitude', cell.lat + d)
+        .gte('longitude', cell.lng - d).lte('longitude', cell.lng + d).limit(1);
+      if (disciplineNames.length) query = query.in('discipline', disciplineNames);
+      if (subDiscipline) query = query.contains(disciplineNames.every((name) => name === 'Danse') ? 'dance_families' : 'sub_disciplines', [subDiscipline]);
+      const { data } = await query;
+      return data?.[0]?.id ?? null;
+    };
     visibleClusters.forEach((cell) => {
       const count = Number(cell.cnt);
+      if (count === 1) {
+        const marker = L.marker([cell.lat, cell.lng], { icon: athlacePin(), title: "Voir le club", alt: "Club" });
+        marker.on("click", async () => {
+          const id = cell.id ?? await findClubAt(cell);
+          if (id) openClub(id);
+          else map.setView([cell.lat, cell.lng], INDIVIDUAL_ZOOM);
+        });
+        if (cell.id) resultMarkersRef.current.set(cell.id, marker);
+        marker.addTo(layer);
+        return;
+      }
       const baseSize = count < 10 ? 40 : count < 100 ? 52 : count < 1000 ? 64 : 76;
       const size = isSmallScreen ? Math.round(baseSize * 0.75) : baseSize;
       const tier = count < 10 ? "sm" : count < 100 ? "md" : "lg";
@@ -412,7 +441,8 @@ export function FranceMap({
 
       marker.addTo(layer);
     });
-  }, [clusters, filteredPoints, bounds, clusterMode, isSmallScreen, clubs]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clusters, filteredPoints, bounds, clusterMode, isSmallScreen, clubs, onClubClick]);
 
   // Marqueurs individuels (zoom quartier)
   useEffect(() => {
