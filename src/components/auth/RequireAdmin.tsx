@@ -37,7 +37,7 @@ export function RequireAdmin({ children }: { children: JSX.Element }) {
   if (loading || checking) {
     return (
       <Layout>
-        <div className="container mx-auto px-4 py-24 flex justify-center">
+        <div className="container mx-auto px-4 py-16 flex justify-center">
           <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
         </div>
       </Layout>

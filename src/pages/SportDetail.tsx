@@ -129,7 +129,7 @@ export default function SportDetail() {
   if (!sport || !root) {
     return (
       <Layout>
-        <section className="py-16 lg:py-24">
+        <section className="py-16 lg:py-16">
           <div className="container mx-auto px-4 text-center">
             <h1 className="font-sans text-3xl font-black">Sport non trouvé</h1>
             <p className="text-muted-foreground mt-4">Ce sport n'est pas encore référencé sur Athlace.</p>
@@ -265,7 +265,7 @@ export default function SportDetail() {
         </Suspense>
 
         <section id="clubs" className="pt-12">
-          <div className="relative isolate overflow-hidden bg-nuit py-16 text-creme lg:py-20">
+          <div className="relative isolate overflow-hidden bg-nuit py-16 text-creme lg:py-12">
             <img src="/brand/motif-A-filigrane.png" alt="" aria-hidden className="pointer-events-none absolute -right-16 -top-10 -z-10 h-[140%] w-auto opacity-10" />
             <div className="container mx-auto space-y-6 px-4">
               <span className="flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.12em] text-lime before:h-[3px] before:w-7 before:rounded before:bg-lime before:content-['']">

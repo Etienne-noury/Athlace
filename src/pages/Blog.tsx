@@ -115,7 +115,7 @@ export default function Blog() {
       </section>
 
       {/* À la une : un chapitre ouvert en grand, deux entrées en marge */}
-      <section className="bg-creme py-14 lg:py-20">
+      <section className="bg-creme py-14 lg:py-12">
         <div className="container mx-auto px-4">
           {lead ? (
             <div className="grid gap-10 border-t-2 border-nuit pt-8 lg:grid-cols-12 lg:gap-8 lg:pt-10">
@@ -181,7 +181,7 @@ export default function Blog() {
 
       {/* Comprendre un sport : une bande qui défile à la main, vers les fiches de chaque sport */}
       {everything && (
-        <section className="bg-blanc py-14 lg:py-20">
+        <section className="bg-blanc py-14 lg:py-12">
           <div className="container mx-auto px-4">
             <div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <h2 className="font-black leading-[1.05] text-[length:var(--text-section)] max-w-[14ch]">Comprendre un sport</h2>
@@ -205,7 +205,7 @@ export default function Blog() {
 
       {/* Les guides : les repères à garder sous la main */}
       {guides.length > 0 && (
-        <section className="bg-nuit py-14 text-creme lg:py-20">
+        <section className="bg-nuit py-14 text-creme lg:py-12">
           <div className="container mx-auto px-4">
             <h2 className="font-black leading-[1.05] text-[length:var(--text-section)] mb-10 max-w-[14ch]">Les guides</h2>
             <ul className="grid gap-px overflow-hidden rounded-md bg-creme/15 md:grid-cols-3">
@@ -227,7 +227,7 @@ export default function Blog() {
       {everything && (
         <>
           <AdminDraft isAdmin={isAdmin} note="rubrique à alimenter (articles avec photo)">
-            <section className="bg-bleu-athlace py-14 text-creme lg:py-20">
+            <section className="bg-bleu-athlace py-14 text-creme lg:py-12">
               <div className="container mx-auto px-4">
                 <h2 className="font-black leading-[1.05] text-[length:var(--text-section)] mb-10">Récits de clubs</h2>
                 <div className="grid gap-10 md:grid-cols-2">
@@ -246,7 +246,7 @@ export default function Blog() {
           </AdminDraft>
 
           <AdminDraft isAdmin={isAdmin} note="rubrique à alimenter (vidéos)">
-            <section className="bg-creme py-14 lg:py-20">
+            <section className="bg-creme py-14 lg:py-12">
               <div className="container mx-auto px-4">
                 <div className="mb-10 flex items-end gap-6">
                   <h2 className="shrink-0 font-black leading-[1.05] text-[length:var(--text-section)]">En images</h2>
@@ -263,7 +263,7 @@ export default function Blog() {
       )}
 
       {/* Fin de lecture : passer de la page au terrain */}
-      <section className="bg-creme py-14 lg:py-20">
+      <section className="bg-creme py-14 lg:py-12">
         <div className="container mx-auto flex flex-col items-start justify-between gap-6 px-4 md:flex-row md:items-end">
           <h2 className="font-black leading-[1.05] text-[length:var(--text-section)] max-w-[16ch]">Le reste s’écrit sur le terrain.</h2>
           <Button asChild size="lg" variant="secondary" className="!rounded-md">

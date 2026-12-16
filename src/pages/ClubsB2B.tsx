@@ -139,7 +139,7 @@ export default function ClubsB2B() {
       <section className="relative isolate overflow-hidden bg-nuit text-creme">
         <img src={communityPhoto} alt="" width={1536} height={1024} className="absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-25" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-nuit via-nuit/95 to-nuit/70" aria-hidden="true" />
-        <div className="container mx-auto grid items-center gap-12 px-4 py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16 lg:py-24">
+        <div className="container mx-auto grid items-center gap-12 px-4 py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16 lg:py-16">
           <div>
             <h1 className="font-black leading-[1.02] tracking-[-0.02em] text-[length:var(--text-display)] mb-6 max-w-[12ch]">
               Ton club mérite d’être vu.
@@ -180,7 +180,7 @@ export default function ClubsB2B() {
         </section>
       )}
 
-      <section id="comment-ca-marche" className="bg-nuit text-creme border-t border-creme/10 py-16 lg:py-24 scroll-mt-24">
+      <section id="comment-ca-marche" className="bg-nuit text-creme border-t border-creme/10 py-16 lg:py-16 scroll-mt-24">
         <div className="container mx-auto px-4">
           <h2 className="font-black leading-[1.05] text-[length:var(--text-section)] mb-12 max-w-[16ch]">Comment ça marche</h2>
           <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
@@ -200,7 +200,7 @@ export default function ClubsB2B() {
 
       <OnboardingTutorials audience="Club" />
 
-      <section className="bg-creme py-16 lg:py-24">
+      <section className="bg-creme py-16 lg:py-16">
         <div className="container mx-auto px-4">
           <h2 className="font-black leading-[1.05] text-[length:var(--text-section)] mb-12 text-center mx-auto max-w-[20ch]">Les offres</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -229,7 +229,7 @@ export default function ClubsB2B() {
         </div>
       </section>
 
-      <section id="rendez-vous" className="bg-nuit text-creme py-16 lg:py-24 scroll-mt-24">
+      <section id="rendez-vous" className="bg-nuit text-creme py-16 lg:py-16 scroll-mt-24">
         <div className="container mx-auto grid gap-12 px-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16">
           <div>
             <h2 className="font-black leading-[1.05] text-[length:var(--text-section)] mb-6 max-w-[12ch]">Prendre rendez-vous</h2>
@@ -246,7 +246,7 @@ export default function ClubsB2B() {
         </div>
       </section>
 
-      <section id="faq" className="bg-blanc py-16 lg:py-24 scroll-mt-24">
+      <section id="faq" className="bg-blanc py-16 lg:py-16 scroll-mt-24">
         <div className="container mx-auto grid gap-10 px-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <h2 className="font-black leading-[1.05] text-[length:var(--text-section)] max-w-[14ch]">Tes questions, nos réponses.</h2>
           <dl className="space-y-3">
@@ -261,7 +261,7 @@ export default function ClubsB2B() {
       </section>
 
       <ASkyline className="bg-blanc text-lime" />
-      <section className="bg-lime text-nuit py-16 lg:py-20">
+      <section className="bg-lime text-nuit py-16 lg:py-12">
         <div className="container mx-auto px-4 text-center">
           <h2 className="font-black leading-[1.05] text-[length:var(--text-section)] mb-4">Prêt à prendre ta place&nbsp;?</h2>
           <p className="text-lg mb-8">Retrouve la fiche de ton club et complète-la gratuitement.</p>

@@ -50,6 +50,18 @@ interface ClusterCell {
 }
 
 interface MapPoint { id: string; lat: number; lng: number }
+/** Zone affichée par la carte : bornes, centre et rayon (centre vers le bord le plus proche). */
+export interface MapView { latMin: number; latMax: number; lngMin: number; lngMax: number; lat: number; lng: number; radiusKm: number }
+
+/** Pin Athlace : le symbole (Atlas) avec contour et ombre portée, pointe en bas au centre. */
+const athlacePin = () => L.divIcon({
+  html: '<img src="/logos/symbole-bleu-lime.png" alt="" draggable="false" />',
+  className: "athlace-pin",
+  iconSize: L.point(24, 44),
+  iconAnchor: L.point(12, 44),
+  popupAnchor: L.point(0, -40),
+  tooltipAnchor: L.point(12, -24),
+});
 interface Proximity { lat: number; lng: number; radiusKm: number }
 const WORLD_BOUNDS = { latMin: -90, latMax: 90, lngMin: -180, lngMax: 180 };
 
@@ -81,6 +93,12 @@ interface FranceMapProps {
   clubs?: EnrichedClub[];
   highlightedClubId?: string | null;
   onClubClick?: (clubId: string) => void;
+  /** Appelé quand le visiteur déplace ou zoome la carte (pas lors des recentrages automatiques). */
+  onViewChange?: (view: MapView) => void;
+  /** false : la carte garde la zone choisie par le visiteur au lieu de se recentrer sur les résultats. */
+  autoFit?: boolean;
+  /** Demande de cadrage sur un rayon autour d'un point (curseur Distance). */
+  focusRequest?: { lat: number; lng: number; radiusKm: number; n: number };
   className?: string;
 }
 
@@ -98,8 +116,20 @@ export function FranceMap({
   clubs,
   highlightedClubId,
   onClubClick,
+  onViewChange,
+  autoFit = true,
+  focusRequest,
   className = "",
 }: FranceMapProps) {
+  const onViewChangeRef = useRef(onViewChange);
+  onViewChangeRef.current = onViewChange;
+  // Les déplacements faits par le code (recentrage) ne doivent pas être pris pour un geste du visiteur.
+  const programmaticRef = useRef(false);
+  const moveProgrammatically = (move: () => void) => {
+    programmaticRef.current = true;
+    move();
+    setTimeout(() => { programmaticRef.current = false; }, 0);
+  };
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
@@ -173,9 +203,11 @@ export function FranceMap({
   const recenteredFilterRef = useRef<string | null>(null);
   useEffect(() => {
     const map = mapRef.current;
+    if (!autoFit) { recenteredFilterRef.current = null; return; }
     if (!map || !containerRef.current?.clientWidth || !searchMode || !searchReady || recenteredFilterRef.current === filterKey) return;
     if (needsFilteredPoints ? !filteredPoints : !extentCells) return;
     recenteredFilterRef.current = filterKey;
+    moveProgrammatically(() => {
     if (proximity) {
       const latitudeDelta = proximity.radiusKm / 111;
       const longitudeDelta = latitudeDelta / Math.cos(proximity.lat * Math.PI / 180);
@@ -185,7 +217,17 @@ export function FranceMap({
       if (points.length) map.fitBounds(L.latLngBounds(points.map((point) => [point.lat, point.lng] as [number, number])), { padding: [30, 30], maxZoom: INDIVIDUAL_ZOOM, animate: false });
       else map.setView(FRANCE_CENTER, FRANCE_ZOOM, { animate: false });
     }
-  }, [filterKey, searchMode, searchReady, needsFilteredPoints, filteredPoints, extentCells, proximity, bounds]);
+    });
+  }, [filterKey, searchMode, searchReady, needsFilteredPoints, filteredPoints, extentCells, proximity, bounds, autoFit]);
+
+  // Curseur Distance sans recherche de lieu : cadre la carte sur ce rayon (compte comme un geste du visiteur).
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !focusRequest) return;
+    const latitudeDelta = focusRequest.radiusKm / 111;
+    const longitudeDelta = latitudeDelta / Math.cos(focusRequest.lat * Math.PI / 180);
+    map.fitBounds([[focusRequest.lat - latitudeDelta, focusRequest.lng - longitudeDelta], [focusRequest.lat + latitudeDelta, focusRequest.lng + longitudeDelta]], { padding: [0, 0] });
+  }, [focusRequest]);
 
   // Zone de recherche : cercle du rayon + point au centre (ville saisie ou position du visiteur).
   useEffect(() => {
@@ -304,30 +346,34 @@ export function FranceMap({
 
     const updateBounds = () => {
       const b = map.getBounds();
-      setBounds({
-        latMin: b.getSouth(),
-        latMax: b.getNorth(),
-        lngMin: b.getWest(),
-        lngMax: b.getEast(),
-      });
+      const area = { latMin: b.getSouth(), latMax: b.getNorth(), lngMin: b.getWest(), lngMax: b.getEast() };
+      setBounds(area);
       setZoom(map.getZoom());
+      return area;
+    };
+    const onMoveEnd = () => {
+      const area = updateBounds();
+      if (programmaticRef.current || !containerRef.current?.clientWidth) return;
+      const c = map.getCenter();
+      const radiusKm = Math.min(map.distance(c, [c.lat, area.lngMax]), map.distance(c, [area.latMax, c.lng])) / 1000;
+      onViewChangeRef.current?.({ ...area, lat: c.lat, lng: c.lng, radiusKm });
     };
     updateBounds();
-    map.on("moveend", updateBounds);
-    map.on("zoomend", updateBounds);
+    map.on("moveend", onMoveEnd);
     const resizeObserver = new ResizeObserver(() => {
-      map.invalidateSize();
-      updateBounds();
-      const results = resultClustersRef.current;
-      if (results && containerRef.current?.clientWidth && results.getLayers().length > 0) {
-        map.fitBounds(results.getBounds(), { padding: [40, 40], maxZoom: INDIVIDUAL_ZOOM, animate: false });
-      }
+      moveProgrammatically(() => {
+        map.invalidateSize();
+        updateBounds();
+        const results = resultClustersRef.current;
+        if (results && containerRef.current?.clientWidth && results.getLayers().length > 0) {
+          map.fitBounds(results.getBounds(), { padding: [40, 40], maxZoom: INDIVIDUAL_ZOOM, animate: false });
+        }
+      });
     });
     resizeObserver.observe(containerRef.current);
 
     return () => {
-      map.off("moveend", updateBounds);
-      map.off("zoomend", updateBounds);
+      map.off("moveend", onMoveEnd);
       resizeObserver.disconnect();
       map.remove();
       mapRef.current = null;
@@ -425,7 +471,7 @@ export function FranceMap({
       const discipline = getDisciplineById(club.discipline);
       const disciplineName = club.disciplineName;
 
-      const marker = L.marker([club.coordinates.lat, club.coordinates.lng], { title: club.name, alt: club.name });
+      const marker = L.marker([club.coordinates.lat, club.coordinates.lng], { title: club.name, alt: club.name, icon: athlacePin() });
       if (searchMode) {
         const tooltip = document.createElement('span');
         tooltip.textContent = club.name;
@@ -491,7 +537,7 @@ export function FranceMap({
     clubs.forEach((club) => {
       const { lat, lng } = club.coordinates;
       if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat === 0 || lng === 0) return;
-      const marker = L.marker([lat, lng], { title: club.name, alt: club.name });
+      const marker = L.marker([lat, lng], { title: club.name, alt: club.name, icon: athlacePin() });
       const tooltip = document.createElement('span');
       tooltip.textContent = club.name;
       marker.bindTooltip(tooltip);
@@ -502,8 +548,10 @@ export function FranceMap({
     resultMarkersRef.current = markers;
     resultClustersRef.current = group;
     group.addTo(map);
-    if (markers.size > 0) map.fitBounds(group.getBounds(), { padding: [40, 40], maxZoom: INDIVIDUAL_ZOOM, animate: false });
-    else map.setView(FRANCE_CENTER, FRANCE_ZOOM, { animate: false });
+    moveProgrammatically(() => {
+      if (markers.size > 0) map.fitBounds(group.getBounds(), { padding: [40, 40], maxZoom: INDIVIDUAL_ZOOM, animate: false });
+      else map.setView(FRANCE_CENTER, FRANCE_ZOOM, { animate: false });
+    });
     return () => {
       map.removeLayer(group);
       resultMarkersRef.current.clear();

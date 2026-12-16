@@ -211,7 +211,7 @@ export default function MyClub() {
   if (loading || (user && !ready)) {
     return (
       <Layout>
-        <div className="container mx-auto flex justify-center px-4 py-20">
+        <div className="container mx-auto flex justify-center px-4 py-12">
           <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
         </div>
       </Layout>
@@ -221,7 +221,7 @@ export default function MyClub() {
   if (!user) {
     return (
       <Layout>
-        <div className="container mx-auto px-4 py-20 text-center">
+        <div className="container mx-auto px-4 py-12 text-center">
           <h1 className="mb-4 font-sans text-2xl font-black text-nuit">Mon club</h1>
           <p className="mb-6 text-nuit/70">Connectez-vous pour réclamer ou gérer la fiche de votre club.</p>
           <Button asChild><Link to="/compte/connexion/">Se connecter</Link></Button>
@@ -233,7 +233,7 @@ export default function MyClub() {
   if (done) {
     return (
       <Layout>
-        <div className="container mx-auto max-w-xl space-y-6 px-4 py-20 text-center">
+        <div className="container mx-auto max-w-xl space-y-6 px-4 py-12 text-center">
           <CheckCircle2 className="mx-auto h-12 w-12 text-bleu-athlace" />
           <h1 className="font-sans text-heading-2 font-black text-nuit">Merci !</h1>
           <p className="text-body-lg text-nuit/70">Votre fiche sera mise à jour après vérification par l'équipe Athlace.</p>

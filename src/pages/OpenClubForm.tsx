@@ -25,7 +25,7 @@ export default function OpenClubForm() {
   if (failed) {
     return (
       <Layout>
-        <div className="container mx-auto px-4 py-20 text-center">
+        <div className="container mx-auto px-4 py-12 text-center">
           <h1 className="mb-4 font-sans text-2xl font-black text-nuit">Compléter ma fiche</h1>
           <p className="mb-6 text-nuit/70">L'accès sans compte n'est pas disponible pour le moment. Connectez-vous pour continuer.</p>
           <Button asChild><Link to="/compte/connexion/" state={{ from: `/compte/mon-club/${location.search}` }}>Se connecter</Link></Button>
@@ -35,7 +35,7 @@ export default function OpenClubForm() {
   }
   return (
     <Layout>
-      <div role="status" className="container mx-auto flex justify-center px-4 py-20">
+      <div role="status" className="container mx-auto flex justify-center px-4 py-12">
         <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
       </div>
     </Layout>

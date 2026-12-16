@@ -75,7 +75,7 @@ export default function Favorites() {
         <TabsContent value="clubs">
 
         {isLoading ? (
-          <div className="py-20 flex justify-center">
+          <div className="py-12 flex justify-center">
             <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
           </div>
         ) : favorites.length === 0 ? (

@@ -37,7 +37,7 @@ export default function SportsFamily() {
   if (!categorie) {
     return (
       <Layout>
-        <section className="py-16 lg:py-24">
+        <section className="py-16 lg:py-16">
           <div className="container mx-auto px-4 text-center">
             <h1 className="font-sans text-3xl font-black">Catégorie introuvable</h1>
             <p className="text-muted-foreground mt-4">Cette catégorie de sports n'existe pas.</p>
@@ -93,7 +93,7 @@ export default function SportsFamily() {
       </section>
 
       {/* Les sports de la famille */}
-      <section className="bg-creme py-16 lg:py-24">
+      <section className="bg-creme py-16 lg:py-16">
         <div className="container mx-auto px-4">
           <h2 className="font-sans font-black text-bleu-athlace leading-[1.05] text-[length:var(--text-section)] mb-10">
             Choisis ton sport.
@@ -140,7 +140,7 @@ export default function SportsFamily() {
 
       {/* Quelques clubs de la famille (données réelles, masqué s'il n'y en a pas) */}
       {clubs.length > 0 && (
-        <section className="bg-blanc py-16 lg:py-24">
+        <section className="bg-blanc py-16 lg:py-16">
           <div className="container mx-auto px-4">
             <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <h2 className="font-sans font-black text-bleu-athlace leading-[1.05] text-[length:var(--text-section)]">
@@ -158,7 +158,7 @@ export default function SportsFamily() {
       )}
 
       {/* Les autres familles */}
-      <section className="bg-creme py-16 lg:py-24">
+      <section className="bg-creme py-16 lg:py-16">
         <div className="container mx-auto px-4">
           <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <h2 className="font-sans font-black text-bleu-athlace leading-[1.05] text-[length:var(--text-section)]">

@@ -7,14 +7,6 @@ import { ClubPhotoCard } from '@/components/clubs/ClubPhotoCard';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-
-import {
   Sheet,
   SheetContent,
   SheetDescription,
@@ -22,8 +14,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { regions } from '@/data/clubs';
-import { DEPARTMENTS, REGIONS } from '@/lib/geo';
 import { useSiteStats } from '@/hooks/useSiteStats';
 import { getDisciplineQueryNames, getSubDisciplineValue } from '@/data/disciplines';
 import { DisciplineFilter } from '@/components/filters/DisciplineFilter';
@@ -34,12 +24,21 @@ import { SearchAutocomplete } from '@/components/search/SearchAutocomplete';
 import type { EnrichedClub as Club } from '@/lib/api/enriched-clubs';
 import { cn } from '@/lib/utils';
 import { getDisciplineDisplayName } from '@/lib/sports-menu';
-import { FranceMap } from '@/components/map/FranceMap';
+import { FranceMap, type MapView } from '@/components/map/FranceMap';
 import { requestVisitorPosition, reversePlaceName, VisitorPositionError, POSITION_FAILURE_MESSAGES, type PositionFailure, type VisitorPosition } from '@/lib/visitor-position';
 import { Slider } from '@/components/ui/slider';
 
-const DISTANCE_MIN = 1;
-const DISTANCE_MAX = 100;
+/** Paliers du curseur Distance (non linéaire). */
+const DISTANCE_STEPS = [5, 10, 20, 50, 100];
+const DISTANCE_MAX = DISTANCE_STEPS[DISTANCE_STEPS.length - 1];
+/** Palier le plus proche (en proportion, pour que 7 km donne 5 et 15 km donne 20). */
+const nearestStepIndex = (km: number) => DISTANCE_STEPS.reduce((best, step, i) =>
+  Math.abs(Math.log(step / km)) < Math.abs(Math.log(DISTANCE_STEPS[best] / km)) ? i : best, 0);
+const distanceKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
+  const rad = Math.PI / 180;
+  const h = Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lng - a.lng) * rad / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+};
 
 const EMPTY_RESULTS: { clubs: Club[]; total: number; radiusKm?: number } = { clubs: [], total: 0 };
 
@@ -48,7 +47,7 @@ export default function Recherche() {
   const navigate = useNavigate();
   const aroundRequested = searchParams.get('autour') === '1';
   const radiusParam = Number(searchParams.get('rayon'));
-  const chosenRadius = Number.isFinite(radiusParam) && radiusParam >= DISTANCE_MIN && radiusParam <= DISTANCE_MAX ? Math.round(radiusParam) : undefined;
+  const chosenRadius = Number.isFinite(radiusParam) && radiusParam > 0 && radiusParam <= DISTANCE_MAX ? DISTANCE_STEPS[nearestStepIndex(radiusParam)] : undefined;
   const setUrlParam = useCallback((key: string, value: string | null) => {
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev);
@@ -117,33 +116,21 @@ export default function Recherche() {
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
   const [selectedDiscipline, setSelectedDiscipline] = useState(searchParams.get('discipline') || 'all');
   const [selectedSub, setSelectedSub] = useState(searchParams.get('sous-discipline') || 'all');
-  const [selectedRegion, setSelectedRegion] = useState(searchParams.get('region') || 'all');
   const siteStats = useSiteStats();
-  const [selectedDepartment, setSelectedDepartment] = useState(searchParams.get('departement') || 'all');
-  const departmentOptions = DEPARTMENTS
-    .filter((d) => selectedRegion === 'all' || REGIONS.find((r) => r.slug === d.regionSlug)?.name === selectedRegion)
-    .sort((a, b) => a.code.localeCompare(b.code, 'fr', { numeric: true }));
-  const changeRegion = (value: string) => {
-    setSelectedRegion(value);
-    const dep = DEPARTMENTS.find((d) => d.code === selectedDepartment);
-    if (value !== 'all' && dep && REGIONS.find((r) => r.slug === dep.regionSlug)?.name !== value) setSelectedDepartment('all');
-  };
   const avail = useAvailableDisciplines();
   const subDiscipline = getSubDisciplineValue(selectedDiscipline, selectedSub, avail.sports);
 
   useEffect(() => {
-    setPage(0);
-  }, [searchQuery, selectedDiscipline, selectedSub, selectedRegion, selectedDepartment, aroundRequested, visitorPosition, chosenRadius]);
-
-  useEffect(() => {
     const next = new URLSearchParams(searchParams);
-    const filters = { q: searchQuery, discipline: selectedDiscipline, 'sous-discipline': selectedSub, region: selectedRegion, departement: selectedDepartment };
+    next.delete('region');
+    next.delete('departement');
+    const filters = { q: searchQuery, discipline: selectedDiscipline, 'sous-discipline': selectedSub };
     Object.entries(filters).forEach(([key, value]) => {
       if (value && value !== 'all') next.set(key, value);
       else next.delete(key);
     });
     if (next.toString() !== searchParams.toString()) setSearchParams(next, { replace: true });
-  }, [searchQuery, selectedDiscipline, selectedSub, selectedRegion, selectedDepartment, searchParams, setSearchParams]);
+  }, [searchQuery, selectedDiscipline, selectedSub, searchParams, setSearchParams]);
 
   // Si la saisie correspond à une commune, on cherche les clubs autour (rayon élargi si besoin).
   const { data: nearCity = null, isFetching: cityFetching } = useQuery({
@@ -155,19 +142,43 @@ export default function Recherche() {
   const cityReady = aroundRequested || searchQuery.trim().length < 2 || !cityFetching;
   const searchPosition = aroundRequested ? visitorPosition : nearCity;
   const [nearRadius, setNearRadius] = useState<number | undefined>(undefined);
-  useEffect(() => { setNearRadius(undefined); }, [searchPosition, selectedDiscipline, selectedSub, selectedRegion, chosenRadius]);
+  useEffect(() => { setNearRadius(undefined); }, [searchPosition, selectedDiscipline, selectedSub, chosenRadius]);
+
+  // Zone choisie en déplaçant ou zoomant la carte : la liste montre alors les clubs visibles sur la carte.
+  const [mapView, setMapView] = useState<MapView | null>(null);
+  const [focusRequest, setFocusRequest] = useState<{ lat: number; lng: number; radiusKm: number; n: number } | undefined>();
+  useEffect(() => { setMapView(null); }, [searchQuery, aroundRequested, searchPosition, chosenRadius]);
+
+  useEffect(() => {
+    setPage(0);
+  }, [searchQuery, selectedDiscipline, selectedSub, aroundRequested, visitorPosition, chosenRadius, mapView]);
 
   const { data: searchResult = EMPTY_RESULTS, isLoading, isFetching } = useQuery({
-    queryKey: ['clubs', 'search', searchQuery, selectedDiscipline, selectedSub, subDiscipline, selectedRegion, selectedDepartment, page, aroundRequested, searchPosition?.lat, searchPosition?.lng, chosenRadius],
+    queryKey: ['clubs', 'search', searchQuery, selectedDiscipline, selectedSub, subDiscipline, page, aroundRequested, searchPosition?.lat, searchPosition?.lng, chosenRadius, mapView],
     enabled: !locationPending && cityReady && (selectedSub === 'all' || avail.isReady),
+    placeholderData: (previous) => previous,
     queryFn: async (): Promise<{ clubs: Club[]; total: number; radiusKm?: number }> => {
+      if (mapView) {
+        const r = await fetchEnrichedClubs({
+          q: searchPosition ? undefined : searchQuery,
+          disciplines: getDisciplineQueryNames(selectedDiscipline),
+          subDiscipline,
+          latMin: mapView.latMin, latMax: mapView.latMax, lngMin: mapView.lngMin, lngMax: mapView.lngMax,
+          limit: 100,
+          offset: page * 100,
+        });
+        const origin = searchPosition ?? mapView;
+        const clubs = r.clubs
+          .map((club) => ({ ...club, distanceKm: distanceKm(origin, club.coordinates) }))
+          .sort((a, b) => a.distanceKm - b.distanceKm);
+        return { clubs, total: r.total };
+      }
       if (searchPosition) {
         const r = await fetchClubsNear({
           lat: searchPosition.lat,
           lng: searchPosition.lng,
           disciplines: getDisciplineQueryNames(selectedDiscipline),
           sub: subDiscipline,
-          region: selectedRegion,
           limit: 100,
           offset: page * 100,
           radiusKm: chosenRadius ?? (page > 0 ? nearRadius : undefined),
@@ -179,8 +190,6 @@ export default function Recherche() {
         q: searchQuery,
         disciplines: getDisciplineQueryNames(selectedDiscipline),
         subDiscipline,
-        region: selectedRegion,
-        department: selectedDepartment,
         limit: 100,
         offset: page * 100,
       });
@@ -230,54 +239,48 @@ export default function Recherche() {
     onClearAround: stopAround,
   };
 
-  const shownRadius = chosenRadius ?? searchResult.radiusKm ?? 20;
-  const [draftRadius, setDraftRadius] = useState<number | null>(null);
+  // Distance affichée : la zone de la carte si le visiteur l'a déplacée, sinon le rayon de la recherche.
+  const viewRadius = mapView ? mapView.radiusKm : searchPosition ? chosenRadius ?? searchResult.radiusKm ?? 20 : null;
+  const [draftStep, setDraftStep] = useState<number | null>(null);
+  const stepIndex = draftStep ?? (viewRadius === null ? 2 : nearestStepIndex(Math.min(viewRadius, DISTANCE_MAX)));
+  const radiusLabel = viewRadius === null ? '–'
+    : draftStep !== null ? `${DISTANCE_STEPS[draftStep]} km`
+    : mapView && viewRadius > DISTANCE_MAX ? `+ de ${DISTANCE_MAX} km`
+    : `${DISTANCE_STEPS[stepIndex]} km`;
+  const commitRadius = (index: number) => {
+    setDraftStep(null);
+    const km = DISTANCE_STEPS[index];
+    if (searchPosition) {
+      setMapView(null);
+      setUrlParam('rayon', String(km));
+    } else if (mapView) {
+      setFocusRequest({ lat: mapView.lat, lng: mapView.lng, radiusKm: km, n: Date.now() });
+    }
+  };
   const distanceFilter = (
     <div className="min-w-0">
       <div className="mb-2 flex items-baseline justify-between gap-2">
         <label id="distance-label" className="block text-sm font-bold">Distance</label>
-        <span className={cn('text-sm font-bold', searchPosition ? 'text-primary' : 'text-muted-foreground')}>
-          {searchPosition ? `${draftRadius ?? shownRadius} km` : '–'}
-        </span>
+        <span className={cn('text-sm font-bold', viewRadius !== null ? 'text-primary' : 'text-muted-foreground')}>{radiusLabel}</span>
       </div>
       <div className="flex h-10 items-center">
-        <Slider aria-labelledby="distance-label" min={DISTANCE_MIN} max={DISTANCE_MAX} step={1}
-          disabled={!searchPosition}
-          value={[draftRadius ?? shownRadius]}
-          onValueChange={([km]) => setDraftRadius(km)}
-          onValueCommit={([km]) => { setDraftRadius(null); setUrlParam('rayon', String(km)); }} />
+        <Slider aria-labelledby="distance-label" aria-valuetext={radiusLabel} min={0} max={DISTANCE_STEPS.length - 1} step={1}
+          disabled={viewRadius === null}
+          value={[stepIndex]}
+          onValueChange={([i]) => setDraftStep(i)}
+          onValueCommit={([i]) => commitRadius(i)} />
       </div>
-      {!searchPosition && (
-        <p className="mt-1 text-xs text-muted-foreground xl:hidden">Choisissez une ville ou « Autour de moi ».</p>
+      {viewRadius === null && (
+        <p className="mt-1 text-xs text-muted-foreground xl:hidden">Choisis une ville, « Autour de moi » ou déplace la carte.</p>
       )}
     </div>
-  );
-
-  const locationSelects = (
-    <>
-      <Select value={selectedRegion} onValueChange={changeRegion}>
-        <SelectTrigger aria-label="Région" className="whitespace-nowrap [&>span]:truncate"><SelectValue placeholder="Toutes les régions" /></SelectTrigger>
-        <SelectContent>
-          <SelectItem value="all">Toutes</SelectItem>
-          {regions.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}
-        </SelectContent>
-      </Select>
-      <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-        <SelectTrigger aria-label="Département" className="whitespace-nowrap [&>span]:truncate"><SelectValue placeholder="Tous les départements" /></SelectTrigger>
-        <SelectContent>
-          <SelectItem value="all">Tous</SelectItem>
-          {departmentOptions.map((d) => <SelectItem key={d.code} value={d.code}>{d.name} ({d.code})</SelectItem>)}
-        </SelectContent>
-      </Select>
-    </>
   );
 
   const clearFilters = () => {
     setSearchQuery('');
     setSelectedDiscipline('all');
     setSelectedSub('all');
-    setSelectedRegion('all');
-    setSelectedDepartment('all');
+    setMapView(null);
     setSearchParams({});
   };
 
@@ -285,8 +288,7 @@ export default function Recherche() {
     searchQuery,
     selectedDiscipline !== 'all' ? selectedDiscipline : '',
     selectedSub !== 'all' ? selectedSub : '',
-    selectedRegion !== 'all' ? selectedRegion : '',
-    selectedDepartment !== 'all' ? selectedDepartment : '',
+    mapView ? 'carte' : '',
     aroundRequested ? 'autour' : '',
     chosenRadius ? 'rayon' : '',
   ].filter(Boolean).length;
@@ -295,7 +297,7 @@ export default function Recherche() {
   return (
     <Layout>
       <div className="hidden xl:block sticky top-20 z-40 border-b border-border bg-blanc">
-        <div className="grid grid-cols-[minmax(200px,1.2fr)_minmax(0,2fr)_minmax(160px,1fr)_minmax(170px,1fr)_auto] items-end gap-4 px-6 py-4">
+        <div className="grid grid-cols-[minmax(220px,1.3fr)_minmax(0,2fr)_minmax(200px,1fr)_auto] items-end gap-4 px-6 py-4">
           <div className="min-w-0">
             <label className="mb-2 block text-sm font-bold">Recherche</label>
             <SearchAutocomplete value={searchQuery} onChange={updateSearchQuery} {...locateProps}
@@ -305,10 +307,6 @@ export default function Recherche() {
           <DisciplineFilter sport={selectedDiscipline} sub={selectedSub}
             onSportChange={setSelectedDiscipline} onSubChange={setSelectedSub} layout="inline"
             className="grid grid-cols-2 [&>div]:w-full" triggerClassName="w-full" />
-          <div className="min-w-0">
-            <label className="mb-2 block text-sm font-bold">Région et département</label>
-            <div className="grid grid-cols-2 gap-2">{locationSelects}</div>
-          </div>
           {distanceFilter}
           <Button variant="ghost" onClick={clearFilters} disabled={!activeFiltersCount} className="gap-2">
             <X className="h-4 w-4" />Effacer
@@ -356,10 +354,6 @@ export default function Recherche() {
                   onSportChange={setSelectedDiscipline}
                   onSubChange={setSelectedSub}
                 />
-                <div>
-                  <label className="text-sm font-bold mb-2 block">Région et département</label>
-                  <div className="grid gap-2">{locationSelects}</div>
-                </div>
                 {distanceFilter}
               </div>
               <div className="sticky bottom-0 -mx-6 -mb-6 mt-6 flex gap-3 border-t border-border bg-background px-6 py-4">
@@ -376,12 +370,18 @@ export default function Recherche() {
           </Sheet>
       <div className="xl:grid xl:grid-cols-[minmax(0,55fr)_minmax(0,45fr)]">
         <div ref={listRef} className={cn('min-w-0 px-4 py-6 pb-24 xl:px-6 xl:pb-8 xl:h-[calc(100dvh-192px)] xl:overflow-y-auto xl:overscroll-contain', mobileMap && 'hidden xl:block')}>
-          <section className="mb-6">
-            <h1 className="text-2xl lg:text-3xl font-black text-foreground mb-2">{pageHeading}</h1>
+          <section className="mb-5">
+            <h1 className="text-xl lg:text-2xl font-black text-foreground mb-1">{pageHeading}</h1>
             <p className="text-muted-foreground">
               {locationPending ? 'Localisation en cours… Autorise l’accès à ta position si ton navigateur le demande.' : isLoading ? 'Recherche en cours…' : <>{totalCount} club{totalCount > 1 ? 's' : ''} trouvé{totalCount > 1 ? 's' : ''}</>}
-              {!locationPending && !isLoading && aroundRequested && visitorPosition ? `${searchResult.radiusKm ? ` dans un rayon de ${searchResult.radiusKm} km` : ''} autour de toi${placeName ? ` (${placeName})` : ''}` : ''}
-              {!isLoading && !aroundRequested && nearCity && searchResult.radiusKm ? ` dans un rayon de ${searchResult.radiusKm} km autour ${/^[aeiouyhàâéèêîôûAEIOUYHÉÈÊ]/.test(nearCity.name) ? "d’" : "de "}${nearCity.name}` : ''}
+              {!locationPending && !isLoading && mapView ? ' dans la zone de la carte' : ''}
+              {!locationPending && !isLoading && !mapView && aroundRequested && visitorPosition ? `${searchResult.radiusKm ? ` dans un rayon de ${searchResult.radiusKm} km` : ''} autour de toi${placeName ? ` (${placeName})` : ''}` : ''}
+              {!isLoading && !mapView && !aroundRequested && nearCity && searchResult.radiusKm ? ` dans un rayon de ${searchResult.radiusKm} km autour ${/^[aeiouyhàâéèêîôûAEIOUYHÉÈÊ]/.test(nearCity.name) ? "d’" : "de "}${nearCity.name}` : ''}
+              {mapView && (searchPosition || searchQuery.trim()) && (
+                <button type="button" onClick={() => setMapView(null)} className="ml-2 font-bold text-primary underline-offset-4 hover:underline">
+                  Revenir à ma recherche
+                </button>
+              )}
             </p>
             {aroundRequested && locationStatus === 'unavailable' && (
               <div role="alert" className="mt-4 flex flex-col gap-3 rounded-xl border border-primary/30 bg-blanc p-4 sm:flex-row sm:items-center">
@@ -424,12 +424,13 @@ export default function Recherche() {
                 <Button onClick={clearFilters}>Effacer les filtres</Button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-6">
                 {filteredClubs.map((club) => (
                   <ClubPhotoCard
                     key={club.id}
                     club={club}
                     distanceKm={(club as Club & { distanceKm?: number }).distanceKm}
+                    dense
                     highlighted={selectedClubId === club.id || hoveredClubId === club.id}
                     onHover={setHoveredClubId}
                     ref={(node) => { if (node) clubRefs.current.set(club.id, node); else clubRefs.current.delete(club.id); }}
@@ -470,8 +471,9 @@ export default function Recherche() {
           mobileMap ? 'fixed inset-x-0 bottom-0 top-16 lg:top-20 z-30' : 'hidden',
         )}>
           <FranceMap height="100%" selectedDiscipline={selectedDiscipline} selectedSub={selectedSub}
-            selectedRegion={selectedRegion} searchQuery={searchPosition ? '' : searchQuery}
-            proximity={searchPosition && searchResult.radiusKm ? { lat: searchPosition.lat, lng: searchPosition.lng, radiusKm: searchResult.radiusKm } : undefined}
+            searchQuery={searchPosition ? '' : searchQuery}
+            proximity={!mapView && searchPosition && searchResult.radiusKm ? { lat: searchPosition.lat, lng: searchPosition.lng, radiusKm: searchResult.radiusKm } : undefined}
+            autoFit={!mapView} onViewChange={setMapView} focusRequest={focusRequest}
             searchMode searchReady={!locationPending && cityReady && !isLoading}
             highlightedClubId={hoveredClubId ?? selectedClubId} onClubClick={selectMapClub}
             className="rounded-none border-0 border-l shadow-none" />

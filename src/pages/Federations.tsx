@@ -32,7 +32,7 @@ export default function Federations() {
 
   return (
     <Layout>
-      <section className="bg-bleu-athlace text-creme py-16 lg:py-20">
+      <section className="bg-bleu-athlace text-creme py-16 lg:py-12">
         <div className="container mx-auto px-4 text-center">
           <h1 className="font-sans text-4xl lg:text-5xl font-black mb-4">
             Annuaire des fédérations

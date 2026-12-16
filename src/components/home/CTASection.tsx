@@ -66,7 +66,7 @@ function InfoCard({ question, answer, text, action, to, photo, tone }: InfoCardP
 
 export function CTASection() {
   return (
-    <section className="py-16 md:py-24 bg-blanc">
+    <section className="py-16 md:py-16 bg-blanc">
       <div className="container mx-auto px-4">
         <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2 lg:gap-10">
           <InfoCard

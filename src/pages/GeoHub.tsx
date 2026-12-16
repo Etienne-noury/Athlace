@@ -157,7 +157,7 @@ export default function GeoHub() {
 
   return (
     <Layout>
-      <PhotoHero photo={heroPhoto} contentClassName="py-12 lg:py-20" caption={heroPhoto === GENERIC_PHOTO || (sport && !placePhoto(cityName)) ? 'Photo d’illustration' : undefined}>
+      <PhotoHero photo={heroPhoto} contentClassName="py-12 lg:py-12" caption={heroPhoto === GENERIC_PHOTO || (sport && !placePhoto(cityName)) ? 'Photo d’illustration' : undefined}>
         <nav aria-label="Fil d’Ariane" className="flex flex-wrap items-center gap-2 text-sm text-creme/80 mb-6">
           <Link to="/clubs/" className="hover:text-creme">Clubs</Link>
           {region && <span>/</span>}

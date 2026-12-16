@@ -29,7 +29,7 @@ export default function SportsIndex() {
         title="Tous les sports"
         description={`Explorez ${totalSports} sports et ${totalSubs} sous-disciplines classés par catégorie sur Athlace.`}
       />
-      <PhotoHero photo={GENERIC_PHOTO} contentClassName="py-12 lg:py-20">
+      <PhotoHero photo={GENERIC_PHOTO} contentClassName="py-12 lg:py-12">
         <h1 className="font-sans text-4xl lg:text-6xl font-black text-creme mb-3">Tous les sports</h1>
         <p className="text-lg text-creme">
           {totalSports} sports{totalSubs > 0 ? ` et ${totalSubs} sous-disciplines` : ''}, classés par catégorie.

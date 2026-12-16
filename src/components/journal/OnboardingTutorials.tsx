@@ -12,7 +12,7 @@ export function OnboardingTutorials({ audience }: { audience?: JournalTutorial['
   if (tutorials.length === 0) return null;
 
   return (
-    <section className="bg-nuit text-creme border-t border-creme/10 py-16 lg:py-24">
+    <section className="bg-nuit text-creme border-t border-creme/10 py-16 lg:py-16">
       <div className="container mx-auto px-4">
         <div className="relative border-2 border-creme/40 px-5 pb-8 pt-12 lg:px-10 lg:pb-12 lg:pt-16">
           <h2 className="absolute -top-[0.6em] left-4 bg-nuit px-3 font-black leading-none text-[length:var(--text-section)] lg:left-8">

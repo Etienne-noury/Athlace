@@ -46,11 +46,13 @@ interface Props {
   onHover?: (id: string | null) => void;
   className?: string;
   compact?: boolean;
+  /** Version resserrée pour la liste de recherche (visuel moins haut, textes plus petits). */
+  dense?: boolean;
 }
 
 /** Carte club façon Airbnb : visuel (photo, sinon logo), favori, badge réel, puis les infos par ordre de fiabilité. */
 export const ClubPhotoCard = forwardRef<HTMLAnchorElement, Props>(function ClubPhotoCard(
-  { club, distanceKm, highlighted, onHover, className, compact },
+  { club, distanceKm, highlighted, onHover, className, compact, dense },
   ref,
 ) {
   const badge = clubHighlight(club);
@@ -74,7 +76,7 @@ export const ClubPhotoCard = forwardRef<HTMLAnchorElement, Props>(function ClubP
           club={club}
           className={cn(
             'rounded-2xl transition-shadow',
-            compact ? 'h-24 w-28 shrink-0' : 'aspect-[4/3]',
+            compact ? 'h-24 w-28 shrink-0' : dense ? 'aspect-[16/11]' : 'aspect-[4/3]',
             highlighted && 'ring-2 ring-primary ring-offset-2',
           )}
         >
@@ -83,9 +85,9 @@ export const ClubPhotoCard = forwardRef<HTMLAnchorElement, Props>(function ClubP
           )}
         </ClubCardVisual>
         {/* Du plus sûr (nom, sport, lieu) au plus rare (âges, jours, prix), le prix en dernier comme sur Airbnb. */}
-        <div className={cn('min-w-0', compact ? 'py-1 pr-8' : 'pt-3')}>
+        <div className={cn('min-w-0', compact ? 'py-1 pr-8' : dense ? 'pt-2 [&_p]:text-[13px] [&_p]:leading-5' : 'pt-3')}>
           <div className="flex items-start justify-between gap-3">
-            <h3 className="min-w-0 font-sans font-bold text-base leading-snug text-foreground line-clamp-2 group-hover:text-primary transition-colors">{club.name}</h3>
+            <h3 className={cn('min-w-0 font-sans font-bold leading-snug', dense ? 'text-sm' : 'text-base', 'text-foreground line-clamp-2 group-hover:text-primary transition-colors')}>{club.name}</h3>
             {distanceKm != null && (
               <span className="shrink-0 pt-0.5 text-sm font-bold text-nuit">{distanceKm < 1 ? '< 1' : Math.round(distanceKm)} km</span>
             )}

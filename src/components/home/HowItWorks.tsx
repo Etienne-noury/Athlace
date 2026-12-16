@@ -8,7 +8,7 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section className="py-16 md:py-24 bg-blanc">
+    <section className="py-16 md:py-16 bg-blanc">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-3xl text-center mb-12 lg:mb-16">
           <h2 className="font-sans font-black text-bleu-athlace leading-[1.08] text-3xl md:text-[2.75rem] mb-4">
