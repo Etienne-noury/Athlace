@@ -687,4 +687,168 @@ export const SPORT_SCHEMA_TEXTS: Record<string, SportSchemaText> = {
     cap: "La révérence en danse historique",
     legend: ["Révérence pour saluer son partenaire", "Maintien droit et gestes mesurés", "Costumes d'époque", "Danses étudiées dans des traités anciens"],
   },
+  "basketball--basket-5x5": {
+    cap: "Le terrain de basket 5x5",
+    legend: ["Panier", "Ligne à 3 points", "Raquette", "Ligne des lancers francs", "Ligne médiane"],
+  },
+  "basketball--basket-3x3": {
+    cap: "Le demi-terrain du 3x3",
+    legend: ["Un seul panier", "Arc : 1 point dedans, 2 points derrière", "Chrono de tir : 12 secondes", "Remplaçant, prêt à entrer"],
+  },
+  "basketball--micro-basket": {
+    cap: "Une séance de Micro Basket",
+    legend: ["Panier bas, à la taille des enfants", "Petits ballons légers", "Parcours de motricité", "Animateur formé au Micro Basket"],
+  },
+  "basketball--basket-sante": {
+    cap: "Une séance de Basket Santé",
+    legend: ["Pratique assise", "Pratique debout, sans saut ni contact", "Ballons adaptés, plus gros ou plus légers", "Grand panier, facile à viser"],
+  },
+  "basketball--basketonik": {
+    cap: "Une séance de BaskeTonik",
+    legend: ["Un ballon par personne", "Coach face au groupe", "Musique : elle donne le rythme", "Dribbles et mouvements de fitness"],
+  },
+  "basketball--basket-inclusif": {
+    cap: "Le Basket inclusif",
+    legend: ["Joueur en fauteuil", "Joueurs debout", "Tout le monde joue sur le même terrain", "Règles adaptées au groupe"],
+  },
+  "boxe-anglaise--boxe-educative-assaut": {
+    cap: "Un assaut de boxe éducative",
+    legend: ["Touche sans puissance : on vise juste", "Casque et gants protègent les deux boxeurs", "Juges : ils notent la technique", "Aire d'assaut ou ring"],
+  },
+  "boxe-anglaise--boxe-amateur": {
+    cap: "Un combat de boxe amateur",
+    legend: ["Ring entouré de cordes", "Arbitre", "Coin du boxeur, avec son entraîneur", "Trois rounds"],
+  },
+  "boxe-anglaise--boxe-professionnelle": {
+    cap: "Un combat de boxe professionnelle",
+    legend: ["Sans casque", "Ceinture de champion", "Arbitre", "De 4 à 12 rounds"],
+  },
+  "boxe-anglaise--boxe-loisir": {
+    cap: "Une séance de boxe loisir",
+    legend: ["Sac de frappe", "Pattes d'ours : un partenaire tend les cibles", "Corde à sauter pour le cardio", "Shadow boxing face au miroir"],
+  },
+  "boxe-anglaise--aeroboxe": {
+    cap: "Une séance d'aéroboxe",
+    legend: ["Animateur aéroboxe face au groupe", "Gestes de boxe en miroir", "Musique : elle donne le tempo", "Aucune opposition : on boxe dans le vide"],
+  },
+  "canoe-kayak--descente": {
+    cap: "Une descente de rivière",
+    legend: ["Départ", "Veine d'eau", "Rapide", "Rocher à éviter", "Arrivée"],
+  },
+  "canoe-kayak--sprint-course-en-ligne": {
+    cap: "Un bassin de course en ligne",
+    legend: ["Pontons de départ", "Couloirs balisés par des bouées", "Kayak : assis, pagaie double", "Canoë : à genou, pagaie simple", "Ligne d'arrivée"],
+  },
+  "canoe-kayak--slalom": {
+    cap: "Un parcours de slalom",
+    legend: ["Porte verte : on la passe dans le sens du courant", "Porte rouge : on la remonte", "Contre-courant derrière un rocher", "Trajectoire du bateau", "Arrivée"],
+  },
+  "canoe-kayak--kayak-polo": {
+    cap: "Un match de kayak-polo",
+    legend: ["But suspendu au-dessus de l'eau", "Gardien, pagaie levée", "Zone des 6 m", "Ballon", "Ligne médiane"],
+  },
+  "canoe-kayak--marathon": {
+    cap: "Boucles et portage en marathon",
+    legend: ["Départ groupé", "Bouée de virage", "Sortie de l'eau", "Portage : on court bateau à la main", "Arrivée après plusieurs boucles"],
+  },
+  "canoe-kayak--ocean-racing": {
+    cap: "Une course d'ocean racing",
+    legend: ["Départ sur la plage", "Houle venant du large", "Surfski : on pagaie assis dessus", "Arrivée, souvent sur une autre plage"],
+  },
+  "canoe-kayak--va-a": {
+    cap: "La pirogue va'a, en V6 et en V1",
+    legend: ["Balancier (ama) qui stabilise la pirogue", "V6 : six pagayeurs, pagaie simple", "Le barreur, à l'arrière", "V1 : la pirogue individuelle"],
+  },
+  "canoe-kayak--dragon-boat": {
+    cap: "Un équipage de dragon boat",
+    legend: ["Tête de dragon à la proue", "Batteur : il donne le rythme au tambour", "20 pagayeurs sur deux rangées", "Barreur debout à l'arrière"],
+  },
+  "canoe-kayak--freestyle": {
+    cap: "Une figure dans un rouleau",
+    legend: ["Rouleau : la vague qui reste sur place", "Bateau très court, fait pour les figures", "Figure : le bateau se dresse à la verticale", "Juges sur la berge"],
+  },
+  "canoe-kayak--waveski-surfing": {
+    cap: "Le surf en waveski",
+    legend: ["La vague", "Waveski : on est assis, sanglé à la taille", "Pagaie double pour ramer et tourner", "Juges : choix de la vague et manœuvres"],
+  },
+  "canoe-kayak--rafting": {
+    cap: "Un équipage de rafting dans un rapide",
+    legend: ["Raft : un bateau gonflable", "Pagayeurs, une pagaie simple chacun", "Barreur à l'arrière : il donne les ordres", "Rapide : on suit la veine d'eau"],
+  },
+  "canoe-kayak--stand-up-paddle": {
+    cap: "Debout sur un stand up paddle",
+    legend: ["Planche, large et stable", "Pagaie simple à long manche", "Leash : relie la cheville à la planche", "Gilet d'aide à la flottabilité"],
+  },
+  "canoe-kayak--randonnee-nautique": {
+    cap: "Une randonnée en canoë",
+    legend: ["Canoë biplace : on pagaie à deux", "Bidon étanche pour garder ses affaires au sec", "Débarquement sur une plage de gravier", "Bivouac pour les itinérances"],
+  },
+  "canoe-kayak--kayak-sante": {
+    cap: "Une séance de kayak santé",
+    legend: ["Bateaux larges et stables", "Éducateur formé au sport santé", "Eau calme, sans courant", "Ponton pour embarquer facilement"],
+  },
+  "randonnee-pedestre--randonnee-pedestre": {
+    cap: "Une sortie de randonnée",
+    legend: ["Balisage : blanc et rouge pour un GR®", "Animateur qui guide le groupe", "Le groupe marche à l'allure de tous", "Pause pour souffler et profiter du paysage"],
+  },
+  "randonnee-pedestre--raquette-a-neige": {
+    cap: "Une sortie en raquettes",
+    legend: ["Raquettes : elles évitent de s'enfoncer", "Bâtons pour l'équilibre", "Animateur en tête", "Pente et météo surveillées"],
+  },
+  "randonnee-pedestre--marche-nordique": {
+    cap: "La technique de la marche nordique",
+    legend: ["Bâton planté vers l'arrière", "Bras tendu : on pousse sur le bâton", "Grand pas, pied qui se déroule", "Gant-dragonne : la main peut lâcher le bâton"],
+  },
+  "randonnee-pedestre--longe-cote-marche-aquatique": {
+    cap: "Une séance de longe-côte",
+    legend: ["Eau à hauteur de taille ou de poitrine", "Pagaie pour s'aider, selon les clubs", "On marche parallèlement à la plage", "Combinaison quand l'eau est fraîche"],
+  },
+  "randonnee-pedestre--marche-d-endurance": {
+    cap: "Un brevet de marche d'endurance",
+    legend: ["Capitaine de route : il donne l'allure", "Le groupe marche à allure régulière, sans doubler", "Ravitaillement prévu sur le parcours", "Brevet : boucler la distance dans les temps"],
+  },
+  "randonnee-pedestre--ski-de-fond": {
+    cap: "Une sortie de ski de fond",
+    legend: ["Traces pour le style classique", "Pas alternatif : bras et jambe opposés", "Sortie en groupe, encadrée", "Forêt et pistes nordiques"],
+  },
+  "randonnee-pedestre--ski-de-randonnee-ou-ski-alpinisme": {
+    cap: "Une sortie de ski de randonnée",
+    legend: ["Montée avec des peaux sous les skis", "Conversions dans la pente", "Sommet : on retire les peaux", "Descente hors piste", "Détecteur de victimes d'avalanche, pelle et sonde"],
+  },
+  "randonnee-pedestre--geocaching-caches-et-gps-ou-randocaching": {
+    cap: "Une chasse à la cache en randonnée",
+    legend: ["Coordonnées GPS de la cache", "La cache, une boîte cachée", "Énigme à résoudre en chemin", "Itinéraire de randonnée"],
+  },
+  "randonnee-pedestre--alpinisme": {
+    cap: "Une cordée en montagne",
+    legend: ["Cordée : on avance encordés", "Crampons pour la neige et la glace", "Piolet", "Sommet"],
+  },
+  "tir-a-l-arc--tir-a-l-arc-exterieur": {
+    cap: "Le pas de tir et la cible",
+    legend: ["Ligne de tir", "Blason de 122 cm, dix zones", "Le 10, au centre", "70 m en arc classique, 50 m en arc à poulies"],
+  },
+  "tir-a-l-arc--tir-en-salle": {
+    cap: "Le tir en salle à 18 m",
+    legend: ["Pas de tir à 18 m", "Trispot : trois petites cibles alignées", "Blason de 40 cm pour les débutants", "Volées de trois flèches"],
+  },
+  "tir-a-l-arc--tir-en-campagne": {
+    cap: "Un tir en descente en tir en campagne",
+    legend: ["Piquet de tir", "Cible en contrebas : tir en descente", "Distance à estimer", "Parcours en forêt"],
+  },
+  "tir-a-l-arc--tir-nature": {
+    cap: "Une cible de tir nature",
+    legend: ["Cible animale en papier", "Zone vitale : elle rapporte le plus", "Distance inconnue, on tire au jugé", "Deux flèches par cible"],
+  },
+  "tir-a-l-arc--tir-3d": {
+    cap: "Une cible 3D en forêt",
+    legend: ["Cible animale en mousse, en volume", "Zones de points sur la cible", "Distance à estimer", "Parcours en forêt, de poste en poste"],
+  },
+  "tir-a-l-arc--tir-beursault": {
+    cap: "Le jardin d'arc du tir beursault",
+    legend: ["Butte de tir, avec sa carte", "Butte d'en face : on tire de l'une vers l'autre", "Couloir de tir d'environ 50 m", "Carte beursault : seul « l'honneur » compte", "Allée des chevaliers"],
+  },
+  "tir-a-l-arc--run-archery": {
+    cap: "Le parcours de run archery",
+    legend: ["Boucle de course, arc à la main", "Pas de tir : cibles à 18 m", "Cibles de 16 cm", "Boucle de pénalité pour chaque cible manquée"],
+  },
 };
