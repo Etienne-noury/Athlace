@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getSportPhoto } from '@/components/sports/sport-media';
@@ -6,20 +6,15 @@ import { PHOTO_CREDITS } from '@/data/photo-credits';
 import { sportCover } from '@/lib/photos';
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
 import { SearchAutocomplete } from '@/components/search/SearchAutocomplete';
-import { FranceMap } from '@/components/map/FranceMap';
-import { fetchEnrichedClubs } from '@/lib/api/enriched-clubs';
 import {
   ARBORESCENCE,
   disciplines,
   getDisciplineById,
-  getDisciplineQueryNames,
-  getSubDisciplineValue,
   slugifyDiscipline,
 } from '@/data/disciplines';
 import { fetchFederationSources, getFederationForDiscipline } from '@/lib/federations-map';
-import { ArrowRight, ExternalLink, MapPin } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { slugify } from '@/lib/geo';
 import { useAvailableDisciplines, formatClubCount } from '@/hooks/useAvailableDisciplines';
 import { useSportGuides } from '@/hooks/useSportGuides';
@@ -114,17 +109,26 @@ export default function SportDetail() {
     if (sport) document.title = `${sport.name} : trouver un club - Athlace`;
   }, [sport]);
 
-  const { data: result = { clubs: [], total: 0 }, isLoading } = useQuery({
-    queryKey: ['sport-detail', sport?.id, sport?.name],
-    queryFn: () =>
-      fetchEnrichedClubs({
-        disciplines: getDisciplineQueryNames(root?.id),
-        subDiscipline: sport?.parentId ? getSubDisciplineValue(sport.parentId, sport.id, avail.sports) : null,
-        limit: 6,
-      }),
-    enabled: !!sport?.name && (!sport?.parentId || avail.isReady),
-    staleTime: 5 * 60 * 1000,
-  });
+  // Pages voisines à parcourir : le sport et ses façons de pratiquer qui ont une fiche, sinon les sports de la famille.
+  const rail = useMemo(() => {
+    if (!root) return [];
+    const subFiches = practices.filter((p) => guides?.DISCIPLINE_GUIDES[p.id]);
+    if (subFiches.length) return [{ id: root.id, name: root.name }, ...subFiches.map(({ id, name }) => ({ id, name }))];
+    if (!category) return [{ id: root.id, name: root.name }];
+    return disciplines
+      .filter((d) => !d.parentId && d.category === category.id && (d.id === root.id || avail.getSport(d.id).count > 0))
+      .sort((a, b) => a.name.localeCompare(b.name, 'fr'))
+      .map(({ id, name }) => ({ id, name }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [root, practices, guides, category, avail.isReady]);
+  const railIndex = rail.findIndex((r) => r.id === sport?.id);
+  const prevPage = railIndex > 0 ? rail[railIndex - 1] : undefined;
+  const nextPage = railIndex >= 0 && railIndex < rail.length - 1 ? rail[railIndex + 1] : undefined;
+  const railRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    railRef.current?.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [sport?.id, rail.length]);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   if (!sport || !root) {
     return (
@@ -166,13 +170,44 @@ export default function SportDetail() {
     ? [disciplineGuide.format, disciplineGuide.lieu, disciplineGuide.age]
     : [sportGuide?.repere?.format, sportGuide?.repere?.lieu, sportGuide?.repere?.age]
   ).filter((t): t is string => !!t && t !== '—');
+  // Une façon de pratiquer avec sa fiche mène à la fiche ; sinon directement aux clubs sur la carte (/clubs).
   const withAccroche = (list: { id: string; name: string; count: number }[]) =>
-    list.map((p) => ({ ...p, accroche: guides?.DISCIPLINE_GUIDES[p.id]?.accroche }));
+    list.map((p) => {
+      const hasFiche = !!guides?.DISCIPLINE_GUIDES[p.id];
+      return {
+        ...p,
+        hasFiche,
+        accroche: guides?.DISCIPLINE_GUIDES[p.id]?.accroche,
+        href: hasFiche ? `/sports/${p.id}/` : `/clubs/?${new URLSearchParams({ discipline: root.id, 'sous-discipline': p.id })}`,
+      };
+    });
+  const hasGuide = !!(sport.parentId ? disciplineGuide : sportGuide);
+  const back = parent
+    ? { to: `/sports/${parent.id}/`, label: parent.name }
+    : category ? { to: `/sports/famille/${category.id}/`, label: category.name } : { to: '/sports/', label: 'Tous les sports' };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > 50) return;
+    const to = dx < 0 ? nextPage : prevPage;
+    if (to) navigate(`/sports/${to.id}/`);
+  };
 
   return (
     <Layout>
       {/* En-tête : grande photo plein cadre, nom du sport en très grand */}
-      <header className="relative isolate overflow-hidden bg-nuit text-creme">
+      <header
+        className="relative isolate overflow-hidden bg-nuit text-creme"
+        onTouchStart={(e) => {
+          // Glisser à gauche ou à droite sur la photo : page suivante ou précédente (hors barre des pages).
+          if ((e.target as HTMLElement).closest('[data-rail]')) return;
+          touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }}
+        onTouchEnd={onTouchEnd}
+      >
         {hero && (
           <img
             src={hero.src}
@@ -183,52 +218,72 @@ export default function SportDetail() {
           />
         )}
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-nuit via-nuit/40 to-transparent" />
-        <div className="container mx-auto flex min-h-[520px] flex-col justify-end gap-6 px-4 pb-12 pt-28 lg:min-h-[640px] lg:pb-16">
-          <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-2 text-sm text-creme/90">
-            <Link to="/sports/" className="hover:underline">Sports</Link>
-            {category && (
+        <div className="container mx-auto flex min-h-[460px] flex-col justify-end gap-5 px-4 pb-10 pt-6 lg:min-h-[540px] lg:pb-12">
+          {/* Navigation entre pages voisines : retour, barre de pages qui défile, précédent / suivant. */}
+          <div className="mb-auto flex items-center gap-2">
+            <Link to={back.to} className="inline-flex h-9 shrink-0 items-center gap-1 rounded-pill bg-nuit/60 pl-2 pr-3.5 text-sm font-bold backdrop-blur transition-colors hover:bg-nuit/80">
+              <ChevronLeft className="h-4 w-4" aria-hidden />{back.label}
+            </Link>
+            {rail.length > 1 && (
               <>
-                <span aria-hidden>/</span>
-                <Link to={`/sports/famille/${category.id}/`} className="hover:underline">{category.name}</Link>
+                <nav ref={railRef} data-rail aria-label={`Pages ${parent ? `de ${parent.name}` : category ? `des ${category.name.toLowerCase()}` : 'voisines'}`}
+                  className="flex min-w-0 flex-1 snap-x gap-1.5 overflow-x-auto rounded-pill [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                  {rail.map((p) => (
+                    <Link key={p.id} to={`/sports/${p.id}/`} aria-current={p.id === sport.id ? 'page' : undefined}
+                      className={`inline-flex h-9 shrink-0 snap-start items-center whitespace-nowrap rounded-pill px-3.5 text-sm font-bold transition-colors ${
+                        p.id === sport.id ? 'bg-creme text-nuit' : 'bg-nuit/40 text-creme backdrop-blur hover:bg-nuit/70'}`}>
+                      {p.name}
+                    </Link>
+                  ))}
+                </nav>
+                <div className="hidden shrink-0 gap-1.5 sm:flex">
+                  {[{ to: prevPage, Icon: ChevronLeft, label: 'Page précédente' }, { to: nextPage, Icon: ChevronRight, label: 'Page suivante' }].map(({ to, Icon, label }) =>
+                    to ? (
+                      <Link key={label} to={`/sports/${to.id}/`} aria-label={`${label} : ${to.name}`} title={to.name}
+                        className="flex h-9 w-9 items-center justify-center rounded-pill bg-nuit/60 backdrop-blur transition-colors hover:bg-nuit/80">
+                        <Icon className="h-4 w-4" />
+                      </Link>
+                    ) : (
+                      <span key={label} aria-hidden className="flex h-9 w-9 items-center justify-center rounded-pill bg-nuit/30 opacity-40"><Icon className="h-4 w-4" /></span>
+                    ))}
+                </div>
               </>
             )}
-            {parent && (
-              <>
-                <span aria-hidden>/</span>
-                <Link to={`/sports/${parent.id}/`} className="hover:underline">{parent.name}</Link>
-              </>
-            )}
-            <span aria-hidden>/</span>
-            <span className="font-bold">{sport.name}</span>
-          </nav>
+          </div>
           <h1
             className={`max-w-5xl font-sans font-black tracking-[-0.05em] [overflow-wrap:anywhere] [hyphens:auto] ${
               sport.name.length > 14
-                ? 'text-[clamp(44px,7vw,88px)] leading-[0.95]'
-                : 'text-[clamp(56px,11vw,120px)] leading-[0.9]'
+                ? 'text-[clamp(38px,6vw,72px)] leading-[0.95]'
+                : 'text-[clamp(44px,8.5vw,96px)] leading-[0.9]'
             }`}
             lang="fr"
           >
             {sport.name}
           </h1>
-          <p className="max-w-2xl text-lg font-light leading-relaxed lg:text-[22px] lg:leading-8">{accroche}</p>
-          <div className="flex flex-wrap items-center gap-2">
-            {heroTags.map((t) => (
-              <span key={t} className="inline-flex min-h-8 items-center rounded-full bg-nuit/55 px-4 py-1 text-[13px] font-bold backdrop-blur">
-                {t}
-              </span>
-            ))}
-            {budget && (
-              <span className="inline-flex min-h-8 items-center rounded-full bg-lime px-4 py-1 text-[13px] font-bold text-nuit">
-                Budget {BUDGET_LABEL[budget].toLowerCase()}
-              </span>
+          <p className="max-w-2xl text-base font-light leading-relaxed lg:text-lg">{accroche}</p>
+          {/* Repères en texte simple (pas des boutons) ; le seul bouton est « Trouver un club ». */}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            {(heroTags.length > 0 || budget) && (
+              <ul className="flex flex-wrap items-center gap-y-1 text-sm text-creme/90">
+                {heroTags.map((t, i) => (
+                  <li key={t} className="flex items-center">
+                    {i > 0 && <span aria-hidden className="mx-2.5 text-lime">•</span>}{t}
+                  </li>
+                ))}
+                {budget && (
+                  <li className="flex items-center">
+                    {heroTags.length > 0 && <span aria-hidden className="mx-2.5 text-lime">•</span>}
+                    <span>Budget <b className="font-bold text-lime">{BUDGET_LABEL[budget].toLowerCase()}</b></span>
+                  </li>
+                )}
+              </ul>
             )}
-            <a
-              href="#clubs"
-              className="ml-auto inline-flex h-11 items-center rounded-full bg-lime px-6 text-sm font-bold text-nuit transition-transform hover:-translate-y-0.5"
-            >
-              Trouver un club
-            </a>
+            {!hasGuide && available && (
+              <Link to={allClubsUrl}
+                className="ml-auto inline-flex h-11 items-center gap-2 rounded-pill bg-lime px-6 text-sm font-bold text-nuit transition-transform hover:-translate-y-0.5">
+                Trouver un club <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            )}
           </div>
         </div>
         {hero?.credit && (
@@ -257,10 +312,11 @@ export default function SportDetail() {
               parentGuide={sportGuide}
               fiche={disciplineFiche}
               equipment={equipment}
+              clubsUrl={allClubsUrl}
             />
           )}
           {guides && !sport.parentId && sportGuide && (
-            <SportGuideSection id={root.id} name={sport.name} guide={sportGuide} equipment={equipment} practices={withAccroche(practices)} />
+            <SportGuideSection id={root.id} name={sport.name} guide={sportGuide} equipment={equipment} practices={withAccroche(practices)} clubsUrl={allClubsUrl} />
           )}
         </Suspense>
 
@@ -271,7 +327,7 @@ export default function SportDetail() {
               <span className="flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.12em] text-lime before:h-[3px] before:w-7 before:rounded before:bg-lime before:content-['']">
                 Trouver un club
               </span>
-              <h2 className="max-w-3xl font-sans text-[clamp(32px,5vw,48px)] font-black leading-[1.05] tracking-[-0.02em]">
+              <h2 className="max-w-3xl font-sans text-[clamp(28px,4vw,40px)] font-black leading-[1.05] tracking-[-0.02em]">
                 {available ? 'Prêt à prendre ta place ?' : `Les clubs de ${sport.name} arrivent bientôt`}
               </h2>
               <p className="max-w-2xl text-lg font-light">
@@ -296,53 +352,14 @@ export default function SportDetail() {
                   </button>
                 </form>
               )}
+              {available && (
+                <Link to={allClubsUrl} className="inline-flex items-center gap-2 font-bold text-lime hover:underline">
+                  Voir {avail.isReady ? `les ${formatClubCount(clubCount)} clubs` : 'tous les clubs'} sur la carte <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+              )}
             </div>
           </div>
 
-          {available && (
-            <div className="container mx-auto space-y-5 px-4 pt-12">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-sans text-2xl font-black lg:text-3xl">Clubs de {sport.name}</h3>
-                <Link to={allClubsUrl} className="font-bold text-primary hover:underline">
-                  Voir les {avail.isReady ? formatClubCount(clubCount) : ''} clubs
-                </Link>
-              </div>
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-                <div className="flex flex-col gap-3">
-                  {isLoading &&
-                    Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-[76px] rounded-2xl" />)}
-                  {!isLoading &&
-                    result.clubs.map((club) => (
-                      <Link
-                        key={club.id}
-                        to={`/club/${club.id}`}
-                        className="flex items-center gap-4 rounded-2xl border border-border bg-card px-5 py-4 transition-colors hover:border-primary"
-                      >
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-muted text-primary">
-                          <MapPin className="h-5 w-5" />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate font-bold">{club.name}</span>
-                          <span className="block truncate text-sm font-light">
-                            {[club.city, club.departmentCode ? `(${club.departmentCode})` : null].filter(Boolean).join(' ') || 'Ville non précisée'}
-                          </span>
-                        </span>
-                        <ArrowRight className="h-4 w-4 shrink-0 text-primary" />
-                      </Link>
-                    ))}
-                  <Button variant="outline" className="self-start" asChild>
-                    <Link to={allClubsUrl}>Chercher près de chez moi</Link>
-                  </Button>
-                </div>
-                <FranceMap
-                  height="420px"
-                  selectedDiscipline={root.id}
-                  selectedSub={sport.parentId ? sport.id : 'all'}
-                  className="rounded-2xl"
-                />
-              </div>
-            </div>
-          )}
         </section>
 
         <Suspense fallback={null}>

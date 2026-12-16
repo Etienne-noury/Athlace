@@ -21,7 +21,7 @@ import '@/styles/sport-guide.css';
 export interface SportEquipment { provided: string[]; toBuy: string[] }
 
 /** Une façon de pratiquer (sous-discipline) affichée en bas de fiche. */
-export interface Practice { id: string; name: string; count: number; accroche?: string }
+export interface Practice { id: string; name: string; count: number; accroche?: string; href?: string; hasFiche?: boolean }
 
 const sentences = (t: string) => t.split(/(?<=[.!])\s+(?=[A-ZÀ-Ý])/).map((x) => x.trim()).filter(Boolean);
 const BUDGET_LABEL = ['', 'Accessible', 'Modéré', 'Élevé'];
@@ -230,11 +230,11 @@ function Practices({ n, practices, label, title, lead }: { n: number; practices:
         <Head n={n} label={label} title={title} lead={lead} />
         <div className="formats">
           {practices.map((p) => (
-            <Link key={p.id} to={`/sports/${p.id}/`} className="card">
+            <Link key={p.id} to={p.href ?? `/sports/${p.id}/`} className="card">
               <span className="pill">{p.count > 0 ? `${p.count} club${p.count > 1 ? 's' : ''}` : 'Bientôt sur Athlace'}</span>
               <b>{p.name}</b>
               {p.accroche && <span className="txt">{p.accroche}</span>}
-              <span className="go">Voir la fiche</span>
+              <span className="go">{p.hasFiche === false ? 'Voir les clubs sur la carte' : 'Voir la fiche'}</span>
             </Link>
           ))}
         </div>
@@ -259,17 +259,25 @@ const ARRIVAL_GAP = 20;
  * (classe .dim) jusqu'à ce que la personne fasse défiler elle-même. Décalage mesuré (en-tête + sommaire),
  * puis recalage une fois le défilement fini si une image chargée en route a décalé la page.
  */
-function SubNav({ items }: { items: [string, string][] }) {
+function SubNav({ items, clubsUrl }: { items: [string, string][]; clubsUrl?: string }) {
   const [active, setActive] = useState(items[0]?.[0]);
   const navRef = useRef<HTMLElement>(null);
   const jumping = useRef(false);
+  const cancelJump = useRef<(() => void) | null>(null);
   const ids = items.map(([id]) => id).join(',');
+  // L'estompage est posé sur des blocs partagés avec la page (dont #clubs) : on le retire toujours en partant.
+  const clearDim = () => document.querySelectorAll('.sf .dim').forEach((el) => el.classList.remove('dim'));
 
   useEffect(() => {
     const nav = navRef.current;
     const root = nav?.closest<HTMLElement>('.sf');
     if (!nav || !root) return;
-    const publish = () => root.style.setProperty('--sf-offset', `${stickyOffset(nav)}px`);
+    const publish = () => {
+      // Hauteur réelle de l'en-tête (bordure comprise) : le sommaire se colle juste dessous, quel que soit l'écran.
+      const header = document.querySelector<HTMLElement>('header.sticky');
+      if (header) root.style.setProperty('--sf-header', `${header.getBoundingClientRect().height}px`);
+      root.style.setProperty('--sf-offset', `${stickyOffset(nav)}px`);
+    };
     publish();
     const ro = new ResizeObserver(publish);
     ro.observe(nav);
@@ -293,18 +301,23 @@ function SubNav({ items }: { items: [string, string][] }) {
     const onScroll = () => {
       if (!jumping.current && els[0] && els[0].getBoundingClientRect().top > window.innerHeight * 0.45) setActive(els[0].id);
     };
-    // Défilement à la main : les parties estompées se rallument.
-    const undim = () => {
-      if (jumping.current) return;
-      navRef.current?.closest('.sf')?.querySelectorAll('.dim').forEach((el) => el.classList.remove('dim'));
+    // Geste de la personne (molette, pavé tactile, doigt, clavier, clic, barre de défilement) :
+    // les parties estompées se rallument et on arrête de recaler la page.
+    const manual = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+    const onManual = (e: Event) => {
+      if (e.type === 'pointerdown' && navRef.current?.contains(e.target as Node)) return;
+      cancelJump.current?.();
+      clearDim();
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    const manual = ['wheel', 'touchmove', 'keydown'] as const;
-    manual.forEach((t) => window.addEventListener(t, undim, { passive: true }));
+    const onAnyScroll = () => { onScroll(); if (!jumping.current) clearDim(); };
+    window.addEventListener('scroll', onAnyScroll, { passive: true });
+    manual.forEach((t) => window.addEventListener(t, onManual, { passive: true }));
     return () => {
       io.disconnect();
-      window.removeEventListener('scroll', onScroll);
-      manual.forEach((t) => window.removeEventListener(t, undim));
+      window.removeEventListener('scroll', onAnyScroll);
+      manual.forEach((t) => window.removeEventListener(t, onManual));
+      cancelJump.current?.();
+      clearDim();
     };
   }, [ids]);
 
@@ -320,21 +333,36 @@ function SubNav({ items }: { items: [string, string][] }) {
     if (!el || !root) return;
     const mark = el.querySelector<HTMLElement>('.kicker') ?? el;
     const target = () => Math.max(0, mark.getBoundingClientRect().top + window.scrollY - stickyOffset(navRef.current) - ARRIVAL_GAP);
+    cancelJump.current?.();
     jumping.current = true;
-    if (id !== 'clubs') setActive(id);
-    root.querySelectorAll<HTMLElement>('.sec, #clubs').forEach((s) => s.classList.toggle('dim', s !== el));
+    setActive(id);
+    root.querySelectorAll<HTMLElement>('.sec').forEach((s) => s.classList.toggle('dim', s !== el));
     const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: target(), behavior: smooth ? 'smooth' : 'auto' });
-    let done = false;
-    const settle = () => {
-      if (done) return;
-      done = true;
+    // Recalage : tant que la page bouge (images, polices, schémas chargés en route, autre écran ou zoom),
+    // on remet la partie à sa place, pendant 2 s après l'arrivée ou jusqu'au premier geste de la personne.
+    let arrived = false;
+    let stopTimer = 0;
+    const realign = () => { if (arrived && Math.abs(window.scrollY - target()) > 1) window.scrollTo({ top: target(), behavior: 'auto' }); };
+    const ro = new ResizeObserver(realign);
+    const stop = () => {
       window.removeEventListener('scrollend', settle);
-      if (Math.abs(window.scrollY - target()) > 1) window.scrollTo({ top: target(), behavior: 'auto' });
+      window.clearTimeout(fallback);
+      window.clearTimeout(stopTimer);
+      ro.disconnect();
+      cancelJump.current = null;
       window.setTimeout(() => { jumping.current = false; }, 120);
     };
+    const settle = () => {
+      if (arrived) return;
+      arrived = true;
+      realign();
+      ro.observe(root);
+      stopTimer = window.setTimeout(stop, 2000);
+    };
     window.addEventListener('scrollend', settle);
-    window.setTimeout(settle, smooth ? 1200 : 60); // navigateurs sans « scrollend »
+    const fallback = window.setTimeout(settle, smooth ? 1200 : 60); // navigateurs sans « scrollend »
+    cancelJump.current = stop;
   };
 
   return (
@@ -345,7 +373,7 @@ function SubNav({ items }: { items: [string, string][] }) {
             {i + 1} · {label}
           </a>
         ))}
-        <a href="#clubs" className="cta" onClick={go('clubs')}>Trouver un club</a>
+        {clubsUrl && <Link to={clubsUrl} className="cta">Trouver un club</Link>}
       </div>
     </nav>
   );
@@ -389,9 +417,9 @@ function KeyCards({ items }: { items: [string, string][] }) {
 }
 
 export function SportGuideSection({
-  id, name, guide, equipment, practices = [],
+  id, name, guide, equipment, practices = [], clubsUrl,
 }: {
-  id: string; name: string; guide: SportGuide; equipment?: SportEquipment; practices?: Practice[];
+  id: string; name: string; guide: SportGuide; equipment?: SportEquipment; practices?: Practice[]; clubsUrl?: string;
 }) {
   const r = guide.repere;
   const ids = [id];
@@ -407,7 +435,7 @@ export function SportGuideSection({
   ];
   return (
     <>
-      <SubNav items={nav} />
+      <SubNav items={nav} clubsUrl={clubsUrl} />
 
       <section className="sec" id="sf-principe">
         <div className="container mx-auto px-4 split top">
@@ -447,10 +475,10 @@ export function SportGuideSection({
 }
 
 export function DisciplineGuideSection({
-  id, parentId, name, parentName, guide, parentGuide, fiche, equipment,
+  id, parentId, name, parentName, guide, parentGuide, fiche, equipment, clubsUrl,
 }: {
   id: string; parentId: string; name: string; parentName: string; guide: DisciplineGuide; parentGuide?: SportGuide;
-  fiche?: DisciplineFiche; equipment?: SportEquipment;
+  fiche?: DisciplineFiche; equipment?: SportEquipment; clubsUrl?: string;
 }) {
   // Photos : en-tête = photo propre (dans la page) ; Matériel et Pour qui reprennent celles du sport parent.
   const ids = [id, parentId];
@@ -466,7 +494,7 @@ export function DisciplineGuideSection({
   let n = 3;
   return (
     <>
-      <SubNav items={nav} />
+      <SubNav items={nav} clubsUrl={clubsUrl} />
 
       <section className="sec" id="sf-principe">
         <div className="container mx-auto px-4 split top">
