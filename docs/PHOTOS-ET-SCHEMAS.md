@@ -78,6 +78,8 @@ Sur GitHub, ouvre `src/data/sport-schemas.ts`, clique sur le crayon (**Edit this
 
 - Le schéma affiché par un sport est indiqué par le champ `"schema"` de ce sport dans `src/data/sport-guides.ts` (ex. `"schema": "judo-jujitsu"`). Mets `null` pour ne pas afficher de schéma.
 - Pour un nouveau schéma : dépose `src/assets/sport-schemas/<nouvelle-clé>.svg`, ajoute son titre et sa légende dans `src/data/sport-schemas.ts`, puis mets `"schema": "<nouvelle-clé>"` sur le sport.
+- Les sous-disciplines ont leur propre schéma, nommé comme elles (ex. `rugby--competition-a-7.svg`).
+- Les schémas sont lus par `src/components/sports/sport-schema-media.ts`, chargé seulement avec la fiche : ils n'alourdissent pas les autres pages.
 
 ## 3. Plus tard : dépôt depuis l'interface Athlace
 

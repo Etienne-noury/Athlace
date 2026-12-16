@@ -6,7 +6,8 @@ import type { DisciplineFiche } from '@/data/discipline-fiches';
 import { PHOTO_CREDITS } from '@/data/photo-credits';
 import { usePublishedFederations } from '@/hooks/usePublishedFederations';
 import { getProgression } from '@/data/sport-progression';
-import { getSportPhoto, getSportSchema, PHOTO_SLOT_SUBJECT, type PhotoSlot } from './sport-media';
+import { getSportPhoto, PHOTO_SLOT_SUBJECT, type PhotoSlot } from './sport-media';
+import { getSportSchema } from './sport-schema-media';
 import '@/styles/sport-guide.css';
 
 /**

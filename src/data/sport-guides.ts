@@ -6481,7 +6481,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Spectacle",
       "Enfants"
     ],
-    "schema": null
+    "schema": "danse--modern-jazz"
   },
   "danse--jazz": {
     "accroche": "Rythme, swing et énergie : la danse jazz est née de la culture afro-américaine.",
@@ -6500,7 +6500,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Spectacle"
     ],
-    "schema": null
+    "schema": "danse--jazz"
   },
   "danse--danses-hip-hop": {
     "accroche": "Popping, locking, house, new style : les danses nées dans la rue, entre freestyle et chorégraphie.",
@@ -6520,7 +6520,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Spectacle"
     ],
-    "schema": null
+    "schema": "danse--danses-hip-hop"
   },
   "danse--ateliers-de-creation": {
     "accroche": "Créer ses propres chorégraphies, en groupe, guidé par un professeur.",
@@ -6539,7 +6539,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Spectacle"
     ],
-    "schema": null
+    "schema": "danse--ateliers-de-creation"
   },
   "danse--contemporain": {
     "accroche": "Une danse libre et inventive, qui explore le poids, le sol et l'émotion.",
@@ -6558,7 +6558,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Spectacle"
     ],
-    "schema": null
+    "schema": "danse--contemporain"
   },
   "danse--danses-latines": {
     "accroche": "Samba, cha-cha, rumba, paso doble et jive : les danses latines de compétition.",
@@ -6577,7 +6577,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--danses-latines"
   },
   "danse--classique": {
     "accroche": "La base de toutes les danses : placement, souplesse, rigueur et élégance.",
@@ -6597,7 +6597,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Spectacle",
       "Enfants"
     ],
-    "schema": null
+    "schema": "danse--classique"
   },
   "danse--danses-standards": {
     "accroche": "Valse, tango, quickstep, slow fox : l'élégance des danses de salon en couple fermé.",
@@ -6616,7 +6616,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--danses-standards"
   },
   "danse--danses-de-salon": {
     "accroche": "Les danses de couple pour les soirées et les bals : valse, tango, paso, cha-cha…",
@@ -6634,7 +6634,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--danses-de-salon"
   },
   "danse--salsa": {
     "accroche": "La danse de couple cubaine et portoricaine, festive et rythmée.",
@@ -6652,7 +6652,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--salsa"
   },
   "danse--bachata": {
     "accroche": "Une danse de couple venue de République dominicaine, douce et sensuelle.",
@@ -6670,7 +6670,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--bachata"
   },
   "danse--rock-n-roll": {
     "accroche": "Une danse de couple énergique sur des musiques rock.",
@@ -6688,7 +6688,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--rock-n-roll"
   },
   "danse--country-line": {
     "accroche": "Danser en ligne, sans partenaire, sur des musiques country et pop.",
@@ -6707,7 +6707,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Santé"
     ],
-    "schema": null
+    "schema": "danse--country-line"
   },
   "danse--danses-ethniques": {
     "accroche": "Danses africaines, orientales, indiennes, polynésiennes : un voyage autour du monde en musique.",
@@ -6726,7 +6726,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Découverte"
     ],
-    "schema": null
+    "schema": "danse--danses-ethniques"
   },
   "danse--zumba": {
     "accroche": "Un cours de fitness dansé sur des rythmes latinos : on se dépense sans s'en rendre compte.",
@@ -6745,7 +6745,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Santé",
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--zumba"
   },
   "danse--rock-saute": {
     "accroche": "Un rock rapide avec de petits sauts : très dynamique et joyeux.",
@@ -6764,7 +6764,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Compétition"
     ],
-    "schema": null
+    "schema": "danse--rock-saute"
   },
   "danse--barre-au-sol-classique": {
     "accroche": "Les exercices de la danse classique, faits au sol, pour la souplesse et le placement.",
@@ -6783,7 +6783,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Santé",
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--barre-au-sol-classique"
   },
   "danse--barre-au-sol-contemporaine": {
     "accroche": "Un travail au sol inspiré de la danse contemporaine, pour la souplesse et la conscience du corps.",
@@ -6802,7 +6802,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Santé",
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--barre-au-sol-contemporaine"
   },
   "danse--west-coast-swing": {
     "accroche": "Une danse de couple swing, fluide, élastique et improvisée.",
@@ -6821,7 +6821,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Compétition"
     ],
-    "schema": null
+    "schema": "danse--west-coast-swing"
   },
   "danse--pole-dance": {
     "accroche": "Des figures acrobatiques autour d'une barre verticale, entre force et grâce.",
@@ -6840,7 +6840,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Santé"
     ],
-    "schema": null
+    "schema": "danse--pole-dance"
   },
   "danse--breaking": {
     "accroche": "La danse acrobatique au sol née dans le hip-hop, discipline olympique à Paris 2024.",
@@ -6859,7 +6859,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--breaking"
   },
   "danse--kizomba": {
     "accroche": "Une danse de couple angolaise, lente et très connectée.",
@@ -6877,7 +6877,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--kizomba"
   },
   "danse--cabaret": {
     "accroche": "La danse de spectacle avec costumes, plumes et mises en scène.",
@@ -6896,7 +6896,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Spectacle",
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--cabaret"
   },
   "danse--boogie-woogie": {
     "accroche": "Une danse swing rapide et joyeuse, en couple.",
@@ -6915,7 +6915,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Compétition"
     ],
-    "schema": null
+    "schema": "danse--boogie-woogie"
   },
   "danse--lindy-hop": {
     "accroche": "La danse swing des années 30, festive et parfois acrobatique.",
@@ -6933,7 +6933,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--lindy-hop"
   },
   "danse--disco": {
     "accroche": "La danse des années 70 : fun, rythmée et pleine de bonne humeur.",
@@ -6951,7 +6951,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--disco"
   },
   "danse--comedie-musicale": {
     "accroche": "Danser, chanter et jouer : tout ce qu'il faut pour monter sur scène.",
@@ -6970,7 +6970,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Spectacle",
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--comedie-musicale"
   },
   "danse--danses-aeriennes": {
     "accroche": "Danser en l'air, suspendu à un tissu, un cerceau ou un trapèze.",
@@ -6989,7 +6989,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Spectacle"
     ],
-    "schema": null
+    "schema": "danse--danses-aeriennes"
   },
   "danse--pole-sport": {
     "accroche": "La version sportive de la pole dance, avec figures notées en compétition.",
@@ -7007,7 +7007,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Compétition"
     ],
-    "schema": null
+    "schema": "danse--pole-sport"
   },
   "danse--tango-argentin": {
     "accroche": "Une danse de couple improvisée et intense, venue de Buenos Aires.",
@@ -7025,7 +7025,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--tango-argentin"
   },
   "danse--danses-latino-caraibes": {
     "accroche": "Salsa, bachata, merengue : les danses festives des Caraïbes.",
@@ -7043,7 +7043,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--danses-latino-caraibes"
   },
   "danse--claquettes": {
     "accroche": "Danser en créant le rythme avec ses pieds, comme un musicien.",
@@ -7062,7 +7062,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Spectacle"
     ],
-    "schema": null
+    "schema": "danse--claquettes"
   },
   "danse--afro-jazz": {
     "accroche": "Un mélange de danses africaines et de jazz, énergique et terrien.",
@@ -7080,7 +7080,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Loisir"
     ],
-    "schema": null
+    "schema": "danse--afro-jazz"
   },
   "danse--rock-acrobatique": {
     "accroche": "Le rock avec portés et acrobaties, très spectaculaire.",
@@ -7099,7 +7099,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Spectacle"
     ],
-    "schema": null
+    "schema": "danse--rock-acrobatique"
   },
   "danse--flamenco": {
     "accroche": "La danse andalouse rythmée par les pieds, les mains et la guitare.",
@@ -7118,7 +7118,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Spectacle"
     ],
-    "schema": null
+    "schema": "danse--flamenco"
   },
   "danse--danses-traditionnelles": {
     "accroche": "Les danses folkloriques des régions françaises et d'ailleurs.",
@@ -7137,7 +7137,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Patrimoine"
     ],
-    "schema": null
+    "schema": "danse--danses-traditionnelles"
   },
   "danse--danse-historique": {
     "accroche": "Les danses des siècles passés (Renaissance, baroque…), en costumes.",
@@ -7156,7 +7156,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Patrimoine"
     ],
-    "schema": null
+    "schema": "danse--danse-historique"
   },
   "parachutisme--parachutisme": {
     "accroche": "Sauter d'un avion, voler en chute libre, puis piloter sa voile jusqu'au sol.",

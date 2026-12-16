@@ -539,4 +539,152 @@ export const SPORT_SCHEMA_TEXTS: Record<string, SportSchemaText> = {
     cap: "Une séance de ski santé",
     legend: ["Piste facile ou piste de ski de fond", "Éducateur formé au sport santé", "Pauses régulières", "Chacun à son rythme"],
   },
+  "danse--classique": {
+    cap: "À la barre et au milieu",
+    legend: ["La barre : on y commence chaque cours", "Retiré : le pied monte le long de la jambe d'appui", "Arabesque : une jambe tendue vers l'arrière", "Pointes : elles viennent après plusieurs années"],
+  },
+  "danse--modern-jazz": {
+    cap: "Jeté, tour et isolation en modern jazz",
+    legend: ["Grand jeté traversé en diagonale", "Tour : on garde un point fixe avec le regard", "Isolation : une partie du corps bouge seule", "Chorégraphie travaillée face au miroir"],
+  },
+  "danse--jazz": {
+    cap: "Les isolations en danse jazz",
+    legend: ["Isolation de la tête", "Isolation des épaules", "Isolation du bassin", "Accent sur le temps fort de la musique"],
+  },
+  "danse--danses-hip-hop": {
+    cap: "Freestyle et battle",
+    legend: ["Groove : le corps rebondit sur la musique", "Cercle de freestyle : chacun entre à son tour", "Danseur au centre du cercle", "Battle : deux danseurs face à face, des juges notent"],
+  },
+  "danse--breaking": {
+    cap: "Les quatre familles du breaking",
+    legend: ["Toprock : les pas debout", "Footwork : jeu de jambes au sol", "Freeze : on se fige en équilibre", "Power move : rotation acrobatique"],
+  },
+  "danse--contemporain": {
+    cap: "Sol, contraction et porté en danse contemporaine",
+    legend: ["Travail au sol : glisser, rouler, se relever", "Contraction : le dos s'arrondit sur l'expiration", "Jeu de poids entre deux danseurs", "Improvisation dans l'espace"],
+  },
+  "danse--ateliers-de-creation": {
+    cap: "Un atelier de création",
+    legend: ["Un thème de départ : une image, un mot, une musique", "Chacun cherche ses propres mouvements", "On compose ensemble : relations et trajectoires", "Présentation de la pièce au public"],
+  },
+  "danse--danses-standards": {
+    cap: "La tenue fermée des danses standards",
+    legend: ["Tenue fermée : les partenaires restent en contact", "Bras tenus hauts, lignes allongées", "Le couple tourne autour de la piste, dans le sens inverse des aiguilles d'une montre", "Pieds qui glissent au sol"],
+  },
+  "danse--danses-latines": {
+    cap: "La position ouverte en danses latines",
+    legend: ["Position ouverte : une seule main tenue", "Bras libre qui prolonge la ligne du corps", "Jambe tendue et action des hanches", "Cinq danses : samba, cha-cha-cha, rumba, paso doble, jive"],
+  },
+  "danse--danses-de-salon": {
+    cap: "Un bal de danses de salon",
+    legend: ["Le guide propose les pas", "Le partenaire suit le guidage", "Plusieurs danses dans la même soirée : valse, tango, paso, rock…", "Les couples partagent la piste du bal"],
+  },
+  "danse--salsa": {
+    cap: "Un tour sous le bras en salsa",
+    legend: ["Le guide lève la main pour lancer le tour", "Le partenaire tourne sous le bras", "Pas de base sur huit temps de musique", "Changement de partenaire pendant le cours"],
+  },
+  "danse--bachata": {
+    cap: "Le pas de base de la bachata",
+    legend: ["Tenue fermée, proche", "Pas de côté sur quatre temps", "Petit appui (tap) sur le quatrième temps", "Mouvement de hanches"],
+  },
+  "danse--kizomba": {
+    cap: "La tenue serrée de la kizomba",
+    legend: ["Couple serré, buste contre buste", "Le guidage passe par le buste", "Marches lentes, très au sol", "Musique lente venue d'Angola"],
+  },
+  "danse--danses-latino-caraibes": {
+    cap: "Plusieurs danses latino-caraïbes",
+    legend: ["Salsa", "Bachata", "Merengue", "On pratique en soirée latine"],
+  },
+  "danse--rock-n-roll": {
+    cap: "Une passe en rock",
+    legend: ["Le guide indique la passe avec la main", "Le partenaire passe et tourne", "Pas de base à 4 ou 6 temps", "Soirée dansante"],
+  },
+  "danse--rock-saute": {
+    cap: "Le rebond du rock sauté",
+    legend: ["Pas rebondis sur des musiques rapides", "Passes et figures en couple", "Jeu de jambes vif", "Le rebond se garde du début à la fin"],
+  },
+  "danse--boogie-woogie": {
+    cap: "Kicks et passes en boogie-woogie",
+    legend: ["Jeux de jambes : kicks et swivels", "Passes et tours guidés", "Improvisation : pas de chorégraphie imposée", "Musique rock'n'roll et boogie rapide"],
+  },
+  "danse--lindy-hop": {
+    cap: "Le swing out et le charleston",
+    legend: ["Swing out : le couple s'ouvre bras tendus", "Le guide pivote et ramène son partenaire", "Charleston : coups de pied en avant et en arrière", "Musique : jazz swing"],
+  },
+  "danse--west-coast-swing": {
+    cap: "Le slot du West Coast Swing",
+    legend: ["Le slot : la ligne sur laquelle on danse", "Le partenaire suiveur va et vient le long du slot", "Le guide reste près du centre et propose", "Improvisation sur la musique"],
+  },
+  "danse--tango-argentin": {
+    cap: "L'abrazo et l'ocho du tango argentin",
+    legend: ["L'abrazo : le couple enlacé", "Ocho : le partenaire dessine un huit avec les pieds", "Marche guidée, sans chorégraphie fixe", "Milonga : le bal de tango"],
+  },
+  "danse--country-line": {
+    cap: "Une ligne de country",
+    legend: ["Danseurs alignés, sans partenaire", "Tous font la même chorégraphie", "Pas typiques : talon devant, vine, shuffle…", "Quart de tour : on change de mur"],
+  },
+  "danse--danses-ethniques": {
+    cap: "Danse et percussions",
+    legend: ["Pas et rythmes propres à chaque culture", "Percussions, souvent jouées en direct", "Costumes traditionnels pour le spectacle", "On apprend aussi l'histoire des danses"],
+  },
+  "danse--zumba": {
+    cap: "Un cours de Zumba",
+    legend: ["Le professeur, face au groupe", "On suit ses mouvements en miroir", "Chorégraphies simples, répétées", "Rythmes latins et internationaux"],
+  },
+  "danse--barre-au-sol-classique": {
+    cap: "Exercices de barre au sol",
+    legend: ["Allongé sur le dos : le sol aligne le corps", "Développé : la jambe se déplie vers le plafond", "Pied pointé, travail du cou-de-pied", "Assis : étirements en flexion avant"],
+  },
+  "danse--barre-au-sol-contemporaine": {
+    cap: "Enroulements et torsions au sol",
+    legend: ["Enroulement de la colonne, vertèbre par vertèbre", "Torsion du buste, genoux d'un côté", "Respiration lente et relâchement", "Tapis de sol"],
+  },
+  "danse--pole-dance": {
+    cap: "Un spin et une figure inversée",
+    legend: ["Barre verticale, fixée du sol au plafond", "Spin : rotation autour de la barre", "Figure inversée, tête en bas", "Tapis de réception"],
+  },
+  "danse--pole-sport": {
+    cap: "Figures de force et de souplesse en pole sport",
+    legend: ["Figure de force : le corps tenu à l'horizontale", "Figure de souplesse", "Juges : difficulté et exécution", "Enchaînement présenté en musique"],
+  },
+  "danse--danses-aeriennes": {
+    cap: "Tissu et cerceau aériens",
+    legend: ["Tissu aérien suspendu au plafond", "Clé de pied : le tissu enroulé tient le corps", "Cerceau aérien", "Tapis de réception"],
+  },
+  "danse--cabaret": {
+    cap: "Une ligne de revue",
+    legend: ["Ligne de danseurs, comme dans une revue", "Grand battement : la jambe monte haut", "Accessoires : chapeaux, plumes, cannes", "Sourire et présence face au public"],
+  },
+  "danse--disco": {
+    cap: "La pose disco",
+    legend: ["La pose typique : un bras pointé vers le ciel", "Main sur la hanche", "Pas et déplacements en rythme", "Boule à facettes des soirées des années 1970"],
+  },
+  "danse--comedie-musicale": {
+    cap: "Chanter, jouer et danser",
+    legend: ["On chante en dansant", "Jeu d'acteur : on interprète un personnage", "Chorégraphie de troupe", "Spectacle en fin d'année"],
+  },
+  "danse--claquettes": {
+    cap: "Les plaques des claquettes",
+    legend: ["Plaque métallique sous la pointe", "Plaque sous le talon", "Frappe : le pied produit un son", "Le rythme se joue comme un instrument"],
+  },
+  "danse--afro-jazz": {
+    cap: "L'ancrage au sol en afro-jazz",
+    legend: ["Ancrage au sol : genoux fléchis, buste penché", "Polyrythmie : bras et jambes sur des rythmes différents", "Percussions", "Chorégraphie collective"],
+  },
+  "danse--rock-acrobatique": {
+    cap: "Un porté en rock acrobatique",
+    legend: ["Le porteur lance et rattrape", "Le partenaire passe dans les airs", "Pas de rock rapides entre les acrobaties", "Juges : danse et acrobaties"],
+  },
+  "danse--flamenco": {
+    cap: "Braceo, zapateado et palmas",
+    legend: ["Braceo : bras arrondis au-dessus de la tête", "Zapateado : frappes du talon et de la pointe", "Palmas : on frappe des mains pour marquer le rythme", "Chaussures à clous"],
+  },
+  "danse--danses-traditionnelles": {
+    cap: "Une chaîne au bal folk",
+    legend: ["Danse en chaîne : on se tient par la main", "Pas simples, répétés", "Musiciens qui jouent en direct", "Bal folk : tout le monde danse"],
+  },
+  "danse--danse-historique": {
+    cap: "La révérence en danse historique",
+    legend: ["Révérence pour saluer son partenaire", "Maintien droit et gestes mesurés", "Costumes d'époque", "Danses étudiées dans des traités anciens"],
+  },
 };

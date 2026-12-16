@@ -24,6 +24,1821 @@ export interface DisciplineFiche {
 }
 
 export const DISCIPLINE_FICHES: Record<string, DisciplineFiche> = {
+  "danse--modern-jazz": {
+    "jeu": [
+      "Échauffement, puis exercices techniques au milieu de la salle.",
+      "Diagonales : on traverse la salle en sauts, tours et pas chassés.",
+      "Isolations : on bouge une partie du corps sans les autres.",
+      "On apprend une chorégraphie, morceau par morceau.",
+      "Le travail aboutit souvent au gala de fin d'année."
+    ],
+    "toBuy": [
+      "Tenue souple (justaucorps ou t-shirt et legging)",
+      "Chaussures de jazz ou pieds nus selon le cours"
+    ],
+    "provided": [
+      "Salle avec miroirs et parquet",
+      "Sono"
+    ],
+    "bienfaits": [
+      "Souplesse",
+      "Coordination",
+      "Musicalité",
+      "Confiance en soi"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club. Une tenue souple et des chaussures adaptées suffisent pour commencer."
+    },
+    "niveaux": [
+      "Enfants, ados et adultes.",
+      "Cours par âge et par niveau.",
+      "Débutants bienvenus."
+    ],
+    "progression": {
+      "marches": [
+        "Spectacle ou gala de fin d'année.",
+        "Rencontres chorégraphiques de la FFDanse, pour présenter sa pièce."
+      ],
+      "aCote": [
+        "Concours et festivals de danse amateur."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère de la Culture : la danse",
+        "url": "https://www.culture.gouv.fr/thematiques/danse"
+      }
+    ]
+  },
+  "danse--jazz": {
+    "jeu": [
+      "On joue avec le rythme : accents, syncopes et contretemps.",
+      "Isolations des épaules, du bassin, de la tête.",
+      "Sauts, tours et déplacements dynamiques.",
+      "On travaille l'expression et la présence.",
+      "Les chorégraphies sont présentées en spectacle."
+    ],
+    "toBuy": [
+      "Tenue souple",
+      "Chaussures de jazz"
+    ],
+    "provided": [
+      "Salle avec miroirs",
+      "Sono"
+    ],
+    "bienfaits": [
+      "Énergie et cardio",
+      "Coordination",
+      "Musicalité",
+      "Expression"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club. Une tenue souple et des chaussures adaptées suffisent pour commencer."
+    },
+    "niveaux": [
+      "Enfants, ados et adultes.",
+      "Cours par niveau.",
+      "Débutants bienvenus."
+    ],
+    "progression": {
+      "marches": [
+        "Spectacle ou gala de fin d'année.",
+        "Rencontres chorégraphiques de la FFDanse, pour présenter sa pièce."
+      ],
+      "aCote": [
+        "Concours et festivals de danse amateur."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère de la Culture : la danse",
+        "url": "https://www.culture.gouv.fr/thematiques/danse"
+      }
+    ]
+  },
+  "danse--danses-hip-hop": {
+    "jeu": [
+      "On apprend les pas de base de chaque style debout : hip-hop, popping, locking, house…",
+      "On travaille le groove : le rebond du corps sur la musique.",
+      "En freestyle, chacun improvise à son tour dans le cercle.",
+      "En battle, deux danseurs ou deux équipes s'affrontent devant des juges.",
+      "En groupe, on monte des chorégraphies pour la scène."
+    ],
+    "toBuy": [
+      "Baskets propres",
+      "Tenue ample et confortable"
+    ],
+    "provided": [
+      "Salle et sono"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Coordination",
+      "Créativité",
+      "Confiance en soi"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club. Une tenue souple et des chaussures adaptées suffisent pour commencer."
+    },
+    "niveaux": [
+      "Enfants, ados et adultes.",
+      "Cours par niveau.",
+      "Freestyle, battle ou chorégraphie selon ses envies."
+    ],
+    "progression": {
+      "marches": [
+        "Battles et jams entre danseurs.",
+        "Compétitions régionales.",
+        "Championnat de France de hip-hop."
+      ],
+      "aCote": [
+        "Spectacles et showcases de groupe."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--ateliers-de-creation": {
+    "jeu": [
+      "On part d'un thème, d'une musique ou d'une image.",
+      "Improvisations guidées pour trouver ses propres mouvements.",
+      "On compose à plusieurs : on garde, on répète, on assemble.",
+      "On travaille l'espace, le temps et les relations entre danseurs.",
+      "La pièce est présentée lors d'un spectacle."
+    ],
+    "toBuy": [
+      "Tenue souple"
+    ],
+    "provided": [
+      "Salle",
+      "Sono"
+    ],
+    "bienfaits": [
+      "Créativité",
+      "Écoute des autres",
+      "Confiance en soi",
+      "Expression"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club. Une tenue souple et des chaussures adaptées suffisent pour commencer."
+    },
+    "niveaux": [
+      "Ados et adultes, parfois enfants.",
+      "Pas besoin de technique avancée.",
+      "Pratique en petit groupe."
+    ],
+    "progression": {
+      "marches": [
+        "Spectacle ou gala de fin d'année.",
+        "Rencontres chorégraphiques de la FFDanse, pour présenter sa pièce."
+      ],
+      "aCote": [
+        "Concours et festivals de danse amateur."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère de la Culture : la danse",
+        "url": "https://www.culture.gouv.fr/thematiques/danse"
+      }
+    ]
+  },
+  "danse--contemporain": {
+    "jeu": [
+      "On joue avec le poids du corps, le sol et la respiration.",
+      "Travail au sol : glisser, rouler, chuter et se relever.",
+      "Improvisation pour explorer ses mouvements.",
+      "Composition : on construit une pièce à partir d'une idée ou d'une émotion.",
+      "Chorégraphies présentées en spectacle."
+    ],
+    "toBuy": [
+      "Tenue souple",
+      "Pieds nus le plus souvent"
+    ],
+    "provided": [
+      "Salle avec parquet ou tapis de danse"
+    ],
+    "bienfaits": [
+      "Souplesse",
+      "Conscience du corps",
+      "Créativité",
+      "Expression"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club. Une tenue souple et des chaussures adaptées suffisent pour commencer."
+    },
+    "niveaux": [
+      "Enfants, ados et adultes.",
+      "Cours par niveau.",
+      "Débutants bienvenus."
+    ],
+    "progression": {
+      "marches": [
+        "Spectacle ou gala de fin d'année.",
+        "Rencontres chorégraphiques de la FFDanse, pour présenter sa pièce."
+      ],
+      "aCote": [
+        "Concours et festivals de danse amateur."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère de la Culture : la danse",
+        "url": "https://www.culture.gouv.fr/thematiques/danse"
+      }
+    ]
+  },
+  "danse--danses-latines": {
+    "jeu": [
+      "Cinq danses : samba, cha-cha-cha, rumba, paso doble et jive.",
+      "On apprend les pas de base de chacune, puis les figures.",
+      "Le couple travaille le guidage, l'équilibre et l'action des hanches.",
+      "En compétition, des juges notent technique, musicalité et présentation.",
+      "Les couples concourent par niveau et par âge."
+    ],
+    "toBuy": [
+      "Chaussures de danse latine",
+      "Tenue de cours souple"
+    ],
+    "provided": [
+      "Salle avec parquet",
+      "Sono"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Gainage et posture",
+      "Musicalité",
+      "Complicité à deux"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation. En compétition, chaussures et tenues de concours s'ajoutent au budget."
+    },
+    "niveaux": [
+      "Enfants, ados, adultes et seniors.",
+      "Loisir ou compétition, par classes de niveau.",
+      "Se danse à deux."
+    ],
+    "progression": {
+      "marches": [
+        "Compétitions régionales, par niveau et par âge.",
+        "Championnats de France.",
+        "Compétitions internationales : opens, championnats d'Europe et du monde."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "World DanceSport Federation (WDSF)",
+        "url": "https://www.worlddancesport.org"
+      }
+    ]
+  },
+  "danse--classique": {
+    "jeu": [
+      "On commence à la barre : pliés, tendus, ronds de jambe.",
+      "Puis au milieu de la salle : adages, tours et sauts.",
+      "On travaille les positions des pieds et des bras, très codifiées.",
+      "Les pointes viennent plus tard, quand le corps est prêt.",
+      "Les élèves présentent des variations en spectacle."
+    ],
+    "toBuy": [
+      "Chaussons de danse",
+      "Justaucorps et collant",
+      "Pointes, plus tard"
+    ],
+    "provided": [
+      "Salle avec barres, miroirs et parquet"
+    ],
+    "bienfaits": [
+      "Posture et gainage",
+      "Souplesse",
+      "Rigueur",
+      "Grâce du mouvement"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation, chaussons et tenue. Pointes et costumes de gala s'ajoutent ensuite."
+    },
+    "niveaux": [
+      "Enfants dès 4 ans en éveil, puis initiation vers 6 ou 7 ans.",
+      "Cours par âge et par niveau, aussi pour adultes.",
+      "Pointes seulement après plusieurs années, sur avis du professeur."
+    ],
+    "progression": {
+      "marches": [
+        "Spectacle ou gala de fin d'année.",
+        "Rencontres chorégraphiques de la FFDanse, pour présenter sa pièce."
+      ],
+      "aCote": [
+        "Concours et festivals de danse amateur."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère de la Culture : la danse",
+        "url": "https://www.culture.gouv.fr/thematiques/danse"
+      }
+    ]
+  },
+  "danse--danses-standards": {
+    "jeu": [
+      "Cinq danses : valse anglaise, tango, valse viennoise, slow fox et quickstep.",
+      "Le couple danse en position fermée : les partenaires restent en contact.",
+      "Il se déplace autour de la piste, dans le sens inverse des aiguilles d'une montre.",
+      "On travaille la posture, le guidage et la fluidité.",
+      "En compétition, les couples concourent par niveau et par âge."
+    ],
+    "toBuy": [
+      "Chaussures de danse standard",
+      "Tenue de cours"
+    ],
+    "provided": [
+      "Salle avec parquet",
+      "Sono"
+    ],
+    "bienfaits": [
+      "Posture",
+      "Endurance",
+      "Musicalité",
+      "Complicité à deux"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation. En compétition, chaussures et tenues de concours s'ajoutent."
+    },
+    "niveaux": [
+      "Ados, adultes et seniors, aussi les enfants.",
+      "Loisir ou compétition, par classes de niveau.",
+      "Se danse à deux."
+    ],
+    "progression": {
+      "marches": [
+        "Compétitions régionales, par niveau et par âge.",
+        "Championnats de France.",
+        "Compétitions internationales : opens, championnats d'Europe et du monde."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "World DanceSport Federation (WDSF)",
+        "url": "https://www.worlddancesport.org"
+      }
+    ]
+  },
+  "danse--danses-de-salon": {
+    "jeu": [
+      "On apprend les pas de base de plusieurs danses de couple : valse, tango, paso, cha-cha, rock…",
+      "Le guide propose, le partenaire suit.",
+      "On apprend à adapter sa danse à la musique entendue.",
+      "Les soirées du club permettent de pratiquer.",
+      "Objectif : danser à l'aise en bal ou en soirée."
+    ],
+    "toBuy": [
+      "Chaussures à semelle lisse"
+    ],
+    "provided": [
+      "Salle et sono",
+      "Soirées dansantes du club"
+    ],
+    "bienfaits": [
+      "Mémoire",
+      "Coordination",
+      "Lien social",
+      "Plaisir à deux"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, souvent à deux. Des chaussures de danse sont un plus, pas une obligation au début."
+    },
+    "niveaux": [
+      "Adultes et seniors surtout.",
+      "Débutants bienvenus, seul ou en couple.",
+      "Cours par niveau."
+    ],
+    "progression": {
+      "marches": [],
+      "libre": true,
+      "aCote": [
+        "Soirées, bals et thés dansants : on progresse en dansant."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--salsa": {
+    "jeu": [
+      "Pas de base sur huit temps de musique.",
+      "On ajoute tours, passes et enchaînements guidés.",
+      "Le guide propose les figures, le partenaire les suit.",
+      "On change souvent de partenaire en cours.",
+      "On pratique en soirée salsa."
+    ],
+    "toBuy": [
+      "Chaussures à semelle lisse"
+    ],
+    "provided": [
+      "Salle et sono"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Coordination",
+      "Musicalité",
+      "Lien social"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, souvent à deux. Des chaussures de danse sont un plus, pas une obligation au début."
+    },
+    "niveaux": [
+      "Ados et adultes.",
+      "Débutants bienvenus, seul ou en couple.",
+      "Styles cubain (en cercle) ou portoricain (en ligne)."
+    ],
+    "progression": {
+      "marches": [],
+      "libre": true,
+      "aCote": [
+        "Soirées, festivals et congrès de salsa."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--bachata": {
+    "jeu": [
+      "Pas de base sur quatre temps, avec un accent sur le quatrième.",
+      "Mouvements de hanches et connexion entre partenaires.",
+      "Tours et figures guidés.",
+      "Styles traditionnel (dominicain) ou moderne (sensual).",
+      "On pratique en soirée."
+    ],
+    "toBuy": [
+      "Chaussures à semelle lisse"
+    ],
+    "provided": [
+      "Salle et sono"
+    ],
+    "bienfaits": [
+      "Coordination",
+      "Musicalité",
+      "Écoute de l'autre",
+      "Lien social"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, souvent à deux. Des chaussures de danse sont un plus, pas une obligation au début."
+    },
+    "niveaux": [
+      "Ados et adultes.",
+      "Débutants bienvenus.",
+      "Se danse à deux, on tourne entre partenaires."
+    ],
+    "progression": {
+      "marches": [],
+      "libre": true,
+      "aCote": [
+        "Soirées et festivals de danses latines."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--rock-n-roll": {
+    "jeu": [
+      "Pas de base à 4 ou 6 temps.",
+      "Passes, tours et changements de place guidés.",
+      "Le guide indique la figure par la main.",
+      "En compétition, des figures rapides et un jeu de jambes travaillé.",
+      "On pratique en soirée."
+    ],
+    "toBuy": [
+      "Chaussures à semelle lisse"
+    ],
+    "provided": [
+      "Salle et sono"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Réflexes",
+      "Complicité à deux",
+      "Bonne humeur"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, souvent à deux. Des chaussures de danse sont un plus, pas une obligation au début."
+    },
+    "niveaux": [
+      "Enfants, ados, adultes.",
+      "Loisir ou compétition, par niveau.",
+      "Débutants bienvenus."
+    ],
+    "progression": {
+      "marches": [
+        "Compétitions régionales.",
+        "Coupe de France, par niveau.",
+        "Championnat de France de rock et disciplines associées.",
+        "Championnats d'Europe et du monde."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--country-line": {
+    "jeu": [
+      "Les danseurs sont alignés et font la même chorégraphie.",
+      "Pas besoin de partenaire : chacun danse à sa place.",
+      "Pas de base : vine, shuffle, kick ball change…",
+      "La chorégraphie se répète en changeant de mur, quart de tour par quart de tour.",
+      "Il existe aussi des danses en couple, les partner dances."
+    ],
+    "toBuy": [
+      "Bottes ou chaussures à semelle lisse"
+    ],
+    "provided": [
+      "Salle et sono"
+    ],
+    "bienfaits": [
+      "Mémoire",
+      "Coordination",
+      "Cardio doux",
+      "Convivialité"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club. Une tenue souple et des chaussures adaptées suffisent pour commencer."
+    },
+    "niveaux": [
+      "Ados, adultes et seniors.",
+      "Débutants bienvenus.",
+      "Danses de niveaux variés."
+    ],
+    "progression": {
+      "marches": [
+        "Bals et rencontres entre clubs.",
+        "Compétitions régionales.",
+        "Championnat de France de country, organisé par la FFDanse depuis 2007."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--danses-ethniques": {
+    "jeu": [
+      "Chaque cours fait découvrir la danse d'une culture : pas, rythmes et gestes.",
+      "On danse souvent avec des percussions, parfois jouées en direct.",
+      "On apprend aussi l'histoire et le sens des danses.",
+      "Chorégraphies de groupe.",
+      "Spectacles en costumes traditionnels."
+    ],
+    "toBuy": [
+      "Tenue souple",
+      "Pieds nus ou chaussures légères"
+    ],
+    "provided": [
+      "Salle",
+      "Musiciens ou sono"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Coordination",
+      "Ouverture culturelle",
+      "Joie de danser"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club. Une tenue souple et des chaussures adaptées suffisent pour commencer."
+    },
+    "niveaux": [
+      "Ados et adultes, parfois enfants.",
+      "Débutants bienvenus.",
+      "Cours par style."
+    ],
+    "progression": {
+      "marches": [],
+      "libre": true,
+      "aCote": [
+        "Spectacles, stages et festivals : on approfondit un style."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--zumba": {
+    "jeu": [
+      "Le professeur montre, on suit en miroir.",
+      "Chorégraphies simples, répétées sur chaque morceau.",
+      "Rythmes latins et internationaux : salsa, merengue, reggaeton, cumbia…",
+      "Un cours dure environ une heure.",
+      "L'objectif est de bouger et de s'amuser, pas d'être parfait."
+    ],
+    "toBuy": [
+      "Baskets de fitness",
+      "Tenue de sport",
+      "Bouteille d'eau"
+    ],
+    "provided": [
+      "Salle et sono",
+      "Professeur certifié"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Coordination",
+      "Bonne humeur",
+      "Dépense d'énergie"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club. Une tenue souple et des chaussures adaptées suffisent pour commencer."
+    },
+    "niveaux": [
+      "Ados, adultes et seniors.",
+      "Aucun niveau requis.",
+      "Variantes plus douces selon les cours."
+    ],
+    "progression": {
+      "marches": [],
+      "libre": true,
+      "aCote": [
+        "Pas de compétition : on progresse en suivant le rythme."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--rock-saute": {
+    "jeu": [
+      "Pas de base rebondis, sur des musiques rapides.",
+      "Passes et figures rapides en couple.",
+      "Jeu de jambes vif et précis.",
+      "Le couple garde le rebond du début à la fin.",
+      "Compétitions et démonstrations."
+    ],
+    "toBuy": [
+      "Chaussures légères à semelle lisse"
+    ],
+    "provided": [
+      "Salle et sono"
+    ],
+    "bienfaits": [
+      "Cardio intense",
+      "Coordination",
+      "Réflexes",
+      "Complicité à deux"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, souvent à deux. Des chaussures de danse sont un plus, pas une obligation au début."
+    },
+    "niveaux": [
+      "Enfants, ados et adultes.",
+      "Loisir ou compétition, par niveau.",
+      "Se danse à deux."
+    ],
+    "progression": {
+      "marches": [
+        "Compétitions régionales.",
+        "Coupe de France, par niveau.",
+        "Championnat de France de rock et disciplines associées.",
+        "Championnats d'Europe et du monde."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--barre-au-sol-classique": {
+    "jeu": [
+      "Les exercices de la barre classique, faits allongé ou assis.",
+      "Sans le poids du corps à porter, on travaille l'alignement.",
+      "Travail des pieds, des hanches et du dos.",
+      "Gainage en profondeur et étirements.",
+      "Un bon complément à la danse, ou une pratique à part entière."
+    ],
+    "toBuy": [
+      "Tenue souple",
+      "Tapis de sol (selon le club)"
+    ],
+    "provided": [
+      "Salle",
+      "Tapis"
+    ],
+    "bienfaits": [
+      "Souplesse",
+      "Gainage profond",
+      "Posture",
+      "Détente"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club. Une tenue souple et des chaussures adaptées suffisent pour commencer."
+    },
+    "niveaux": [
+      "Ados, adultes et seniors.",
+      "Danseurs ou non.",
+      "Pratique douce, à son rythme."
+    ],
+    "progression": {
+      "marches": [],
+      "libre": true,
+      "aCote": [
+        "Pas de compétition : on progresse à son rythme."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--barre-au-sol-contemporaine": {
+    "jeu": [
+      "Exercices au sol, fluides et respirés.",
+      "Enroulements et déroulements de la colonne.",
+      "Torsions et étirements.",
+      "Travail du relâchement et de la conscience du corps.",
+      "Complète bien la danse, ou se pratique seule."
+    ],
+    "toBuy": [
+      "Tenue souple"
+    ],
+    "provided": [
+      "Salle",
+      "Tapis"
+    ],
+    "bienfaits": [
+      "Souplesse",
+      "Détente",
+      "Conscience du corps",
+      "Posture"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club. Une tenue souple et des chaussures adaptées suffisent pour commencer."
+    },
+    "niveaux": [
+      "Ados, adultes et seniors.",
+      "Danseurs ou non.",
+      "Pratique douce."
+    ],
+    "progression": {
+      "marches": [],
+      "libre": true,
+      "aCote": [
+        "Pas de compétition : on progresse à son rythme."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--west-coast-swing": {
+    "jeu": [
+      "Le couple danse sur une ligne : le partenaire suiveur va et vient le long de cette ligne (le slot).",
+      "Le guide propose, le suiveur interprète : beaucoup d'improvisation.",
+      "Se danse sur de nombreuses musiques actuelles : pop, blues, R&B…",
+      "On travaille la connexion et la musicalité.",
+      "Soirées et compétitions par niveaux."
+    ],
+    "toBuy": [
+      "Chaussures à semelle lisse"
+    ],
+    "provided": [
+      "Salle et sono"
+    ],
+    "bienfaits": [
+      "Musicalité",
+      "Écoute de l'autre",
+      "Créativité",
+      "Lien social"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, souvent à deux. Des chaussures de danse sont un plus, pas une obligation au début."
+    },
+    "niveaux": [
+      "Ados et adultes.",
+      "Débutants bienvenus.",
+      "Se danse à deux, on change souvent de partenaire."
+    ],
+    "progression": {
+      "marches": [
+        "Soirées et stages.",
+        "Compétitions par niveaux, avec partenaire tiré au sort ou choisi."
+      ],
+      "aCote": [
+        "Événements en France et à l'étranger."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--pole-dance": {
+    "jeu": [
+      "Échauffement et renforcement musculaire.",
+      "Rotations autour de la barre (spins).",
+      "Montées et figures, puis figures inversées, tête en bas.",
+      "Enchaînements et chorégraphies en musique.",
+      "On progresse figure par figure, en sécurité, avec un tapis."
+    ],
+    "toBuy": [
+      "Short et brassière (la peau doit accrocher la barre)"
+    ],
+    "provided": [
+      "Barres verticales",
+      "Tapis de réception"
+    ],
+    "bienfaits": [
+      "Force du haut du corps",
+      "Gainage",
+      "Souplesse",
+      "Confiance en soi"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation : les cours se font en petits groupes, souvent plus chers qu'un cours de danse classique."
+    },
+    "niveaux": [
+      "Ados et adultes.",
+      "Débutants bienvenus.",
+      "Cours par niveau."
+    ],
+    "progression": {
+      "marches": [
+        "Spectacles et showcases.",
+        "Compétitions régionales.",
+        "Championnat de France de pole dance."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--breaking": {
+    "jeu": [
+      "Toprock : les pas debout, pour entrer dans la danse.",
+      "Footwork : jeu de jambes au sol, en appui sur les mains.",
+      "Power moves : rotations acrobatiques, comme le headspin.",
+      "Freezes : on se fige dans une pose, souvent en équilibre.",
+      "En battle, un contre un ou en crew, des juges notent technique, style et musicalité."
+    ],
+    "toBuy": [
+      "Baskets",
+      "Tenue ample",
+      "Bonnet ou protection pour la tête, plus tard"
+    ],
+    "provided": [
+      "Salle avec sol lisse",
+      "Sono"
+    ],
+    "bienfaits": [
+      "Force et gainage",
+      "Explosivité",
+      "Créativité",
+      "Confiance en soi"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club. Une tenue souple et des chaussures adaptées suffisent pour commencer."
+    },
+    "niveaux": [
+      "Enfants, ados et adultes.",
+      "Catégories b-girl et b-boy.",
+      "On progresse à son rythme, figure après figure."
+    ],
+    "progression": {
+      "marches": [
+        "Jams et battles entre danseurs.",
+        "Championnats régionaux.",
+        "Championnat de France de breaking (1 contre 1).",
+        "Championnats d'Europe et du monde."
+      ],
+      "aCote": [
+        "Le breaking était au programme des Jeux de Paris 2024."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--kizomba": {
+    "jeu": [
+      "Se danse en couple serré, sur des musiques lentes venues d'Angola.",
+      "Marches et pas de base, très au sol.",
+      "Le guidage passe par le buste, tout en douceur.",
+      "La connexion entre les deux partenaires est au cœur de la danse.",
+      "On pratique en soirée."
+    ],
+    "toBuy": [
+      "Chaussures à semelle lisse"
+    ],
+    "provided": [
+      "Salle et sono"
+    ],
+    "bienfaits": [
+      "Écoute de l'autre",
+      "Musicalité",
+      "Détente",
+      "Lien social"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, souvent à deux. Des chaussures de danse sont un plus, pas une obligation au début."
+    },
+    "niveaux": [
+      "Ados et adultes.",
+      "Débutants bienvenus.",
+      "Se danse à deux."
+    ],
+    "progression": {
+      "marches": [],
+      "libre": true,
+      "aCote": [
+        "Soirées et festivals de kizomba."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--cabaret": {
+    "jeu": [
+      "Chorégraphies de revue, en ligne ou en groupe.",
+      "Jeux de jambes et grands battements, comme le french cancan.",
+      "Travail avec accessoires : plumes, chapeaux, cannes, éventails.",
+      "On soigne le sourire et la présence scénique.",
+      "Le travail aboutit à un spectacle."
+    ],
+    "toBuy": [
+      "Chaussures de danse à talon (selon le cours)",
+      "Tenue souple"
+    ],
+    "provided": [
+      "Salle avec miroirs",
+      "Accessoires de cours"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Souplesse",
+      "Présence scénique",
+      "Confiance en soi"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation ; les costumes de spectacle peuvent s'ajouter."
+    },
+    "niveaux": [
+      "Ados et adultes.",
+      "Débutants bienvenus.",
+      "Cours par niveau."
+    ],
+    "progression": {
+      "marches": [
+        "Spectacle ou gala de fin d'année.",
+        "Rencontres chorégraphiques de la FFDanse, pour présenter sa pièce."
+      ],
+      "aCote": [
+        "Concours et festivals de danse amateur."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--boogie-woogie": {
+    "jeu": [
+      "Se danse en couple sur du rock'n'roll et du boogie rapide.",
+      "Pas de base et jeux de jambes (kicks, swivels).",
+      "Passes et tours guidés.",
+      "Pas de chorégraphie imposée : on improvise sur la musique.",
+      "Compétitions et soirées."
+    ],
+    "toBuy": [
+      "Chaussures à semelle lisse"
+    ],
+    "provided": [
+      "Salle et sono"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Réflexes",
+      "Créativité",
+      "Complicité à deux"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, souvent à deux. Des chaussures de danse sont un plus, pas une obligation au début."
+    },
+    "niveaux": [
+      "Ados et adultes.",
+      "Loisir ou compétition.",
+      "Se danse à deux."
+    ],
+    "progression": {
+      "marches": [
+        "Compétitions régionales.",
+        "Coupe de France, par niveau.",
+        "Championnat de France de rock et disciplines associées.",
+        "Championnats d'Europe et du monde."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--lindy-hop": {
+    "jeu": [
+      "Né à Harlem dans les années 1920-1930, il se danse sur du jazz swing.",
+      "Le swing out : la figure phare, où le couple s'ouvre puis se referme.",
+      "Pas sur 6 et 8 temps, et charleston.",
+      "Beaucoup d'improvisation et de jeu avec la musique.",
+      "Figures aériennes pour les danseurs confirmés."
+    ],
+    "toBuy": [
+      "Chaussures à semelle lisse"
+    ],
+    "provided": [
+      "Salle et sono"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Musicalité",
+      "Créativité",
+      "Bonne humeur"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, souvent à deux. Des chaussures de danse sont un plus, pas une obligation au début."
+    },
+    "niveaux": [
+      "Ados et adultes.",
+      "Débutants bienvenus.",
+      "Se danse à deux, on change souvent de partenaire."
+    ],
+    "progression": {
+      "marches": [],
+      "libre": true,
+      "aCote": [
+        "Soirées swing, festivals et compétitions amicales."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--disco": {
+    "jeu": [
+      "Pas et poses typiques des pistes de danse des années 1970.",
+      "Se danse seul, en groupe ou en couple.",
+      "Chorégraphies de groupe, souvent en ligne.",
+      "Travail du rythme et du style.",
+      "Soirées et spectacles à thème."
+    ],
+    "toBuy": [
+      "Baskets ou chaussures légères"
+    ],
+    "provided": [
+      "Salle et sono"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Coordination",
+      "Bonne humeur",
+      "Mémoire"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club. Une tenue souple et des chaussures adaptées suffisent pour commencer."
+    },
+    "niveaux": [
+      "Ados, adultes et seniors.",
+      "Débutants bienvenus.",
+      "Seul ou en groupe."
+    ],
+    "progression": {
+      "marches": [],
+      "libre": true,
+      "aCote": [
+        "Soirées et spectacles : on progresse en dansant."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--comedie-musicale": {
+    "jeu": [
+      "Chaque cours mêle danse, chant et jeu d'acteur.",
+      "Chorégraphies inspirées des grandes comédies musicales.",
+      "Travail de la voix et de la respiration.",
+      "Expression scénique : jouer un personnage en dansant.",
+      "Le travail aboutit à un spectacle."
+    ],
+    "toBuy": [
+      "Tenue souple",
+      "Chaussures de jazz"
+    ],
+    "provided": [
+      "Salle avec miroirs",
+      "Sono et micro selon le club"
+    ],
+    "bienfaits": [
+      "Expression",
+      "Confiance en soi",
+      "Souffle",
+      "Esprit de troupe"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club. Une tenue souple et des chaussures adaptées suffisent pour commencer."
+    },
+    "niveaux": [
+      "Enfants, ados et adultes.",
+      "Pas besoin de savoir chanter au départ.",
+      "Pratique en troupe."
+    ],
+    "progression": {
+      "marches": [
+        "Spectacle ou gala de fin d'année.",
+        "Rencontres chorégraphiques de la FFDanse, pour présenter sa pièce."
+      ],
+      "aCote": [
+        "Concours et festivals de danse amateur."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--danses-aeriennes": {
+    "jeu": [
+      "On danse en suspension sur un agrès : tissu, cerceau aérien ou trapèze.",
+      "On apprend à monter, s'enrouler et se tenir en sécurité.",
+      "Figures en suspension, puis chutes contrôlées pour les confirmés.",
+      "Renforcement et souplesse à chaque séance.",
+      "Chorégraphies en musique."
+    ],
+    "toBuy": [
+      "Legging et haut couvrant (le tissu frotte la peau)"
+    ],
+    "provided": [
+      "Agrès accrochés au plafond",
+      "Tapis de réception",
+      "Encadrement formé"
+    ],
+    "bienfaits": [
+      "Force du haut du corps",
+      "Gainage",
+      "Souplesse",
+      "Confiance en soi"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation : les cours en petits groupes sont souvent plus chers."
+    },
+    "niveaux": [
+      "Ados et adultes, parfois enfants.",
+      "Débutants bienvenus.",
+      "Progression encadrée, figure par figure."
+    ],
+    "progression": {
+      "marches": [
+        "Spectacle ou gala de fin d'année.",
+        "Rencontres chorégraphiques de la FFDanse, pour présenter sa pièce."
+      ],
+      "aCote": [
+        "Concours et festivals de danse amateur."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--pole-sport": {
+    "jeu": [
+      "Des figures de force et de souplesse autour d'une barre verticale.",
+      "On présente un enchaînement en musique.",
+      "Des juges notent la difficulté et l'exécution, comme en gymnastique.",
+      "On progresse figure par figure, en sécurité.",
+      "Compétitions par catégories d'âge et de niveau."
+    ],
+    "toBuy": [
+      "Short et brassière"
+    ],
+    "provided": [
+      "Barres verticales",
+      "Tapis"
+    ],
+    "bienfaits": [
+      "Force",
+      "Gainage",
+      "Souplesse",
+      "Rigueur"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation : cours en petits groupes, souvent plus chers."
+    },
+    "niveaux": [
+      "Ados et adultes.",
+      "Catégories par âge et par niveau.",
+      "Débutants bienvenus en loisir."
+    ],
+    "progression": {
+      "marches": [
+        "Compétitions régionales.",
+        "Championnat de France de pole sport.",
+        "Compétitions internationales."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--tango-argentin": {
+    "jeu": [
+      "Se danse en couple enlacé, sans chorégraphie fixe.",
+      "Le guide improvise, le partenaire interprète.",
+      "Marche, pivots, ochos (des huit dessinés avec les pieds).",
+      "Écoute, connexion et musicalité sont essentielles.",
+      "On pratique en milonga, le bal de tango."
+    ],
+    "toBuy": [
+      "Chaussures à semelle lisse"
+    ],
+    "provided": [
+      "Salle et sono"
+    ],
+    "bienfaits": [
+      "Équilibre",
+      "Écoute de l'autre",
+      "Musicalité",
+      "Lien social"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, souvent à deux. Des chaussures de danse sont un plus, pas une obligation au début."
+    },
+    "niveaux": [
+      "Adultes et seniors surtout.",
+      "Débutants bienvenus.",
+      "Se danse à deux."
+    ],
+    "progression": {
+      "marches": [],
+      "libre": true,
+      "aCote": [
+        "Milongas, stages et festivals de tango."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--danses-latino-caraibes": {
+    "jeu": [
+      "Plusieurs danses dans la saison : salsa, bachata, merengue, kizomba…",
+      "On apprend les pas de base de chacune.",
+      "Tours et figures guidés en couple.",
+      "On travaille le rythme propre à chaque musique.",
+      "On pratique en soirée latine."
+    ],
+    "toBuy": [
+      "Chaussures à semelle lisse"
+    ],
+    "provided": [
+      "Salle et sono"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Coordination",
+      "Musicalité",
+      "Lien social"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, souvent à deux. Des chaussures de danse sont un plus, pas une obligation au début."
+    },
+    "niveaux": [
+      "Ados et adultes.",
+      "Débutants bienvenus.",
+      "Seul ou en couple."
+    ],
+    "progression": {
+      "marches": [],
+      "libre": true,
+      "aCote": [
+        "Soirées latines et festivals."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--claquettes": {
+    "jeu": [
+      "Les chaussures ont des plaques métalliques sous la pointe et le talon.",
+      "On produit des sons avec les pieds : le danseur est aussi percussionniste.",
+      "Pas de base : frappes, shuffles, flaps, ball changes.",
+      "Travail du rythme et de l'oreille.",
+      "Chorégraphies et improvisations."
+    ],
+    "toBuy": [
+      "Chaussures de claquettes"
+    ],
+    "provided": [
+      "Salle avec parquet",
+      "Sono"
+    ],
+    "bienfaits": [
+      "Rythme",
+      "Coordination",
+      "Mémoire",
+      "Écoute musicale"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence, cotisation et une paire de chaussures de claquettes."
+    },
+    "niveaux": [
+      "Enfants, ados, adultes et seniors.",
+      "Débutants bienvenus.",
+      "Cours par niveau."
+    ],
+    "progression": {
+      "marches": [
+        "Spectacle ou gala de fin d'année.",
+        "Rencontres chorégraphiques de la FFDanse, pour présenter sa pièce."
+      ],
+      "aCote": [
+        "Concours et festivals de danse amateur."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--afro-jazz": {
+    "jeu": [
+      "Mélange de danses africaines et de technique jazz.",
+      "Travail ancré au sol, genoux fléchis.",
+      "Polyrythmie : chaque partie du corps peut suivre un rythme différent.",
+      "Souvent avec percussions.",
+      "Chorégraphies collectives très énergiques."
+    ],
+    "toBuy": [
+      "Tenue souple",
+      "Pieds nus le plus souvent"
+    ],
+    "provided": [
+      "Salle",
+      "Sono ou percussions"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Coordination",
+      "Énergie",
+      "Joie de danser"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club. Une tenue souple et des chaussures adaptées suffisent pour commencer."
+    },
+    "niveaux": [
+      "Ados et adultes, parfois enfants.",
+      "Débutants bienvenus.",
+      "Cours par niveau."
+    ],
+    "progression": {
+      "marches": [
+        "Spectacle ou gala de fin d'année.",
+        "Rencontres chorégraphiques de la FFDanse, pour présenter sa pièce."
+      ],
+      "aCote": [
+        "Concours et festivals de danse amateur."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--rock-acrobatique": {
+    "jeu": [
+      "Base de rock rapide, avec un jeu de jambes très travaillé.",
+      "Le couple ajoute des acrobaties : sauts, portés, rotations.",
+      "Les figures acrobatiques s'apprennent pas à pas, avec parade.",
+      "En compétition, des juges notent danse et acrobaties.",
+      "Il existe aussi des formations, en groupe."
+    ],
+    "toBuy": [
+      "Chaussures légères à semelle lisse"
+    ],
+    "provided": [
+      "Salle avec tapis pour les acrobaties",
+      "Encadrement formé"
+    ],
+    "bienfaits": [
+      "Force et explosivité",
+      "Gainage",
+      "Confiance en l'autre",
+      "Cardio"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation ; les tenues de compétition s'ajoutent."
+    },
+    "niveaux": [
+      "Enfants, ados et adultes.",
+      "Catégories par âge et par niveau.",
+      "Se danse à deux."
+    ],
+    "progression": {
+      "marches": [
+        "Compétitions régionales.",
+        "Coupe de France, par niveau.",
+        "Championnat de France de rock et disciplines associées.",
+        "Championnats d'Europe et du monde."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--flamenco": {
+    "jeu": [
+      "Zapateado : frappes de pieds rythmées, talon et pointe.",
+      "Braceo : mouvements des bras, des mains et port de tête.",
+      "On danse sur des palos, des rythmes et des styles précis.",
+      "Le compás, cycle rythmique, se marque aussi en frappant des mains (palmas).",
+      "Expression intense et chorégraphies."
+    ],
+    "toBuy": [
+      "Chaussures de flamenco à clous",
+      "Jupe longue selon le cours"
+    ],
+    "provided": [
+      "Salle avec parquet",
+      "Musique ou guitariste"
+    ],
+    "bienfaits": [
+      "Rythme",
+      "Posture",
+      "Expression",
+      "Coordination"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence, cotisation et chaussures de flamenco ; la jupe et les accessoires s'ajoutent."
+    },
+    "niveaux": [
+      "Ados et adultes, parfois enfants.",
+      "Débutants bienvenus.",
+      "Cours par niveau."
+    ],
+    "progression": {
+      "marches": [
+        "Spectacle ou gala de fin d'année.",
+        "Rencontres chorégraphiques de la FFDanse, pour présenter sa pièce."
+      ],
+      "aCote": [
+        "Concours et festivals de danse amateur."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--danses-traditionnelles": {
+    "jeu": [
+      "On danse en groupe : en cercle, en ligne, en chaîne ou en couple.",
+      "Bourrées, rondes, scottishs, mazurkas, cercles circassiens…",
+      "Les pas sont simples et s'apprennent vite.",
+      "On danse souvent sur de la musique jouée en direct.",
+      "On pratique en bal folk et en festival."
+    ],
+    "toBuy": [
+      "Chaussures confortables"
+    ],
+    "provided": [
+      "Salle",
+      "Musiciens ou sono"
+    ],
+    "bienfaits": [
+      "Mémoire",
+      "Coordination",
+      "Lien social",
+      "Plaisir"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club. Une tenue souple et des chaussures adaptées suffisent pour commencer."
+    },
+    "niveaux": [
+      "Tous âges.",
+      "Débutants bienvenus.",
+      "Pas besoin de partenaire."
+    ],
+    "progression": {
+      "marches": [],
+      "libre": true,
+      "aCote": [
+        "Bals folk et festivals : on progresse en dansant."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
+  "danse--danse-historique": {
+    "jeu": [
+      "On fait revivre les danses de cour et de bal anciennes.",
+      "On s'appuie sur des traités et des partitions d'époque.",
+      "Pavanes, gaillardes, menuets, contredanses selon l'époque étudiée.",
+      "On travaille le maintien, les révérences et les figures de groupe.",
+      "Bals et spectacles en costumes."
+    ],
+    "toBuy": [
+      "Chaussures à semelle lisse",
+      "Costume, plus tard"
+    ],
+    "provided": [
+      "Salle et musique"
+    ],
+    "bienfaits": [
+      "Maintien",
+      "Mémoire",
+      "Culture",
+      "Lien social"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation ; les costumes d'époque pour les spectacles s'ajoutent."
+    },
+    "niveaux": [
+      "Ados, adultes et seniors.",
+      "Débutants bienvenus.",
+      "Pratique en groupe."
+    ],
+    "progression": {
+      "marches": [],
+      "libre": true,
+      "aCote": [
+        "Bals, reconstitutions et spectacles en costumes."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de danse (FFDanse)",
+        "url": "https://www.ffdanse.fr"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFDanse 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-05/ff-danse-2026-2029-signe-6536.pdf"
+      }
+    ]
+  },
   "handball--handball-a-7": {
     "jeu": [
       "Deux équipes de 7 : 6 joueurs de champ et 1 gardien, sur un terrain de 40 m sur 20 m.",
