@@ -263,7 +263,7 @@ export default function SportDetail() {
           )}
         </Suspense>
 
-        <section id="clubs" className="pt-20 lg:pt-0">
+        <section id="clubs" className="pt-12">
           <div className="relative isolate overflow-hidden bg-nuit py-16 text-creme lg:py-20">
             <img src="/brand/motif-A-filigrane.png" alt="" aria-hidden className="pointer-events-none absolute -right-16 -top-10 -z-10 h-[140%] w-auto opacity-10" />
             <div className="container mx-auto space-y-6 px-4">

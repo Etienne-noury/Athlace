@@ -111,10 +111,11 @@ function Materiel({ n, ids, name, text, equipment }: { n: number; ids: string[];
   const provided = equipment?.provided ?? [];
   return (
     <section className="sec" id="sf-materiel">
-      <div className="container mx-auto px-4 split">
+      <div className="container mx-auto px-4 col wide">
+        <Head n={n} label="Matériel" title="Ce qu'il te faut pour commencer" />
+        <div className="split">
         <Photo ids={ids} slots={['materiel', 'galerie-3', 'principe']} name={name} />
         <div className="col">
-          <Head n={n} label="Matériel" title="Ce qu'il te faut pour commencer" />
           <p className="body">{text}</p>
           {(toBuy.length > 0 || provided.length > 0) && (
             <div className="equip">
@@ -126,6 +127,7 @@ function Materiel({ n, ids, name, text, equipment }: { n: number; ids: string[];
               )}
             </div>
           )}
+        </div>
         </div>
       </div>
     </section>
@@ -157,15 +159,17 @@ function Bienfaits({ n, guide, title }: { n: number; guide: SportGuide; title: s
 function PourQui({ n, ids, name, title, text, tags }: { n: number; ids: string[]; name: string; title: string; text: string; tags: string[] }) {
   return (
     <section className="sec" id="sf-pourqui">
-      <div className="container mx-auto px-4 split">
+      <div className="container mx-auto px-4 col wide">
+        <Head n={n} label="Pour qui" title={title} />
+        <div className="split">
         <div className="col">
-          <Head n={n} label="Pour qui" title={title} />
           <p className="lead">{text}</p>
           {tags.length > 0 && (
             <div className="tags">{tags.map((t, i) => <span key={t} className={i === 0 ? 'dark' : undefined}>{t}</span>)}</div>
           )}
         </div>
         <Photo ids={ids} slots={['galerie-1', 'galerie-3', 'principe']} name={name} />
+        </div>
       </div>
     </section>
   );
@@ -196,7 +200,7 @@ function Progresser({ n, id, guide }: { n: number; id: string; guide: SportGuide
         {stairs && (
           <ol className="stairs" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(${marches.length > 4 ? 170 : 210}px, 100%), 1fr))` }}>
             {marches.map((c, i) => (
-              <li key={i} className={tone(i)} style={{ minHeight: `${130 + (150 * i) / last}px` }}>
+              <li key={i} className={tone(i)} style={{ minHeight: `${110 + (110 * i) / last}px` }}>
                 <small>{i === 0 ? 'Pour commencer' : i === last ? 'Le sommet' : `Marche ${i + 1}`}</small>
                 <span>{c}</span>
               </li>
@@ -242,10 +246,14 @@ function stickyOffset(nav: HTMLElement | null) {
   return (parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight;
 }
 
+/** Écart entre le bas du sommaire et le numéro de la partie (« 04 · Bienfaits ») à l'arrivée. */
+const ARRIVAL_GAP = 20;
+
 /**
- * Sommaire collant, avec la section visible surlignée. Un clic amène le haut de la section pile sous le
- * sommaire : décalage mesuré (en-tête + sommaire, publié dans --sf-offset pour scroll-margin), puis
- * recalage une fois le défilement fini, au cas où une image chargée en route a décalé la page.
+ * Sommaire collant, avec la section visible surlignée (version « mise en avant » validée le 16/12/2026).
+ * Un clic amène le numéro de la partie à ARRIVAL_GAP px sous le sommaire et estompe les autres parties
+ * (classe .dim) jusqu'à ce que la personne fasse défiler elle-même. Décalage mesuré (en-tête + sommaire),
+ * puis recalage une fois le défilement fini si une image chargée en route a décalé la page.
  */
 function SubNav({ items }: { items: [string, string][] }) {
   const [active, setActive] = useState(items[0]?.[0]);
@@ -281,17 +289,36 @@ function SubNav({ items }: { items: [string, string][] }) {
     const onScroll = () => {
       if (!jumping.current && els[0] && els[0].getBoundingClientRect().top > window.innerHeight * 0.45) setActive(els[0].id);
     };
+    // Défilement à la main : les parties estompées se rallument.
+    const undim = () => {
+      if (jumping.current) return;
+      navRef.current?.closest('.sf')?.querySelectorAll('.dim').forEach((el) => el.classList.remove('dim'));
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { io.disconnect(); window.removeEventListener('scroll', onScroll); };
+    const manual = ['wheel', 'touchmove', 'keydown'] as const;
+    manual.forEach((t) => window.addEventListener(t, undim, { passive: true }));
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      manual.forEach((t) => window.removeEventListener(t, undim));
+    };
   }, [ids]);
+
+  // L'onglet actif reste visible dans la barre (mobile : la barre défile à l'horizontale).
+  useEffect(() => {
+    navRef.current?.querySelector<HTMLElement>('a.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [active]);
 
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     const el = document.getElementById(id);
-    if (!el) return;
-    const target = () => Math.max(0, el.getBoundingClientRect().top + window.scrollY - stickyOffset(navRef.current));
+    const root = navRef.current?.closest('.sf');
+    if (!el || !root) return;
+    const mark = el.querySelector<HTMLElement>('.kicker') ?? el;
+    const target = () => Math.max(0, mark.getBoundingClientRect().top + window.scrollY - stickyOffset(navRef.current) - ARRIVAL_GAP);
     jumping.current = true;
     if (id !== 'clubs') setActive(id);
+    root.querySelectorAll<HTMLElement>('.sec, #clubs').forEach((s) => s.classList.toggle('dim', s !== el));
     const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: target(), behavior: smooth ? 'smooth' : 'auto' });
     let done = false;
@@ -300,10 +327,10 @@ function SubNav({ items }: { items: [string, string][] }) {
       done = true;
       window.removeEventListener('scrollend', settle);
       if (Math.abs(window.scrollY - target()) > 1) window.scrollTo({ top: target(), behavior: 'auto' });
-      window.setTimeout(() => { jumping.current = false; }, 100);
+      window.setTimeout(() => { jumping.current = false; }, 120);
     };
     window.addEventListener('scrollend', settle);
-    window.setTimeout(settle, smooth ? 1200 : 50); // navigateurs sans « scrollend »
+    window.setTimeout(settle, smooth ? 1200 : 60); // navigateurs sans « scrollend »
   };
 
   return (
