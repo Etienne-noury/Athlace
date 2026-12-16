@@ -11,6 +11,8 @@
   --sf-white: hsl(var(--blanc));
   --sf-line: hsl(var(--nuit) / 0.1);
   --sf-header: 64px;
+  /* En-tête + sommaire collant ; la valeur exacte est mesurée et posée par SubNav (SportGuide.tsx). */
+  --sf-offset: calc(var(--sf-header) + 60px);
   font-weight: 300;
   color: var(--sf-navy);
 }
@@ -26,7 +28,16 @@
 .sf .subnav a.cta { background: var(--sf-blue); color: var(--sf-cream); margin-left: auto; }
 
 /* ---------- sections ---------- */
-.sf .sec { padding-top: 88px; scroll-margin-top: calc(var(--sf-header) + 56px); }
+.sf .sec { padding-top: 88px; scroll-margin-top: var(--sf-offset); }
+.sf #clubs { scroll-margin-top: var(--sf-offset); }
+/*
+ * Ordinateur : chaque partie occupe tout l'écran sous le sommaire, contenu centré verticalement.
+ * Un clic dans le sommaire montre donc la partie seule, sans bout de la précédente ni de la suivante.
+ */
+@media (min-width: 1024px) and (min-height: 640px) {
+  .sf .sec { min-height: calc(100svh - var(--sf-offset)); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding-top: 56px; padding-bottom: 56px; }
+  .sf .sec.band { margin-top: 0; padding-top: 56px; padding-bottom: 56px; }
+}
 .sf .sec.band { margin-top: 88px; padding-top: 72px; padding-bottom: 72px; }
 .sf .sec.band + .sec.band { margin-top: 0; }
 .sf .sec.lime { background: var(--sf-lime); }
