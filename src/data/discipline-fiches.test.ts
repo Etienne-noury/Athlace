@@ -3,7 +3,7 @@ import { DISCIPLINE_FICHES } from '@/data/discipline-fiches';
 import { DISCIPLINE_GUIDES } from '@/data/sport-guides';
 
 /** Sports dont toutes les sous-disciplines ont leur fiche complète (lots livrés). */
-const SPORTS_COMPLETS = ['rugby', 'handball', 'judo-jujitsu', 'ski', 'danse'];
+const SPORTS_COMPLETS = ['rugby', 'handball', 'judo-jujitsu', 'ski', 'danse', 'canoe-kayak', 'tir-a-l-arc', 'basketball', 'boxe-anglaise', 'randonnee-pedestre'];
 
 describe('fiches de sous-discipline', () => {
   it('correspondent à une sous-discipline existante', () => {
