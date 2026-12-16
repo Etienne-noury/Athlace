@@ -108,6 +108,7 @@ export default function SportDetail() {
   const { data: guides } = useSportGuides();
   const sportGuide = root ? guides?.SPORT_GUIDES[root.id] : undefined;
   const disciplineGuide = sport?.parentId ? guides?.DISCIPLINE_GUIDES[sport.id] : undefined;
+  const disciplineFiche = sport?.parentId ? guides?.DISCIPLINE_FICHES[sport.id] : undefined;
 
   useEffect(() => {
     if (sport) document.title = `${sport.name} : trouver un club - Athlace`;
@@ -160,7 +161,7 @@ export default function SportDetail() {
   const hero = heroPhoto(sport.id, root.id);
   const accroche = disciplineGuide?.accroche ?? sportGuide?.accroche
     ?? `Tout ce qu'il faut savoir avant ta première séance, et un club près de chez toi.`;
-  const budget = sportGuide?.budget.niveau;
+  const budget = (disciplineFiche ?? sportGuide)?.budget.niveau;
   const heroTags = (disciplineGuide
     ? [disciplineGuide.format, disciplineGuide.lieu, disciplineGuide.age]
     : [sportGuide?.repere?.format, sportGuide?.repere?.lieu, sportGuide?.repere?.age]
@@ -254,8 +255,8 @@ export default function SportDetail() {
               parentName={root.name}
               guide={disciplineGuide}
               parentGuide={sportGuide}
+              fiche={disciplineFiche}
               equipment={equipment}
-              siblings={withAccroche(practices.filter((p) => p.id !== sport.id))}
             />
           )}
           {guides && !sport.parentId && sportGuide && (
@@ -348,9 +349,9 @@ export default function SportDetail() {
           {guides && (sportGuide || disciplineGuide) && (
             <div className="pt-10">
               <GuideSources
-                sources={sportGuide?.sources ?? []}
+                sources={disciplineFiche?.sources ?? sportGuide?.sources ?? []}
                 verifiedOn={guides.GUIDES_VERIFIED_ON}
-                note={sport.parentId && sportGuide ? `La fiche ${sport.name} reprend les sources du sport ${root.name}` : undefined}
+                note={sport.parentId && !disciplineFiche && sportGuide ? `La fiche ${sport.name} reprend les sources du sport ${root.name}` : undefined}
               />
             </div>
           )}
