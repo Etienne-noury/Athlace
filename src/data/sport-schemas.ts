@@ -403,4 +403,140 @@ export const SPORT_SCHEMA_TEXTS: Record<string, SportSchemaText> = {
     cap: "Deux terrains de rugby à 5 sur un terrain de rugby",
     legend: ["Terrain de rugby classique", "Terrain de rugby à 5 n° 1, tracé dans la largeur", "Terrain de rugby à 5 n° 2", "En-buts de 5 m", "Équipe d'entreprise, souvent mixte"],
   },
+  "handball--handball-a-7": {
+    cap: "Attaque placée au handball à 7",
+    legend: ["Zone des 6 m : seul le gardien y entre", "Ligne des 9 m", "Défense alignée devant sa zone", "Attaque placée : 6 joueurs autour de la défense", "Point de jet de 7 m"],
+  },
+  "handball--hand-a-4": {
+    cap: "Deux terrains de hand à 4 dans la largeur",
+    legend: ["Terrain de handball classique", "Terrain de hand à 4, dans la largeur", "But mobile", "Gardien", "Trois joueurs de champ par équipe"],
+  },
+  "handball--handfit": {
+    cap: "Une séance de Handfit en ateliers",
+    legend: ["Hand Roll : échauffement en se massant avec une balle", "Hand Balance : ateliers en binôme", "Renforcement et cardio à son rythme", "Petits jeux avec ballon, sans contact", "Animateur Handfit"],
+  },
+  "handball--beach-handball": {
+    cap: "Le terrain de beach handball",
+    legend: ["Terrain de sable de 27 m sur 12 m", "Zone de but rectangulaire de 6 m", "Gardien", "Kung-fu : passe attrapée en l'air puis tir, 2 points", "Zone de changement"],
+  },
+  "judo-jujitsu--judo": {
+    cap: "Saisie puis projection au judo",
+    legend: ["Kimono (judogi) et ceinture de grade", "Saisie du revers et de la manche (kumikata)", "Projection : le partenaire est déséquilibré puis projeté", "Chute amortie (ukemi) : on frappe le tapis", "Tatami : il amortit les chutes"],
+  },
+  "judo-jujitsu--taiso": {
+    cap: "Une séance de taïso",
+    legend: ["Gainage", "Fente : renforcement des jambes", "Étirements et souplesse", "Exercices en duo pour la coordination", "Tatami : ni chute ni combat"],
+  },
+  "judo-jujitsu--jujitsu": {
+    cap: "Les trois parties d'un combat de jujitsu",
+    legend: ["Partie 1 : frappes de poing et de pied", "Partie 2 : saisies et projections", "Partie 3 : combat au sol", "Full ippon : marquer un ippon dans les trois parties", "Tatami"],
+  },
+  "judo-jujitsu--kendo": {
+    cap: "Une frappe à la tête au kendo",
+    legend: ["Shinai : sabre en bambou", "Frappe à la tête (men), avec un cri", "Cibles autorisées : tête, poignets, flanc, gorge", "Armure (bogu) et pantalon large (hakama)", "Aire de combat en parquet"],
+  },
+  "judo-jujitsu--self-defense": {
+    cap: "Se dégager d'une saisie de poignet",
+    legend: ["L'agresseur saisit le poignet", "Dégagement : on tourne le bras vers le pouce de l'agresseur", "On recule et on garde ses distances", "Garde haute, mains ouvertes", "Tatami"],
+  },
+  "judo-jujitsu--kata": {
+    cap: "Tori et uke au salut avant un kata",
+    legend: ["Tori exécute la technique", "Uke attaque dans un ordre précis", "Distance et rythme codifiés", "Juges qui notent la justesse et l'harmonie", "Tatami"],
+  },
+  "judo-jujitsu--iaido": {
+    cap: "Les quatre temps d'une forme de iaido",
+    legend: ["Nukitsuke : dégainer en coupant", "Kiritsuke : coupe de haut en bas", "Chiburi : on secoue la lame", "Noto : on rengaine lentement", "Iaito : sabre non affûté, pratiqué seul"],
+  },
+  "judo-jujitsu--ne-waza": {
+    cap: "Le combat au sol (ne-waza)",
+    legend: ["Départ à genoux, face à face", "Immobilisation : le dos du partenaire reste au sol", "Clé ou étranglement : on tape pour abandonner", "Tatami"],
+  },
+  "judo-jujitsu--kyudo": {
+    cap: "Un tir de kyudo",
+    legend: ["Yumi : arc asymétrique de plus de 2 m", "Kai : pleine allonge avant le lâcher", "Mato : cible de 36 cm", "Azuchi : butte de sable derrière les cibles", "28 m entre le pas de tir et la cible"],
+  },
+  "judo-jujitsu--sport-chanbara": {
+    cap: "Un échange de sport chanbara",
+    legend: ["Sabre en mousse (choken, le sabre long)", "Casque à visière grillagée", "Une touche valable suffit pour gagner l'échange", "Plusieurs armes : sabre court, double sabre, bâton…", "Aire de combat"],
+  },
+  "judo-jujitsu--jodo": {
+    cap: "Jo contre sabre au jodo",
+    legend: ["Jo : bâton de bois de 128 cm", "Bokken : sabre en bois", "Maai : la bonne distance entre les deux", "Formes codifiées réalisées à deux", "Parquet"],
+  },
+  "judo-jujitsu--jiu-jitsu-bresilien": {
+    cap: "La garde fermée au jiu-jitsu brésilien",
+    legend: ["Garde fermée : jambes croisées autour de l'adversaire", "Passer la garde rapporte des points", "Soumission : clé ou étranglement, on tape pour abandonner", "Kimono (gi) avec ceinture, ou sans (no-gi)", "Tatami"],
+  },
+  "judo-jujitsu--naginata": {
+    cap: "Une frappe au tibia en naginata",
+    legend: ["Naginata : arme longue à lame en bambou", "Frappe au tibia (sune)", "Protège-tibias (suneate) avec l'armure", "Autres cibles : tête, poignets, flanc, gorge", "Parquet"],
+  },
+  "ski--ski-alpin": {
+    cap: "Le slalom et le géant",
+    legend: ["Départ", "Slalom : piquets rapprochés, virages courts", "Géant : portes larges, virages plus amples", "Trajectoire du skieur", "Arrivée chronométrée"],
+  },
+  "ski--snowboard": {
+    cap: "Un snowpark et un parcours de boardercross",
+    legend: ["Tremplin (kicker) pour les sauts", "Rail et box pour glisser", "Halfpipe", "Parcours de boardercross", "Snowboarder, les deux pieds sur la même planche"],
+  },
+  "ski--ski-de-fond": {
+    cap: "Le classique et le skating",
+    legend: ["Traces creusées pour le style classique", "Pas alternatif : bras et jambe opposés", "Skating : poussée sur le côté, comme un patineur", "Bâtons longs pour pousser", "Piste damée et balisée"],
+  },
+  "ski--ski-de-randonnee": {
+    cap: "Une sortie de ski de randonnée",
+    legend: ["Montée avec des peaux de phoque sous les skis", "Conversions : virages en épingle dans la pente", "Au sommet, on retire les peaux", "Descente en neige naturelle", "Détecteur de victimes d'avalanche, pelle et sonde dans le sac"],
+  },
+  "ski--biathlon": {
+    cap: "Le stade de biathlon",
+    legend: ["Boucle de ski de fond, en skating", "Pas de tir", "Cinq cibles par tir, couché ou debout", "Anneau de pénalité pour chaque cible manquée", "Zone de départ et d'arrivée"],
+  },
+  "ski--biathlon-running": {
+    cap: "Le stade de biathlon running",
+    legend: ["Boucle de course à pied", "Pas de tir", "Carabine laser ou à air comprimé", "Cinq cibles par tir, couché ou debout", "Boucle de pénalité pour chaque cible manquée"],
+  },
+  "ski--rollerski": {
+    cap: "Le rollerski sur route",
+    legend: ["Rollerskis : skis courts montés sur roues", "Bâtons à pointe en carbure pour accrocher le bitume", "Casque obligatoire", "Route calme ou piste dédiée"],
+  },
+  "ski--ski-freestyle": {
+    cap: "Une descente de bosses",
+    legend: ["Départ", "Champ de bosses : virages rapides et serrés", "Premier saut", "Second saut", "Juges : virages, sauts et vitesse"],
+  },
+  "ski--telemark": {
+    cap: "La position du télémark",
+    legend: ["Talon libre : seule la pointe de la chaussure est fixée", "Genou arrière fléchi, presque au sol", "Le pied avant change à chaque virage", "En course : virage relevé et saut sur le parcours"],
+  },
+  "ski--randonnee-nordique": {
+    cap: "Une sortie de randonnée nordique",
+    legend: ["Skis plus larges, avec des écailles pour monter", "Itinéraire hors traces, en forêt ou sur les plateaux", "Sac à dos avec de quoi boire, manger et se couvrir", "Carte et balisage pour s'orienter"],
+  },
+  "ski--ski-sur-herbe": {
+    cap: "Le ski sur herbe",
+    legend: ["Pente herbeuse", "Skis courts à chenilles", "Portes de slalom ou de géant", "Casque et protections"],
+  },
+  "ski--saut-a-ski": {
+    cap: "Le profil d'un tremplin de saut",
+    legend: ["Élan : la piste où l'on prend de la vitesse", "Table : le point de décollage", "Vol : skis ouverts en V", "Point K : repère de la distance de référence", "Réception en position de télémark"],
+  },
+  "ski--combine-nordique": {
+    cap: "Le saut puis la course en départ décalé",
+    legend: ["D'abord le saut à ski", "Les points du saut deviennent des secondes d'écart", "Départ décalé de la course de ski de fond", "Le premier qui franchit la ligne gagne"],
+  },
+  "ski--ski-de-vitesse": {
+    cap: "La piste de ski de vitesse",
+    legend: ["Départ en haut d'une pente très raide", "Position en œuf pour fendre l'air", "Zone chronométrée : on y mesure la vitesse", "Zone de freinage, plus plate", "Combinaison et casque aérodynamiques"],
+  },
+  "ski--hors-piste-freeride": {
+    cap: "Une descente hors piste en sécurité",
+    legend: ["Face hors piste en neige naturelle", "On observe la pente avant de s'engager", "Détecteur de victimes d'avalanche, pelle et sonde", "On descend un par un", "Point de regroupement à l'abri"],
+  },
+  "ski--ski-forme": {
+    cap: "Une séance de ski forme",
+    legend: ["Moniteur ou moniteur fédéral du club", "Petit groupe de même niveau", "Exercices techniques sur la piste", "Pause pour récupérer et échanger"],
+  },
+  "ski--ski-sante": {
+    cap: "Une séance de ski santé",
+    legend: ["Piste facile ou piste de ski de fond", "Éducateur formé au sport santé", "Pauses régulières", "Chacun à son rythme"],
+  },
 };

@@ -4915,7 +4915,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Loisir"
     ],
-    "schema": "handball"
+    "schema": "handball--handball-a-7"
   },
   "handball--hand-a-4": {
     "accroche": "Un handball sur petit terrain, à 4 contre 4 : on touche plus le ballon et on marque plus.",
@@ -4934,7 +4934,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Découverte",
       "Loisir"
     ],
-    "schema": null
+    "schema": "handball--hand-a-4"
   },
   "handball--handfit": {
     "accroche": "Le handball version santé : renforcement, cardio et ballon, sans compétition.",
@@ -4953,7 +4953,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Santé",
       "Loisir"
     ],
-    "schema": null
+    "schema": "handball--handfit"
   },
   "handball--beach-handball": {
     "accroche": "Le handball sur sable, spectaculaire, où les buts acrobatiques valent double.",
@@ -4973,7 +4973,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Plein air"
     ],
-    "schema": null
+    "schema": "handball--beach-handball"
   },
   "plongee-et-sports-sous-marins--plongee-sous-marine": {
     "accroche": "Respirer sous l'eau et découvrir un monde silencieux : la plongée avec bouteille, en toute sécurité.",
@@ -5355,7 +5355,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Enfants"
     ],
-    "schema": "judo-jujitsu"
+    "schema": "judo-jujitsu--judo"
   },
   "judo-jujitsu--taiso": {
     "accroche": "La préparation physique du judo, sans combat ni chute : idéal pour se remettre en forme.",
@@ -5374,7 +5374,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Santé",
       "Loisir"
     ],
-    "schema": null
+    "schema": "judo-jujitsu--taiso"
   },
   "judo-jujitsu--jujitsu": {
     "accroche": "L'art de se défendre en combinant coups, projections et contrôles au sol.",
@@ -5393,7 +5393,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Self-défense"
     ],
-    "schema": "judo-jujitsu"
+    "schema": "judo-jujitsu--jujitsu"
   },
   "judo-jujitsu--kendo": {
     "accroche": "L'escrime japonaise : sabre de bambou, armure, cris et précision.",
@@ -5412,7 +5412,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Technique"
     ],
-    "schema": null
+    "schema": "judo-jujitsu--kendo"
   },
   "judo-jujitsu--self-defense": {
     "accroche": "Apprendre des gestes simples et efficaces pour se protéger.",
@@ -5431,7 +5431,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Self-défense"
     ],
-    "schema": "judo-jujitsu"
+    "schema": "judo-jujitsu--self-defense"
   },
   "judo-jujitsu--kata": {
     "accroche": "Des enchaînements codifiés réalisés à deux, notés sur leur précision et leur beauté.",
@@ -5450,7 +5450,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Technique"
     ],
-    "schema": "judo-jujitsu"
+    "schema": "judo-jujitsu--kata"
   },
   "judo-jujitsu--iaido": {
     "accroche": "L'art de dégainer et de trancher au sabre, en gestes lents et précis.",
@@ -5468,7 +5468,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Technique"
     ],
-    "schema": null
+    "schema": "judo-jujitsu--iaido"
   },
   "judo-jujitsu--ne-waza": {
     "accroche": "Le combat entièrement au sol : immobilisations, clés et étranglements.",
@@ -5486,7 +5486,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Compétition"
     ],
-    "schema": "judo-jujitsu"
+    "schema": "judo-jujitsu--ne-waza"
   },
   "judo-jujitsu--kyudo": {
     "accroche": "Le tir à l'arc japonais, pratiqué comme une voie de concentration.",
@@ -5504,7 +5504,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Technique"
     ],
-    "schema": null
+    "schema": "judo-jujitsu--kyudo"
   },
   "judo-jujitsu--sport-chanbara": {
     "accroche": "Le combat au sabre en mousse : ludique, rapide et sans danger.",
@@ -5524,7 +5524,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Enfants",
       "Compétition"
     ],
-    "schema": null
+    "schema": "judo-jujitsu--sport-chanbara"
   },
   "judo-jujitsu--jodo": {
     "accroche": "L'art du bâton face au sabre, en formes codifiées.",
@@ -5542,7 +5542,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Technique"
     ],
-    "schema": null
+    "schema": "judo-jujitsu--jodo"
   },
   "judo-jujitsu--jiu-jitsu-bresilien": {
     "accroche": "Le combat au sol en kimono, centré sur les clés et les étranglements.",
@@ -5560,7 +5560,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Compétition"
     ],
-    "schema": null
+    "schema": "judo-jujitsu--jiu-jitsu-bresilien"
   },
   "judo-jujitsu--naginata": {
     "accroche": "Un art martial japonais pratiqué avec une longue hallebarde en bois.",
@@ -5578,7 +5578,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Technique"
     ],
-    "schema": null
+    "schema": "judo-jujitsu--naginata"
   },
   "taekwondo--body-taekwondo": {
     "accroche": "Un cours de fitness en musique, inspiré des coups de pied et de poing du taekwondo.",
@@ -5917,7 +5917,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Loisir"
     ],
-    "schema": "ski"
+    "schema": "ski--ski-alpin"
   },
   "ski--snowboard": {
     "accroche": "Glisser sur une planche unique : en piste, en snowpark ou en boardercross.",
@@ -5936,7 +5936,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Compétition"
     ],
-    "schema": null
+    "schema": "ski--snowboard"
   },
   "ski--ski-de-fond": {
     "accroche": "Le ski nordique, sur pistes damées : un des sports d'endurance les plus complets.",
@@ -5956,7 +5956,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Santé"
     ],
-    "schema": null
+    "schema": "ski--ski-de-fond"
   },
   "ski--ski-de-randonnee": {
     "accroche": "Monter avec des peaux sous les skis, puis redescendre en neige naturelle.",
@@ -5975,7 +5975,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Plein air",
       "Compétition"
     ],
-    "schema": null
+    "schema": "ski--ski-de-randonnee"
   },
   "ski--biathlon": {
     "accroche": "Ski de fond et tir à la carabine : il faut aller vite, puis se calmer pour viser juste.",
@@ -5993,7 +5993,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Compétition"
     ],
-    "schema": "tir-sportif"
+    "schema": "ski--biathlon"
   },
   "ski--rollerski": {
     "accroche": "Des skis à roulettes pour s'entraîner au ski de fond toute l'année.",
@@ -6012,7 +6012,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Loisir"
     ],
-    "schema": null
+    "schema": "ski--rollerski"
   },
   "ski--ski-freestyle": {
     "accroche": "Sauts, figures et créativité : le ski version acrobatique.",
@@ -6031,7 +6031,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Loisir"
     ],
-    "schema": null
+    "schema": "ski--ski-freestyle"
   },
   "ski--telemark": {
     "accroche": "Une technique ancienne et élégante, talon libre et genou fléchi.",
@@ -6050,7 +6050,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Technique"
     ],
-    "schema": null
+    "schema": "ski--telemark"
   },
   "ski--randonnee-nordique": {
     "accroche": "Randonner sur des skis de fond hors des pistes damées.",
@@ -6069,7 +6069,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Plein air"
     ],
-    "schema": null
+    "schema": "ski--randonnee-nordique"
   },
   "ski--ski-sur-herbe": {
     "accroche": "Le ski alpin sans neige : on dévale des pentes d'herbe l'été.",
@@ -6088,7 +6088,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Loisir"
     ],
-    "schema": null
+    "schema": "ski--ski-sur-herbe"
   },
   "ski--saut-a-ski": {
     "accroche": "S'élancer d'un tremplin et voler le plus loin possible.",
@@ -6107,7 +6107,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Haut niveau"
     ],
-    "schema": null
+    "schema": "ski--saut-a-ski"
   },
   "ski--combine-nordique": {
     "accroche": "Saut à ski puis course de ski de fond : un des sports les plus complets de l'hiver.",
@@ -6126,7 +6126,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Haut niveau"
     ],
-    "schema": null
+    "schema": "ski--combine-nordique"
   },
   "ski--ski-de-vitesse": {
     "accroche": "Descendre tout droit le plus vite possible : la discipline la plus rapide sur la neige.",
@@ -6144,7 +6144,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Compétition"
     ],
-    "schema": null
+    "schema": "ski--ski-de-vitesse"
   },
   "ski--biathlon-running": {
     "accroche": "La version estivale du biathlon : course à pied et tir.",
@@ -6163,7 +6163,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition",
       "Loisir"
     ],
-    "schema": null
+    "schema": "ski--biathlon-running"
   },
   "ski--hors-piste-freeride": {
     "accroche": "Skier en neige vierge, loin des pistes balisées, avec un encadrement et le bon matériel.",
@@ -6182,7 +6182,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Plein air",
       "Formation"
     ],
-    "schema": null
+    "schema": "ski--hors-piste-freeride"
   },
   "ski--ski-forme": {
     "accroche": "Skier pour le plaisir et la forme, sans compétition.",
@@ -6201,7 +6201,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Santé"
     ],
-    "schema": null
+    "schema": "ski--ski-forme"
   },
   "ski--ski-sante": {
     "accroche": "Le ski adapté aux personnes qui reprennent une activité ou ont une fragilité de santé.",
@@ -6219,7 +6219,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     "tags": [
       "Santé"
     ],
-    "schema": null
+    "schema": "ski--ski-sante"
   },
   "sports-de-glace--patinage-artistique": {
     "accroche": "Sauts, pirouettes et chorégraphies en musique : la grâce et la puissance sur glace.",
