@@ -351,6 +351,13 @@
       "when": 1797325000000,
       "tag": "0049_admin_delete_submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1797420000000,
+      "tag": "0050_clubs_cleanup",
+      "breakpoints": true
     }
   ]
 }
