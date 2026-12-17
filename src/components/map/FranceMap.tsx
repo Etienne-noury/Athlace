@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
-import L from "leaflet";
-import { MapPin, Loader2 } from "lucide-react";
+import maplibregl from "maplibre-gl";
+import { MapPin, Loader2, Plus, Minus, Navigation2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchEnrichedClubs } from "@/lib/api/enriched-clubs";
 import { fetchClubsNear } from "@/lib/api/geo-search";
@@ -10,19 +10,9 @@ import type { EnrichedClub } from "@/lib/api/enriched-clubs";
 import { getDisciplineById, getDisciplineQueryNames, getSubDisciplineValue } from "@/data/disciplines";
 import { getDepartmentCodesByRegionName } from "@/lib/geo";
 import { useAvailableDisciplines } from "@/hooks/useAvailableDisciplines";
-import "leaflet/dist/leaflet.css";
-import "leaflet.markercluster";
-
-// Fix Leaflet default marker icons (Vite bundling)
-delete (L.Icon.Default.prototype as unknown as { _getIconUrl?: unknown })._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png",
-  iconUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png",
-  shadowUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png",
-});
+import "maplibre-gl/dist/maplibre-gl.css";
+import { athlaceMapStyle, MAP_ATTRIBUTION } from "./athlace-map-style";
+import { athlacePinElement, distanceMeters, fitArea, hoverLabel, leafletZoom, mapZoom, wrap } from "./map-helpers";
 
 const FRANCE_CENTER: [number, number] = [46.603354, 1.888334];
 const FRANCE_ZOOM = 6;
@@ -56,15 +46,19 @@ interface MapPoint { id: string; lat: number; lng: number }
 /** Zone affichée par la carte : bornes, centre et rayon (centre vers le bord le plus proche). */
 export interface MapView { latMin: number; latMax: number; lngMin: number; lngMax: number; lat: number; lng: number; radiusKm: number }
 
-/** Pin Athlace : le logo (symbole Atlas) détouré de blanc avec ombre ; version nuit quand le club est survolé. */
-const athlacePin = () => L.divIcon({
-  html: '<img class="pin-default" src="/logos/symbole-bleu-lime.png" alt="" draggable="false" /><img class="pin-active" src="/logos/symbole-nuit.png" alt="" draggable="false" />',
-  className: "athlace-pin",
-  iconSize: L.point(24, 44),
-  iconAnchor: L.point(12, 44),
-  popupAnchor: L.point(0, -40),
-  tooltipAnchor: L.point(12, -24),
-});
+/** Bulle de regroupement (même rendu qu'avant : classe athlace-cluster). */
+function clusterElement(count: number, size: number, tier: string, label: string, ariaLabel: string) {
+  const el = document.createElement("div");
+  el.className = `athlace-cluster athlace-cluster--${tier}`;
+  el.style.width = `${size}px`;
+  el.style.height = `${size}px`;
+  el.title = ariaLabel;
+  const span = document.createElement("span");
+  span.setAttribute("aria-label", ariaLabel);
+  span.textContent = label;
+  el.appendChild(span);
+  return el;
+}
 interface Proximity { lat: number; lng: number; radiusKm: number }
 const WORLD_BOUNDS = { latMin: -90, latMax: 90, lngMin: -180, lngMax: 180 };
 
@@ -133,9 +127,9 @@ export function FranceMap({
   onViewChangeRef.current = onViewChange;
   const onClubHoverRef = useRef(onClubHover);
   onClubHoverRef.current = onClubHover;
-  const hoverPin = (marker: L.Marker, id: string) => {
-    marker.on("mouseover", () => onClubHoverRef.current?.(id));
-    marker.on("mouseout", () => onClubHoverRef.current?.(null));
+  const hoverPin = (el: HTMLElement, id: string) => {
+    el.addEventListener("mouseenter", () => onClubHoverRef.current?.(id));
+    el.addEventListener("mouseleave", () => onClubHoverRef.current?.(null));
   };
   // Les déplacements faits par le code (recentrage) ne doivent pas être pris pour un geste du visiteur.
   const programmaticRef = useRef(false);
@@ -145,10 +139,15 @@ export function FranceMap({
     setTimeout(() => { programmaticRef.current = false; }, 0);
   };
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const mapRef = useRef<L.Map | null>(null);
-  const layerRef = useRef<L.LayerGroup | null>(null);
-  const resultClustersRef = useRef<L.MarkerClusterGroup | null>(null);
-  const resultMarkersRef = useRef(new Map<string, L.Marker>());
+  const mapRef = useRef<maplibregl.Map | null>(null);
+  // Marqueurs affichés (bulles, pins) : retirés et recréés à chaque mise à jour, comme l'ancien calque Leaflet.
+  const markersRef = useRef<maplibregl.Marker[]>([]);
+  const clearMarkers = () => { markersRef.current.forEach((m) => m.remove()); markersRef.current = []; };
+  const addMarker = (marker: maplibregl.Marker) => { if (mapRef.current) { marker.addTo(mapRef.current); markersRef.current.push(marker); } return marker; };
+  const resultMarkersRef = useRef(new Map<string, HTMLElement>());
+  const [styleReady, setStyleReady] = useState(false);
+  const [pitched, setPitched] = useState(false);
+  const [bearing, setBearing] = useState(0);
   const [bounds, setBounds] = useState<{ latMin: number; latMax: number; lngMin: number; lngMax: number } | null>(null);
   const [zoom, setZoom] = useState<number>(FRANCE_ZOOM);
 
@@ -225,11 +224,11 @@ export function FranceMap({
     if (proximity) {
       const latitudeDelta = proximity.radiusKm / 111;
       const longitudeDelta = latitudeDelta / Math.cos(proximity.lat * Math.PI / 180);
-      map.fitBounds([[proximity.lat - latitudeDelta, proximity.lng - longitudeDelta], [proximity.lat + latitudeDelta, proximity.lng + longitudeDelta]], { padding: [30, 30], maxZoom: INDIVIDUAL_ZOOM, animate: false });
+      fitArea(map, [[proximity.lat - latitudeDelta, proximity.lng - longitudeDelta], [proximity.lat + latitudeDelta, proximity.lng + longitudeDelta]], 30, INDIVIDUAL_ZOOM, false);
     } else {
       const points = needsFilteredPoints ? filteredPoints ?? [] : extentCells ?? [];
-      if (points.length) map.fitBounds(L.latLngBounds(points.map((point) => [point.lat, point.lng] as [number, number])), { padding: [30, 30], maxZoom: INDIVIDUAL_ZOOM, animate: false });
-      else map.setView(FRANCE_CENTER, FRANCE_ZOOM, { animate: false });
+      if (points.length) fitArea(map, points.map((point) => [point.lat, point.lng] as [number, number]), 30, INDIVIDUAL_ZOOM, false);
+      else map.jumpTo({ center: [FRANCE_CENTER[1], FRANCE_CENTER[0]], zoom: mapZoom(FRANCE_ZOOM) });
     }
     });
   }, [filterKey, searchMode, searchReady, needsFilteredPoints, filteredPoints, extentCells, proximity, bounds, autoFit]);
@@ -240,35 +239,36 @@ export function FranceMap({
     if (!map || !focusRequest) return;
     const latitudeDelta = focusRequest.radiusKm / 111;
     const longitudeDelta = latitudeDelta / Math.cos(focusRequest.lat * Math.PI / 180);
-    map.fitBounds([[focusRequest.lat - latitudeDelta, focusRequest.lng - longitudeDelta], [focusRequest.lat + latitudeDelta, focusRequest.lng + longitudeDelta]], { padding: [0, 0] });
+    fitArea(map, [[focusRequest.lat - latitudeDelta, focusRequest.lng - longitudeDelta], [focusRequest.lat + latitudeDelta, focusRequest.lng + longitudeDelta]], 0, 22, true);
   }, [focusRequest]);
 
   // Zone de recherche : cercle du rayon + point au centre (ville saisie ou position du visiteur).
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !proximity) return;
+    if (!map || !styleReady || !proximity) return;
     const css = getComputedStyle(document.documentElement);
     const primary = `hsl(${css.getPropertyValue("--primary").trim()})`;
-    const white = `hsl(${css.getPropertyValue("--blanc").trim()})`;
-    const zone = L.layerGroup([
-      L.circle([proximity.lat, proximity.lng], {
-        radius: proximity.radiusKm * 1000,
-        color: primary,
-        weight: 1.5,
-        fillOpacity: 0.06,
-        interactive: false,
-      }),
-      L.circleMarker([proximity.lat, proximity.lng], {
-        radius: 7,
-        color: white,
-        weight: 2,
-        fillColor: primary,
-        fillOpacity: 1,
-        interactive: false,
-      }),
-    ]).addTo(map);
-    return () => { zone.remove(); };
-  }, [proximity?.lat, proximity?.lng, proximity?.radiusKm]);
+    const steps = 96;
+    const ring: [number, number][] = [];
+    for (let i = 0; i <= steps; i++) {
+      const a = (i / steps) * 2 * Math.PI;
+      const dLat = (proximity.radiusKm / 111.32) * Math.sin(a);
+      const dLng = (proximity.radiusKm / (111.32 * Math.cos(proximity.lat * Math.PI / 180))) * Math.cos(a);
+      ring.push([proximity.lng + dLng, proximity.lat + dLat]);
+    }
+    map.addSource("athlace-zone", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [ring] } } });
+    map.addLayer({ id: "athlace-zone-fill", type: "fill", source: "athlace-zone", paint: { "fill-color": primary, "fill-opacity": 0.06 } });
+    map.addLayer({ id: "athlace-zone-line", type: "line", source: "athlace-zone", paint: { "line-color": primary, "line-width": 1.5 } });
+    const dot = document.createElement("div");
+    dot.className = "athlace-zone-center";
+    const center = new maplibregl.Marker({ element: dot }).setLngLat([proximity.lng, proximity.lat]).addTo(map);
+    return () => {
+      center.remove();
+      if (map.getLayer("athlace-zone-fill")) map.removeLayer("athlace-zone-fill");
+      if (map.getLayer("athlace-zone-line")) map.removeLayer("athlace-zone-line");
+      if (map.getSource("athlace-zone")) map.removeSource("athlace-zone");
+    };
+  }, [proximity?.lat, proximity?.lng, proximity?.radiusKm, styleReady]);
 
   // Bulles agrégées côté base : le nombre affiché est le nombre exact de clubs.
   const { data: clusters = [], isFetching: isFetchingClusters } = useQuery({
@@ -295,10 +295,15 @@ export function FranceMap({
     enabled: clubs === undefined && bounds !== null && (searchMode || clusterMode) && subReady && searchReady && !needsFilteredPoints,
   });
 
+  // Mode « clubs fournis » : mêmes bulles et mêmes pins, calculés sur la liste reçue.
+  const inBounds = (lat: number, lng: number) => !!bounds && lat >= bounds.latMin && lat <= bounds.latMax && lng >= bounds.lngMin && lng <= bounds.lngMax;
+  const providedClubs = clubs?.filter((club) => Number.isFinite(club.coordinates.lat) && Number.isFinite(club.coordinates.lng) && club.coordinates.lat !== 0 && club.coordinates.lng !== 0);
   const visiblePoints = (filteredPoints ?? []).filter((point) => bounds && point.lat >= bounds.latMin && point.lat <= bounds.latMax && point.lng >= bounds.lngMin && point.lng <= bounds.lngMax);
-  const visibleClusters = needsFilteredPoints ? aggregatePoints(visiblePoints, gridPrecision(zoom) * (isSmallScreen ? 1.8 : 1)) : clusters;
+  const visibleClusters = providedClubs
+    ? aggregatePoints(providedClubs.filter((c) => inBounds(c.coordinates.lat, c.coordinates.lng)).map((c) => ({ id: c.id, ...c.coordinates })), gridPrecision(zoom) * (isSmallScreen ? 1.8 : 1))
+    : needsFilteredPoints ? aggregatePoints(visiblePoints, gridPrecision(zoom) * (isSmallScreen ? 1.8 : 1)) : clusters;
 
-  const { data: displayedClubs = [], isFetching: isFetchingClubs } = useQuery({
+  const { data: fetchedClubs = [], isFetching: isFetchingClubs } = useQuery({
     queryKey: ["clubs", "map", filterKey, bounds, searchMode, filteredPoints],
     queryFn: async () => {
       if (searchMode) {
@@ -333,76 +338,75 @@ export function FranceMap({
     enabled: clubs === undefined && bounds !== null && !clusterMode && subReady && searchReady && (!needsFilteredPoints || filteredPoints !== undefined),
   });
 
-  const locatedResults = clubs?.filter((club) => Number.isFinite(club.coordinates.lat) && Number.isFinite(club.coordinates.lng) && club.coordinates.lat !== 0 && club.coordinates.lng !== 0);
+  const displayedClubs = providedClubs ? providedClubs.filter((c) => inBounds(c.coordinates.lat, c.coordinates.lng)) : fetchedClubs;
+  const locatedResults = providedClubs;
   const totalInView = locatedResults ? locatedResults.length : (searchMode || clusterMode)
     ? visibleClusters.reduce((sum, cell) => sum + Number(cell.cnt), 0)
     : displayedClubs.length;
   const isFetching = clubs === undefined && (isFetchingPoints || (clusterMode ? isFetchingClusters : isFetchingClubs));
 
-  // Create the map once
+  // Création de la carte (MapLibre, fond « Plans » d'Athlace), une seule fois.
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
-
-    const map = L.map(containerRef.current, {
-      center: FRANCE_CENTER,
-      zoom: FRANCE_ZOOM,
-      zoomControl: true,
+    const map = new maplibregl.Map({
+      container: containerRef.current,
+      style: athlaceMapStyle(false),
+      center: [FRANCE_CENTER[1], FRANCE_CENTER[0]],
+      zoom: mapZoom(FRANCE_ZOOM),
+      maxPitch: 70,
+      attributionControl: false,
+      fadeDuration: 150,
+      dragRotate: true,
     });
-
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    }).addTo(map);
-
-    const layer = L.layerGroup().addTo(map);
+    map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: MAP_ATTRIBUTION }), "bottom-right");
     mapRef.current = map;
-    layerRef.current = layer;
+    map.once("load", () => setStyleReady(true));
 
     const updateBounds = () => {
       const b = map.getBounds();
-      const area = { latMin: b.getSouth(), latMax: b.getNorth(), lngMin: b.getWest(), lngMax: b.getEast() };
+      const area = {
+        latMin: Math.max(-90, b.getSouth()), latMax: Math.min(90, b.getNorth()),
+        lngMin: Math.max(-180, b.getWest()), lngMax: Math.min(180, b.getEast()),
+      };
       setBounds(area);
-      setZoom(map.getZoom());
+      setZoom(leafletZoom(map.getZoom()));
       return area;
     };
     const onMoveEnd = () => {
       const area = updateBounds();
       if (programmaticRef.current || !containerRef.current?.clientWidth) return;
       const c = map.getCenter();
-      const radiusKm = Math.min(map.distance(c, [c.lat, area.lngMax]), map.distance(c, [area.latMax, c.lng])) / 1000;
+      const radiusKm = Math.min(distanceMeters(c.lat, c.lng, c.lat, area.lngMax), distanceMeters(c.lat, c.lng, area.latMax, c.lng)) / 1000;
       onViewChangeRef.current?.({ ...area, lat: c.lat, lng: c.lng, radiusKm });
     };
+    const onRotate = () => { setBearing(map.getBearing()); setPitched(map.getPitch() >= 10); };
     updateBounds();
     map.on("moveend", onMoveEnd);
+    map.on("rotate", onRotate);
+    map.on("pitch", onRotate);
     const resizeObserver = new ResizeObserver(() => {
       moveProgrammatically(() => {
-        map.invalidateSize();
+        map.resize();
         updateBounds();
-        const results = resultClustersRef.current;
-        if (results && containerRef.current?.clientWidth && results.getLayers().length > 0) {
-          map.fitBounds(results.getBounds(), { padding: [40, 40], maxZoom: INDIVIDUAL_ZOOM, animate: false });
-        }
       });
     });
     resizeObserver.observe(containerRef.current);
 
     return () => {
-      map.off("moveend", onMoveEnd);
       resizeObserver.disconnect();
+      markersRef.current.forEach((m) => m.remove());
+      markersRef.current = [];
       map.remove();
       mapRef.current = null;
-      layerRef.current = null;
     };
   }, []);
 
   // Bulles de regroupement
   useEffect(() => {
     const map = mapRef.current;
-    const layer = layerRef.current;
-    if (!map || !layer || !clusterMode || clubs !== undefined) return;
+    if (!map || !clusterMode) return;
 
-    layer.clearLayers();
-
+    clearMarkers();
     resultMarkersRef.current.clear();
     // Un seul club dans la zone : directement le pin du club, cliquable, sans devoir zoomer.
     const openClub = (id: string) => (onClubClick ? onClubClick(id) : navigate(`/club/${encodeURIComponent(id)}`));
@@ -419,28 +423,29 @@ export function FranceMap({
     visibleClusters.forEach((cell) => {
       const count = Number(cell.cnt);
       if (count === 1) {
-        const marker = L.marker([cell.lat, cell.lng], { icon: athlacePin(), alt: "Club" });
+        const el = athlacePinElement("Club");
+        const label = hoverLabel(map, el, [cell.lng, cell.lat]);
         // Identité du club chargée une fois, au premier survol ou clic.
         let club: Promise<{ id: string; name: string } | null> | null = null;
         const resolve = () => (club ??= cell.id
           ? Promise.resolve({ id: cell.id, name: (clubs ?? []).find((c) => c.id === cell.id)?.name ?? '' })
           : findClubAt(cell));
         let hovered = false;
-        marker.on("mouseover", async () => {
+        el.addEventListener("mouseenter", async () => {
           hovered = true;
           const found = await resolve();
           if (!found || !hovered) return;
-          if (found.name && !marker.getTooltip()) marker.bindTooltip(found.name).openTooltip();
+          if (found.name) label.show(found.name);
           onClubHoverRef.current?.(found.id);
         });
-        marker.on("mouseout", () => { hovered = false; onClubHoverRef.current?.(null); });
-        marker.on("click", async () => {
+        el.addEventListener("mouseleave", () => { hovered = false; label.hide(); onClubHoverRef.current?.(null); });
+        el.addEventListener("click", async () => {
           const found = await resolve();
           if (found) openClub(found.id);
-          else map.setView([cell.lat, cell.lng], INDIVIDUAL_ZOOM);
+          else map.easeTo({ center: [cell.lng, cell.lat], zoom: mapZoom(INDIVIDUAL_ZOOM) });
         });
-        if (cell.id) resultMarkersRef.current.set(cell.id, marker);
-        marker.addTo(layer);
+        if (cell.id) resultMarkersRef.current.set(cell.id, el);
+        addMarker(new maplibregl.Marker({ element: wrap(el), anchor: "bottom" }).setLngLat([cell.lng, cell.lat]));
         return;
       }
       const baseSize = count < 10 ? 40 : count < 100 ? 52 : count < 1000 ? 64 : 76;
@@ -448,30 +453,21 @@ export function FranceMap({
       const tier = count < 10 ? "sm" : count < 100 ? "md" : "lg";
       const countLabel = count >= 1000 ? `${Math.round(count / 100) / 10}k` : String(count);
 
-      const marker = L.marker([cell.lat, cell.lng], {
-        icon: L.divIcon({
-          html: `<span aria-label="${count} clubs dans cette zone">${countLabel}</span>`,
-          className: `athlace-cluster athlace-cluster--${tier}`,
-          iconSize: L.point(size, size),
-        }),
-        title: `${count} clubs`,
+      const el = clusterElement(count, size, tier, countLabel, `${count} clubs dans cette zone`);
+      el.addEventListener("click", () => {
+        map.easeTo({ center: [cell.lng, cell.lat], zoom: mapZoom(Math.min(leafletZoom(map.getZoom()) + 2, INDIVIDUAL_ZOOM + 2)) });
       });
-
-      marker.on("click", () => {
-        map.setView([cell.lat, cell.lng], Math.min(map.getZoom() + 2, INDIVIDUAL_ZOOM + 2));
-      });
-
-      marker.addTo(layer);
+      addMarker(new maplibregl.Marker({ element: wrap(el) }).setLngLat([cell.lng, cell.lat]));
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [clusters, filteredPoints, bounds, clusterMode, isSmallScreen, clubs, onClubClick]);
+  }, [clusters, filteredPoints, bounds, clusterMode, isSmallScreen, clubs, onClubClick, styleReady]);
 
   // Marqueurs individuels (zoom quartier)
   useEffect(() => {
-    const layer = layerRef.current;
-    if (!layer || clusterMode || clubs !== undefined) return;
+    const map = mapRef.current;
+    if (!map || clusterMode) return;
 
-    layer.clearLayers();
+    clearMarkers();
     resultMarkersRef.current.clear();
 
     // Plusieurs clubs exactement au même endroit : un seul marqueur avec le nombre, et la liste au clic.
@@ -483,14 +479,7 @@ export function FranceMap({
     byPosition.forEach((group) => {
       if (group.length < 2) return;
       const { lat, lng } = group[0].coordinates;
-      const marker = L.marker([lat, lng], {
-        icon: L.divIcon({
-          html: `<span aria-label="${group.length} clubs à cette adresse">${group.length}</span>`,
-          className: "athlace-cluster athlace-cluster--sm",
-          iconSize: L.point(36, 36),
-        }),
-        title: `${group.length} clubs à cette adresse`,
-      });
+      const el = clusterElement(group.length, 36, "sm", String(group.length), `${group.length} clubs à cette adresse`);
       const list = document.createElement("div");
       list.style.minWidth = "220px";
       const heading = document.createElement("div");
@@ -505,16 +494,16 @@ export function FranceMap({
         a.href = `/club/${encodeURIComponent(club.id)}`;
         a.textContent = `${club.name}, ${club.disciplineName}`;
         a.style.cssText = "display:block; padding:4px 0; color:hsl(var(--primary));";
-        if (searchMode && onClubClick) {
+        if (onClubClick) {
           a.addEventListener("click", (event) => { event.preventDefault(); onClubClick(club.id); });
         }
         li.appendChild(a);
         ul.appendChild(li);
       });
       list.appendChild(ul);
-      marker.bindPopup(list, { closeButton: true });
-      group.forEach((club) => resultMarkersRef.current.set(club.id, marker));
-      marker.addTo(layer);
+      const popup = new maplibregl.Popup({ closeButton: true, offset: 20, maxWidth: "280px", className: "athlace-popup" }).setDOMContent(list);
+      group.forEach((club) => resultMarkersRef.current.set(club.id, el));
+      addMarker(new maplibregl.Marker({ element: wrap(el) }).setLngLat([lng, lat]).setPopup(popup));
     });
 
     displayedClubs.forEach((club) => {
@@ -523,15 +512,16 @@ export function FranceMap({
       const discipline = getDisciplineById(club.discipline);
       const disciplineName = club.disciplineName;
 
-      const marker = L.marker([club.coordinates.lat, club.coordinates.lng], { title: club.name, alt: club.name, icon: athlacePin() });
-      if (searchMode) {
-        const tooltip = document.createElement('span');
-        tooltip.textContent = club.name;
-        marker.bindTooltip(tooltip);
-        marker.on('click', () => onClubClick?.(club.id));
-        hoverPin(marker, club.id);
-        resultMarkersRef.current.set(club.id, marker);
-        marker.addTo(layer);
+      const el = athlacePinElement(club.name);
+      const lngLat: [number, number] = [club.coordinates.lng, club.coordinates.lat];
+      if (searchMode || onClubClick) {
+        const label = hoverLabel(map, el, lngLat);
+        el.addEventListener('mouseenter', () => label.show(club.name));
+        el.addEventListener('mouseleave', () => label.hide());
+        el.addEventListener('click', () => onClubClick?.(club.id));
+        hoverPin(el, club.id);
+        resultMarkersRef.current.set(club.id, el);
+        addMarker(new maplibregl.Marker({ element: wrap(el), anchor: 'bottom' }).setLngLat(lngLat));
         return;
       }
 
@@ -558,88 +548,62 @@ export function FranceMap({
       link.textContent = "Voir le club";
       popup.append(tags, nameEl, placeEl, link);
 
-      marker.bindPopup(popup, { closeButton: true });
-      marker.addTo(layer);
+      addMarker(new maplibregl.Marker({ element: wrap(el), anchor: 'bottom' }).setLngLat(lngLat)
+        .setPopup(new maplibregl.Popup({ closeButton: true, offset: 40, maxWidth: "280px", className: "athlace-popup" }).setDOMContent(popup)));
     });
-  }, [displayedClubs, clusterMode, clubs, searchMode, onClubClick]);
+  }, [displayedClubs, clusterMode, clubs, searchMode, onClubClick, styleReady]);
 
-  // Même carte et mêmes bulles, mais regroupées uniquement sur la page de résultats.
+  // Clubs fournis par la page : cadrage sur leurs positions à chaque nouvelle liste.
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || clubs === undefined) return;
-    layerRef.current?.clearLayers();
-    const group = L.markerClusterGroup({
-      // Rayon de regroupement réduit au zoom quartier, mais jamais nul : des clubs déclarés à la même
-      // adresse (même gymnase, ou position approximative au centre de la commune) restent regroupés
-      // et s'écartent en éventail au clic au lieu de se superposer en un seul point.
-      maxClusterRadius: (zoom: number) => (zoom >= INDIVIDUAL_ZOOM ? 12 : isSmallScreen ? 65 : 55),
-      spiderfyOnMaxZoom: true,
-      spiderfyDistanceMultiplier: 1.6,
-      showCoverageOnHover: false,
-      iconCreateFunction: (cluster) => {
-        const count = cluster.getChildCount();
-        const size = count < 10 ? 40 : count < 100 ? 52 : 64;
-        return L.divIcon({
-          html: `<span aria-label="${count} clubs dans cette zone">${count}</span>`,
-          className: `athlace-cluster athlace-cluster--${count < 10 ? 'sm' : 'md'}`,
-          iconSize: L.point(size, size),
-        });
-      },
-    });
-    const markers = new Map<string, L.Marker>();
-    clubs.forEach((club) => {
-      const { lat, lng } = club.coordinates;
-      if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat === 0 || lng === 0) return;
-      const marker = L.marker([lat, lng], { title: club.name, alt: club.name, icon: athlacePin() });
-      const tooltip = document.createElement('span');
-      tooltip.textContent = club.name;
-      marker.bindTooltip(tooltip);
-      marker.on('click', () => onClubClick?.(club.id));
-      hoverPin(marker, club.id);
-      markers.set(club.id, marker);
-      group.addLayer(marker);
-    });
-    resultMarkersRef.current = markers;
-    resultClustersRef.current = group;
-    group.addTo(map);
+    if (!map || !providedClubs) return;
     moveProgrammatically(() => {
-      if (markers.size > 0) map.fitBounds(group.getBounds(), { padding: [40, 40], maxZoom: INDIVIDUAL_ZOOM, animate: false });
-      else map.setView(FRANCE_CENTER, FRANCE_ZOOM, { animate: false });
+      if (providedClubs.length) fitArea(map, providedClubs.map((c) => [c.coordinates.lat, c.coordinates.lng] as [number, number]), 40, INDIVIDUAL_ZOOM, false);
+      else map.jumpTo({ center: [FRANCE_CENTER[1], FRANCE_CENTER[0]], zoom: mapZoom(FRANCE_ZOOM) });
     });
-    return () => {
-      map.removeLayer(group);
-      resultMarkersRef.current.clear();
-      resultClustersRef.current = null;
-    };
-  }, [clubs, onClubClick, isSmallScreen]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clubs]);
 
   useEffect(() => {
-    const group = resultClustersRef.current;
     const clear = () => containerRef.current?.querySelectorAll('.athlace-result-highlight').forEach((node) => node.classList.remove('athlace-result-highlight'));
-    const highlight = () => {
-      clear();
-      const marker = highlightedClubId ? resultMarkersRef.current.get(highlightedClubId) : undefined;
-      if (marker) (group ? group.getVisibleParent(marker) : marker)?.getElement()?.classList.add('athlace-result-highlight');
-    };
-    highlight();
-    group?.on('animationend', highlight);
-    mapRef.current?.on('zoomend', highlight);
-    return () => {
-      group?.off('animationend', highlight);
-      mapRef.current?.off('zoomend', highlight);
-      clear();
-    };
-  }, [highlightedClubId, clubs, displayedClubs, clusterMode]);
+    clear();
+    const el = highlightedClubId ? resultMarkersRef.current.get(highlightedClubId) : undefined;
+    el?.classList.add('athlace-result-highlight');
+    return clear;
+  }, [highlightedClubId, clubs, displayedClubs, visibleClusters, clusterMode]);
 
   return (
     <div
       className={`relative rounded-2xl overflow-hidden border border-border shadow-lg ${className}`}
       style={{ height }}
     >
-      <div ref={containerRef} className="h-full w-full" />
+      <div ref={containerRef} className="athlace-map h-full w-full" />
+
+      {/* Contrôles de la carte (repris de la carte « Plans ») : zoom, vue 3D, boussole. */}
+      <div className="absolute right-3 top-3 z-10 flex flex-col gap-2.5">
+        <div className="athlace-map-ctrl flex flex-col overflow-hidden rounded-xl">
+          <button type="button" aria-label="Zoomer" onClick={() => mapRef.current?.zoomIn()}><Plus className="h-5 w-5" /></button>
+          <button type="button" aria-label="Dézoomer" onClick={() => mapRef.current?.zoomOut()}><Minus className="h-5 w-5" /></button>
+        </div>
+        <div className="athlace-map-ctrl flex flex-col overflow-hidden rounded-xl">
+          <button type="button" aria-label="Vue 3D" aria-pressed={pitched} className={pitched ? "is-on" : ""}
+            onClick={() => {
+              const map = mapRef.current;
+              if (!map) return;
+              const on = map.getPitch() < 10;
+              map.easeTo({ pitch: on ? 60 : 0, bearing: on ? map.getBearing() - 20 : 0, zoom: on ? Math.max(map.getZoom(), 16) : map.getZoom(), duration: 900 });
+            }}>3D</button>
+        </div>
+        {(Math.abs(bearing) >= 0.5 || pitched) && (
+          <button type="button" aria-label="Revenir au nord" className="athlace-map-ctrl h-11 w-11 rounded-full"
+            onClick={() => mapRef.current?.easeTo({ bearing: 0, pitch: 0, duration: 600 })}>
+            <Navigation2 className="mx-auto h-5 w-5 fill-destructive text-destructive" style={{ transform: `rotate(${-bearing}deg)` }} />
+          </button>
+        )}
+      </div>
 
       {isFetching && (
-        <div className="absolute top-4 right-4 bg-card rounded-pill px-3 py-2 shadow-lg border border-border z-[1000] flex items-center gap-2 text-sm">
+        <div className="absolute top-3 left-1/2 -translate-x-1/2 bg-card rounded-pill px-3 py-2 shadow-lg border border-border z-[1000] flex items-center gap-2 text-sm">
           <Loader2 className="w-4 h-4 animate-spin text-primary" />
           Chargement…
         </div>
