@@ -81,15 +81,15 @@ export const ClubPhotoCard = forwardRef<HTMLAnchorElement, Props>(function ClubP
           )}
         >
           {badge && !compact && (
-            <span className="absolute top-3 left-3 rounded-pill bg-blanc px-3 py-1 text-xs font-bold text-nuit shadow-sm">{badge}</span>
+            <span className={cn('absolute rounded-pill bg-blanc font-bold text-nuit shadow-sm', dense ? 'left-2 top-2 px-2 py-0.5 text-[11px]' : 'left-3 top-3 px-3 py-1 text-xs')}>{badge}</span>
           )}
         </ClubCardVisual>
         {/* Du plus sûr (nom, sport, lieu) au plus rare (âges, jours, prix), le prix en dernier comme sur Airbnb. */}
-        <div className={cn('min-w-0', compact ? 'py-1 pr-8' : dense ? 'pt-2 [&_p]:text-[13px] [&_p]:leading-5' : 'pt-3')}>
-          <div className="flex items-start justify-between gap-3">
-            <h3 className={cn('min-w-0 font-sans font-bold leading-snug', dense ? 'text-sm' : 'text-base', 'text-foreground line-clamp-2 group-hover:text-primary transition-colors')}>{club.name}</h3>
+        <div className={cn('min-w-0', compact ? 'py-1 pr-8' : dense ? 'pt-2 [&_p]:truncate [&_p]:text-xs [&_p]:leading-[18px] sm:[&_p]:text-[13px] sm:[&_p]:leading-5' : 'pt-3')}>
+          <div className={cn('flex items-start justify-between', dense ? 'gap-1.5' : 'gap-3')}>
+            <h3 className={cn('min-w-0 font-sans font-bold leading-snug', dense ? 'text-[13px] sm:text-sm' : 'text-base', 'text-foreground line-clamp-2 group-hover:text-primary transition-colors')}>{club.name}</h3>
             {distanceKm != null && (
-              <span className="shrink-0 pt-0.5 text-sm font-bold text-nuit">{distanceKm < 1 ? '< 1' : Math.round(distanceKm)} km</span>
+              <span className={cn('shrink-0 font-bold text-nuit', dense ? 'pt-px text-xs' : 'pt-0.5 text-sm')}>{distanceKm < 1 ? '< 1' : Math.round(distanceKm)} km</span>
             )}
           </div>
           <p className="text-sm text-nuit/70">
@@ -108,7 +108,7 @@ export const ClubPhotoCard = forwardRef<HTMLAnchorElement, Props>(function ClubP
       </Link>
       <FavoriteButton
         clubId={club.id}
-        className={cn('absolute z-10 px-2 py-2 shadow-sm', compact ? 'top-0 right-0' : 'top-3 right-3')}
+        className={cn('absolute z-10 px-2 py-2 shadow-sm', compact ? 'top-0 right-0' : dense ? 'top-2 right-2' : 'top-3 right-3')}
       />
     </div>
   );

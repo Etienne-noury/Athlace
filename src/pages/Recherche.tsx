@@ -435,7 +435,7 @@ export default function Recherche() {
                 <Button onClick={clearFilters}>Effacer les filtres</Button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-6">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-4 min-[1700px]:grid-cols-4">
                 {filteredClubs.map((club) => (
                   <ClubPhotoCard
                     key={club.id}
