@@ -89,6 +89,17 @@ export default function Recherche() {
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const clubRefs = useRef(new Map<string, HTMLAnchorElement>());
+  // Survol d'un pin : la fiche du club se met en avant dans la liste et défile dans la vue si besoin.
+  const hoverFromMap = useCallback((id: string | null) => {
+    setHoveredClubId(id);
+    const card = id ? clubRefs.current.get(id) : undefined;
+    const list = listRef.current;
+    if (!card || !list) return;
+    const c = card.getBoundingClientRect();
+    const l = list.getBoundingClientRect();
+    if (c.top < l.top || c.bottom > l.bottom) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, []);
+
   const selectMapClub = useCallback((id: string) => {
     if (!clubRefs.current.has(id)) {
       navigate(`/club/${id}`);
@@ -475,7 +486,7 @@ export default function Recherche() {
             proximity={!mapView && searchPosition && searchResult.radiusKm ? { lat: searchPosition.lat, lng: searchPosition.lng, radiusKm: searchResult.radiusKm } : undefined}
             autoFit={!mapView} onViewChange={setMapView} focusRequest={focusRequest}
             searchMode searchReady={!locationPending && cityReady && !isLoading}
-            highlightedClubId={hoveredClubId ?? selectedClubId} onClubClick={selectMapClub}
+            highlightedClubId={hoveredClubId ?? selectedClubId} onClubClick={selectMapClub} onClubHover={hoverFromMap}
             className="rounded-none border-0 border-l shadow-none" />
           {selectedClub && (
             <div className="absolute bottom-20 xl:bottom-6 left-1/2 -translate-x-1/2 z-[1000] w-[min(92%,420px)] rounded-2xl bg-blanc p-3 shadow-lg">

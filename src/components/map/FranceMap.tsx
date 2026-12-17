@@ -56,15 +56,14 @@ interface MapPoint { id: string; lat: number; lng: number }
 /** Zone affichée par la carte : bornes, centre et rayon (centre vers le bord le plus proche). */
 export interface MapView { latMin: number; latMax: number; lngMin: number; lngMax: number; lat: number; lng: number; radiusKm: number }
 
-/** Pin Athlace : le « A » du logotype (arche sans barre), en vectoriel, contour blanc et ombre portée. */
-const PIN_A_SVG = '<svg viewBox="-24 -24 453 480" aria-hidden="true"><path d="M163 5h77l165 427H285L217 125h-30L118 432H0z" /></svg>';
+/** Pin Athlace : le logo (symbole Atlas) détouré de blanc avec ombre ; version nuit quand le club est survolé. */
 const athlacePin = () => L.divIcon({
-  html: PIN_A_SVG,
+  html: '<img class="pin-default" src="/logos/symbole-bleu-lime.png" alt="" draggable="false" /><img class="pin-active" src="/logos/symbole-nuit.png" alt="" draggable="false" />',
   className: "athlace-pin",
-  iconSize: L.point(34, 36),
-  iconAnchor: L.point(17, 34),
-  popupAnchor: L.point(0, -32),
-  tooltipAnchor: L.point(16, -18),
+  iconSize: L.point(24, 44),
+  iconAnchor: L.point(12, 44),
+  popupAnchor: L.point(0, -40),
+  tooltipAnchor: L.point(12, -24),
 });
 interface Proximity { lat: number; lng: number; radiusKm: number }
 const WORLD_BOUNDS = { latMin: -90, latMax: 90, lngMin: -180, lngMax: 180 };
@@ -98,6 +97,8 @@ interface FranceMapProps {
   clubs?: EnrichedClub[];
   highlightedClubId?: string | null;
   onClubClick?: (clubId: string) => void;
+  /** Survol d'un pin de club (null quand la souris en sort) : la page peut mettre la fiche en avant. */
+  onClubHover?: (clubId: string | null) => void;
   /** Appelé quand le visiteur déplace ou zoome la carte (pas lors des recentrages automatiques). */
   onViewChange?: (view: MapView) => void;
   /** false : la carte garde la zone choisie par le visiteur au lieu de se recentrer sur les résultats. */
@@ -122,6 +123,7 @@ export function FranceMap({
   highlightedClubId,
   onClubClick,
   onViewChange,
+  onClubHover,
   autoFit = true,
   focusRequest,
   className = "",
@@ -129,6 +131,12 @@ export function FranceMap({
   const navigate = useNavigate();
   const onViewChangeRef = useRef(onViewChange);
   onViewChangeRef.current = onViewChange;
+  const onClubHoverRef = useRef(onClubHover);
+  onClubHoverRef.current = onClubHover;
+  const hoverPin = (marker: L.Marker, id: string) => {
+    marker.on("mouseover", () => onClubHoverRef.current?.(id));
+    marker.on("mouseout", () => onClubHoverRef.current?.(null));
+  };
   // Les déplacements faits par le code (recentrage) ne doivent pas être pris pour un geste du visiteur.
   const programmaticRef = useRef(false);
   const moveProgrammatically = (move: () => void) => {
@@ -400,21 +408,35 @@ export function FranceMap({
     const openClub = (id: string) => (onClubClick ? onClubClick(id) : navigate(`/club/${encodeURIComponent(id)}`));
     const findClubAt = async (cell: ClusterCell) => {
       const d = 0.00002;
-      let query = supabase.from('clubs_public').select('id')
+      let query = supabase.from('clubs_public').select('id, name')
         .gte('latitude', cell.lat - d).lte('latitude', cell.lat + d)
         .gte('longitude', cell.lng - d).lte('longitude', cell.lng + d).limit(1);
       if (disciplineNames.length) query = query.in('discipline', disciplineNames);
       if (subDiscipline) query = query.contains(disciplineNames.every((name) => name === 'Danse') ? 'dance_families' : 'sub_disciplines', [subDiscipline]);
       const { data } = await query;
-      return data?.[0]?.id ?? null;
+      return data?.[0] ?? null;
     };
     visibleClusters.forEach((cell) => {
       const count = Number(cell.cnt);
       if (count === 1) {
-        const marker = L.marker([cell.lat, cell.lng], { icon: athlacePin(), title: "Voir le club", alt: "Club" });
+        const marker = L.marker([cell.lat, cell.lng], { icon: athlacePin(), alt: "Club" });
+        // Identité du club chargée une fois, au premier survol ou clic.
+        let club: Promise<{ id: string; name: string } | null> | null = null;
+        const resolve = () => (club ??= cell.id
+          ? Promise.resolve({ id: cell.id, name: (clubs ?? []).find((c) => c.id === cell.id)?.name ?? '' })
+          : findClubAt(cell));
+        let hovered = false;
+        marker.on("mouseover", async () => {
+          hovered = true;
+          const found = await resolve();
+          if (!found || !hovered) return;
+          if (found.name && !marker.getTooltip()) marker.bindTooltip(found.name).openTooltip();
+          onClubHoverRef.current?.(found.id);
+        });
+        marker.on("mouseout", () => { hovered = false; onClubHoverRef.current?.(null); });
         marker.on("click", async () => {
-          const id = cell.id ?? await findClubAt(cell);
-          if (id) openClub(id);
+          const found = await resolve();
+          if (found) openClub(found.id);
           else map.setView([cell.lat, cell.lng], INDIVIDUAL_ZOOM);
         });
         if (cell.id) resultMarkersRef.current.set(cell.id, marker);
@@ -507,6 +529,7 @@ export function FranceMap({
         tooltip.textContent = club.name;
         marker.bindTooltip(tooltip);
         marker.on('click', () => onClubClick?.(club.id));
+        hoverPin(marker, club.id);
         resultMarkersRef.current.set(club.id, marker);
         marker.addTo(layer);
         return;
@@ -572,6 +595,7 @@ export function FranceMap({
       tooltip.textContent = club.name;
       marker.bindTooltip(tooltip);
       marker.on('click', () => onClubClick?.(club.id));
+      hoverPin(marker, club.id);
       markers.set(club.id, marker);
       group.addLayer(marker);
     });

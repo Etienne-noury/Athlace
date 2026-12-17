@@ -70,14 +70,14 @@ export const ClubPhotoCard = forwardRef<HTMLAnchorElement, Props>(function ClubP
         onMouseLeave={() => onHover?.(null)}
         onFocus={() => onHover?.(club.id)}
         onBlur={() => onHover?.(null)}
-        className={cn('group block scroll-mt-24 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary', compact && 'flex gap-3')}
+        className={cn('group block scroll-mt-24 rounded-2xl transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary', compact && 'flex gap-3', highlighted && '-translate-y-1')}
       >
         <ClubCardVisual
           club={club}
           className={cn(
             'rounded-2xl transition-shadow',
             compact ? 'h-24 w-28 shrink-0' : dense ? 'aspect-[16/11]' : 'aspect-[4/3]',
-            highlighted && 'ring-2 ring-primary ring-offset-2',
+            highlighted && 'ring-2 ring-primary ring-offset-2 shadow-lg',
           )}
         >
           {badge && !compact && (
