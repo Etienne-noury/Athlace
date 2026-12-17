@@ -5,17 +5,19 @@ import { Footer } from './Footer';
 
 interface LayoutProps {
   children: ReactNode;
+  /** Sur ordinateur, la page tient dans l'écran et ne défile pas (seuls ses blocs internes défilent), sans pied de page. */
+  desktopFixed?: boolean;
 }
 
-export function Layout({ children }: LayoutProps) {
+export function Layout({ children, desktopFixed }: LayoutProps) {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className={desktopFixed ? 'min-h-screen flex flex-col xl:h-dvh xl:min-h-0 xl:overflow-hidden' : 'min-h-screen flex flex-col'}>
       <AdminPreviewBar />
       <Header />
-      <main className="flex-1">
+      <main className={desktopFixed ? 'flex-1 xl:flex xl:min-h-0 xl:flex-col' : 'flex-1'}>
         {children}
       </main>
-      <Footer />
+      {desktopFixed ? <div className="xl:hidden"><Footer /></div> : <Footer />}
     </div>
   );
 }

@@ -16,34 +16,19 @@ import { slugifyDiscipline } from '@/data/disciplines';
 export function ClubCardVisual({ club, className, children }: { club: EnrichedClub; className?: string; children?: React.ReactNode }) {
   const [broken, setBroken] = useState(false);
   const [photoBroken, setPhotoBroken] = useState(false);
-  const [logoSize, setLogoSize] = useState<{ w: number; h: number } | null>(null);
   const logoUrl = useClubMediaUrl(club.logoUrl ?? null);
   const clubPhotoUrl = useClubMediaUrl(club.row?.photo_urls?.[0] ?? null);
   const logo = logoUrl && !broken ? logoUrl : null;
   const clubPhoto = clubPhotoUrl && !photoBroken ? clubPhotoUrl : null;
   const illustration = clubPhoto || logo ? undefined : sportCover(club.discipline ? slugifyDiscipline(club.discipline) : null);
   return (
-    <div className={cn('relative isolate overflow-hidden', logo && !clubPhoto ? 'bg-blanc' : 'bg-creme', className)}>
+    <div className={cn('relative overflow-hidden', logo && !clubPhoto ? 'bg-blanc' : 'bg-creme', className)}>
       {clubPhoto ? (
         <img src={clubPhoto} onError={() => setPhotoBroken(true)} alt={`Photo de ${club.name}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       ) : logo ? (
-        <>
-          {/* Fond propre à chaque club : son logo très agrandi et flouté, éclairci pour rester doux. */}
-          <img src={logo} alt="" aria-hidden="true" loading="lazy" decoding="async"
-            className="absolute inset-0 h-full w-full scale-150 object-cover opacity-85 blur-2xl saturate-200" />
-          <div className="absolute inset-0 bg-blanc/15" />
-          <div className="absolute inset-0 flex items-center justify-center p-[12%]">
-            {/* Logo net : affiché au plus à sa taille réelle (petits logos montés à 96 px au maximum).
-                Son fond blanc ou gris se fond dans la couleur derrière (multiply). */}
-            <img src={logo} onError={() => setBroken(true)} alt={`Logo de ${club.name}`} loading="lazy" decoding="async"
-              onLoad={(e) => setLogoSize({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
-              style={logoSize ? (() => {
-                const f = Math.max(1, 96 / Math.max(logoSize.w, logoSize.h, 1));
-                return { width: logoSize.w * f, height: logoSize.h * f };
-              })() : undefined}
-              className="relative max-h-full max-w-full object-contain mix-blend-multiply [filter:brightness(1.12)_contrast(1.1)]" />
-          </div>
-        </>
+        // Logo du club en fond, agrandi et flouté ; le logo net est en badge dans le coin (plus bas).
+        <img src={logo} onError={() => setBroken(true)} alt="" aria-hidden="true" loading="lazy" decoding="async"
+          className="absolute inset-0 h-full w-full scale-110 object-cover blur-[6px]" />
       ) : illustration ? (
         <>
           <img src={illustration.src} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
@@ -55,7 +40,7 @@ export function ClubCardVisual({ club, className, children }: { club: EnrichedCl
           <span className="text-3xl font-black text-bleu-athlace/40" aria-hidden>{club.disciplineName}</span>
         </div>
       )}
-      {logo && clubPhoto && (
+      {logo && (
         <div className="absolute bottom-2 left-2 h-12 w-12 rounded-xl bg-blanc p-1 shadow-sm">
           <img src={logo} onError={() => setBroken(true)} alt={`Logo de ${club.name}`} loading="lazy" className="h-full w-full object-contain" />
         </div>

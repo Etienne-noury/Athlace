@@ -89,15 +89,9 @@ export default function Recherche() {
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const clubRefs = useRef(new Map<string, HTMLAnchorElement>());
-  // Survol d'un pin : la fiche du club se met en avant dans la liste et défile dans la vue si besoin.
+  // Survol d'un pin : la fiche du club se met en avant dans la liste, sans rien faire défiler (page figée).
   const hoverFromMap = useCallback((id: string | null) => {
     setHoveredClubId(id);
-    const card = id ? clubRefs.current.get(id) : undefined;
-    const list = listRef.current;
-    if (!card || !list) return;
-    const c = card.getBoundingClientRect();
-    const l = list.getBoundingClientRect();
-    if (c.top < l.top || c.bottom > l.bottom) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, []);
 
   const selectMapClub = useCallback((id: string) => {
@@ -306,8 +300,8 @@ export default function Recherche() {
 
 
   return (
-    <Layout>
-      <div className="hidden xl:block sticky top-20 z-40 border-b border-border bg-blanc">
+    <Layout desktopFixed>
+      <div className="relative z-40 hidden shrink-0 border-b border-border bg-blanc xl:block">
         <div className="grid grid-cols-[minmax(220px,1.3fr)_minmax(0,2fr)_minmax(200px,1fr)_auto] items-end gap-4 px-6 py-4">
           <div className="min-w-0">
             <label className="mb-2 block text-sm font-bold">Recherche</label>
@@ -379,8 +373,8 @@ export default function Recherche() {
               </div>
             </SheetContent>
           </Sheet>
-      <div className="xl:grid xl:grid-cols-[minmax(0,55fr)_minmax(0,45fr)]">
-        <div ref={listRef} className={cn('min-w-0 px-4 py-6 pb-24 xl:px-6 xl:pb-8 xl:h-[calc(100dvh-192px)] xl:overflow-y-auto xl:overscroll-contain', mobileMap && 'hidden xl:block')}>
+      <div className="xl:grid xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] xl:grid-rows-[minmax(0,1fr)]">
+        <div ref={listRef} className={cn('min-w-0 px-4 py-6 pb-24 xl:px-6 xl:pb-8 xl:h-full xl:overflow-y-auto xl:overscroll-contain', mobileMap && 'hidden xl:block')}>
           <section className="mb-5">
             <h1 className="text-xl lg:text-2xl font-black text-foreground mb-1">{pageHeading}</h1>
             <p className="text-muted-foreground">
@@ -478,7 +472,7 @@ export default function Recherche() {
 
         </div>
         <aside aria-label="Carte des résultats" className={cn(
-          'xl:block xl:sticky xl:inset-auto xl:top-48 xl:self-start xl:h-[calc(100dvh-192px)]',
+          'xl:relative xl:block xl:inset-auto xl:h-full',
           mobileMap ? 'fixed inset-x-0 bottom-0 top-16 lg:top-20 z-30' : 'hidden',
         )}>
           <FranceMap height="100%" selectedDiscipline={selectedDiscipline} selectedSub={selectedSub}
