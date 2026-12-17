@@ -26,13 +26,13 @@ export function ClubCardVisual({ club, className, children }: { club: EnrichedCl
       {clubPhoto ? (
         <img src={clubPhoto} onError={() => setPhotoBroken(true)} alt={`Photo de ${club.name}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       ) : logo ? (
-        // Logo du club en fond, entier et légèrement flouté, sur ses propres couleurs très floutées
-        // pour remplir les côtés ; le logo net est en badge dans le coin (plus bas).
+        // Fond = couleur de fond du logo (son coin haut gauche étiré sur toute la card), logo entier
+        // plus petit et légèrement flouté au centre ; le logo net est en badge dans le coin (plus bas).
         <>
+          <div aria-hidden className="absolute inset-0 bg-no-repeat [background-position:0_0] [background-size:5000%_5000%]"
+            style={{ backgroundImage: `url("${logo.replace(/"/g, '%22')}")` }} />
           <img src={logo} onError={() => setBroken(true)} alt="" aria-hidden="true" loading="lazy" decoding="async"
-            className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl" />
-          <img src={logo} alt="" aria-hidden="true" loading="lazy" decoding="async"
-            className="absolute inset-0 m-auto h-[78%] w-[78%] object-contain blur-[3px] [mask-image:radial-gradient(closest-side,black_65%,transparent)]" />
+            className="absolute inset-0 m-auto h-[52%] w-[52%] object-contain blur-[2px]" />
         </>
       ) : illustration ? (
         <>
