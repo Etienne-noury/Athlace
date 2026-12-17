@@ -11,7 +11,7 @@ import { getDisciplineById, getDisciplineQueryNames, getSubDisciplineValue } fro
 import { getDepartmentCodesByRegionName } from "@/lib/geo";
 import { useAvailableDisciplines } from "@/hooks/useAvailableDisciplines";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { athlaceMapStyle, MAP_ATTRIBUTION } from "./athlace-map-style";
+import { athlaceMapStyle, MAP_ATTRIBUTION, registerMapProtocols, savedMapMode, saveMapMode, type MapMode } from "./athlace-map-style";
 import { athlacePinElement, distanceMeters, fitArea, hoverLabel, leafletZoom, mapZoom, wrap } from "./map-helpers";
 
 const FRANCE_CENTER: [number, number] = [46.603354, 1.888334];
@@ -146,8 +146,69 @@ export function FranceMap({
   const addMarker = (marker: maplibregl.Marker) => { if (mapRef.current) { marker.addTo(mapRef.current); markersRef.current.push(marker); } return marker; };
   const resultMarkersRef = useRef(new Map<string, HTMLElement>());
   const [styleReady, setStyleReady] = useState(false);
+  // Incrémenté à chaque chargement de fond (plan / satellite) : les calques ajoutés par le site sont alors remis.
+  const [styleVersion, setStyleVersion] = useState(0);
   const [pitched, setPitched] = useState(false);
   const [bearing, setBearing] = useState(0);
+  const [mode, setMode] = useState<MapMode>(savedMapMode);
+  const [t3d, setT3d] = useState(false);
+  const [modesOpen, setModesOpen] = useState(false);
+  const veilRef = useRef<HTMLDivElement>(null);
+  const restyleRef = useRef(0);
+  /* Changement de vue (repris de la carte de Malo) : on fige l'image actuelle, on recharge entièrement le style,
+     puis fondu vers la nouvelle vue dès qu'elle est prête. */
+  const restyle = (nextMode: MapMode, next3d: boolean) => {
+    const map = mapRef.current;
+    const veil = veilRef.current;
+    if (!map) return;
+    const id = ++restyleRef.current;
+    const go = (url: string | null) => {
+      if (url && veil) { veil.style.backgroundImage = `url(${url})`; veil.classList.add("on"); }
+      map.setStyle(athlaceMapStyle(false, nextMode, next3d), { diff: false });
+      const done = () => {
+        if (id !== restyleRef.current || !veil) return;
+        veil.classList.remove("on");
+        setTimeout(() => { if (id === restyleRef.current) veil.style.backgroundImage = ""; }, 400);
+      };
+      map.once("idle", done);
+      setTimeout(done, 2500);
+    };
+    let snapped = false;
+    map.once("render", () => {
+      if (snapped) return;
+      snapped = true;
+      let url: string | null = null;
+      try { url = map.getCanvas().toDataURL("image/jpeg", 0.8); } catch { /* image indisponible */ }
+      go(url);
+    });
+    map.triggerRepaint();
+    setTimeout(() => { if (!snapped) { snapped = true; go(null); } }, 250);
+  };
+  const chooseMode = (next: MapMode) => {
+    setModesOpen(false);
+    if (next === mode) return;
+    setMode(next);
+    saveMapMode(next);
+    restyle(next, t3d);
+  };
+  /* Le relief s'affiche en projection plane ; le globe revient quand on quitte la 3D. */
+  const toggle3d = () => {
+    const map = mapRef.current;
+    if (!map) return;
+    const next = !t3d;
+    setT3d(next);
+    const st = athlaceMapStyle(false, mode, next) as unknown as { projection: maplibregl.ProjectionSpecification; terrain?: maplibregl.TerrainSpecification; sky?: maplibregl.SkySpecification };
+    map.setProjection(st.projection);
+    map.setTerrain(st.terrain ?? null);
+    try { map.setSky(st.sky ?? {}); } catch { /* ciel non pris en charge */ }
+    map.easeTo({ pitch: next ? 65 : 0, bearing: next ? map.getBearing() - 20 : 0, zoom: next && mode === "plan" ? Math.max(map.getZoom(), 15.5) : map.getZoom(), duration: 1200 });
+  };
+  useEffect(() => {
+    if (!modesOpen) return;
+    const close = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest("[data-map-modes]")) setModesOpen(false); };
+    document.addEventListener("click", close);
+    return () => document.removeEventListener("click", close);
+  }, [modesOpen]);
   const [bounds, setBounds] = useState<{ latMin: number; latMax: number; lngMin: number; lngMax: number } | null>(null);
   const [zoom, setZoom] = useState<number>(FRANCE_ZOOM);
 
@@ -268,7 +329,7 @@ export function FranceMap({
       if (map.getLayer("athlace-zone-line")) map.removeLayer("athlace-zone-line");
       if (map.getSource("athlace-zone")) map.removeSource("athlace-zone");
     };
-  }, [proximity?.lat, proximity?.lng, proximity?.radiusKm, styleReady]);
+  }, [proximity?.lat, proximity?.lng, proximity?.radiusKm, styleReady, styleVersion]);
 
   // Bulles agrégées côté base : le nombre affiché est le nombre exact de clubs.
   const { data: clusters = [], isFetching: isFetchingClusters } = useQuery({
@@ -348,12 +409,13 @@ export function FranceMap({
   // Création de la carte (MapLibre, fond « Plans » d'Athlace), une seule fois.
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
+    registerMapProtocols();
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: athlaceMapStyle(false),
+      style: athlaceMapStyle(false, savedMapMode(), false),
       center: [FRANCE_CENTER[1], FRANCE_CENTER[0]],
       zoom: mapZoom(FRANCE_ZOOM),
-      maxPitch: 70,
+      maxPitch: 76,
       attributionControl: false,
       fadeDuration: 150,
       dragRotate: true,
@@ -361,6 +423,7 @@ export function FranceMap({
     map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: MAP_ATTRIBUTION }), "bottom-right");
     mapRef.current = map;
     map.once("load", () => setStyleReady(true));
+    map.on("style.load", () => setStyleVersion((v) => v + 1));
 
     const updateBounds = () => {
       const b = map.getBounds();
@@ -579,24 +642,35 @@ export function FranceMap({
     >
       <div ref={containerRef} className="athlace-map h-full w-full" />
 
-      {/* Contrôles de la carte (repris de la carte « Plans ») : zoom, vue 3D, boussole. */}
-      <div className="absolute right-3 top-3 z-10 flex flex-col gap-2.5">
+      <div ref={veilRef} aria-hidden="true" className="athlace-map-veil" />
+
+      {/* Contrôles de la carte (repris de la carte de Malo) : zoom, type de carte, vue 3D, boussole. */}
+      <div className="absolute right-3 top-3 z-10 flex flex-col gap-2.5" data-map-modes>
         <div className="athlace-map-ctrl flex flex-col overflow-hidden rounded-xl">
           <button type="button" aria-label="Zoomer" onClick={() => mapRef.current?.zoomIn()}><Plus className="h-5 w-5" /></button>
           <button type="button" aria-label="Dézoomer" onClick={() => mapRef.current?.zoomOut()}><Minus className="h-5 w-5" /></button>
         </div>
         <div className="athlace-map-ctrl flex flex-col overflow-hidden rounded-xl">
-          <button type="button" aria-label="Vue 3D" aria-pressed={pitched} className={pitched ? "is-on" : ""}
-            onClick={() => {
-              const map = mapRef.current;
-              if (!map) return;
-              const on = map.getPitch() < 10;
-              map.easeTo({ pitch: on ? 60 : 0, bearing: on ? map.getBearing() - 20 : 0, zoom: on ? Math.max(map.getZoom(), 16) : map.getZoom(), duration: 900 });
-            }}>3D</button>
+          <button type="button" aria-label="Type de carte" aria-expanded={modesOpen} className={mode !== "plan" ? "is-on" : ""}
+            onClick={() => setModesOpen((o) => !o)}>
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" transform="translate(0 -1.5) scale(1 .95)" />
+            </svg>
+          </button>
+          <button type="button" aria-label="Vue 3D" aria-pressed={t3d} className={t3d || pitched ? "is-on" : ""} onClick={toggle3d}>3D</button>
         </div>
-        {(Math.abs(bearing) >= 0.5 || pitched) && (
+        {modesOpen && (
+          <div role="menu" aria-label="Type de carte" className="athlace-map-ctrl athlace-map-modes absolute right-[56px] top-[64px] flex gap-2.5 rounded-2xl p-2.5">
+            {([["plan", "Plan", "sw-plan"], ["sat", "Satellite", "sw-sat"]] as const).map(([value, label, swatch]) => (
+              <button key={value} type="button" role="menuitemradio" aria-checked={mode === value} onClick={() => chooseMode(value)}>
+                <span className={swatch} />{label}
+              </button>
+            ))}
+          </div>
+        )}
+        {(Math.abs(bearing) >= 0.5 || pitched || t3d) && (
           <button type="button" aria-label="Revenir au nord" className="athlace-map-ctrl h-11 w-11 rounded-full"
-            onClick={() => mapRef.current?.easeTo({ bearing: 0, pitch: 0, duration: 600 })}>
+            onClick={() => { if (t3d) toggle3d(); else mapRef.current?.easeTo({ bearing: 0, pitch: 0, duration: 600 }); }}>
             <Navigation2 className="mx-auto h-5 w-5 fill-destructive text-destructive" style={{ transform: `rotate(${-bearing}deg)` }} />
           </button>
         )}

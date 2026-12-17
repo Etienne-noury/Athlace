@@ -31,6 +31,16 @@
 .athlace-map-ctrl > button, button.athlace-map-ctrl { width: 44px; height: 44px; display: grid; place-items: center; font: 600 13px Poppins, sans-serif; }
 .athlace-map-ctrl > button + button { border-top: .5px solid hsl(var(--nuit) / .1); }
 .athlace-map-ctrl .is-on { color: hsl(var(--primary)); }
+/* Menu « Type de carte » et fondu entre deux vues, repris de la carte de Malo. */
+.athlace-map-modes > button { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 92px; font: 500 13px Poppins, sans-serif; }
+.athlace-map-modes span { display: block; width: 92px; height: 64px; border-radius: 10px; border: 2px solid transparent; }
+.athlace-map-modes [aria-checked=true] { color: hsl(var(--primary)); }
+.athlace-map-modes [aria-checked=true] span { border-color: hsl(var(--primary)); }
+@media (max-width: 420px) { .athlace-map-modes { gap: 6px; padding: 8px; } .athlace-map-modes > button, .athlace-map-modes span { width: 78px; } }
+.sw-plan { background: linear-gradient(28deg,transparent 46%,#fff 46% 52%,transparent 52%),linear-gradient(-62deg,transparent 40%,#FFCF5A 40% 47%,transparent 47%),radial-gradient(circle at 75% 30%,#C6E6B3 0 18%,transparent 19%),linear-gradient(160deg,#F2EFE6 60%,#A3D0F2 60%); }
+.sw-sat { background: linear-gradient(28deg,transparent 47%,rgba(255,255,255,.7) 47% 50%,transparent 50%),radial-gradient(circle at 30% 35%,#4f6b3a 0 22%,transparent 23%),radial-gradient(circle at 70% 70%,#8a7a5c 0 25%,transparent 26%),linear-gradient(150deg,#5d7446,#6f6a52 55%,#2f4f6b 56%); }
+.athlace-map-veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .35s ease; background: center/100% 100% no-repeat; }
+.athlace-map-veil.on { opacity: 1; transition: none; }
 .athlace-zone-center { width: 14px; height: 14px; border-radius: 50%; background: hsl(var(--primary)); border: 2px solid hsl(var(--blanc)); box-shadow: 0 1px 3px hsl(var(--nuit) / .3); }
 .athlace-tooltip { pointer-events: none; }
 .athlace-tooltip .maplibregl-popup-content { padding: 4px 10px; border-radius: 8px; font: 600 12px/1.4 Poppins, sans-serif; color: hsl(var(--nuit)); box-shadow: 0 4px 12px hsl(var(--nuit) / .18); }

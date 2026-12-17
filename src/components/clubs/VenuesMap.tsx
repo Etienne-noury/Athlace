@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { athlaceMapStyle, MAP_ATTRIBUTION } from '@/components/map/athlace-map-style';
+import { athlaceMapStyle, MAP_ATTRIBUTION, registerMapProtocols } from '@/components/map/athlace-map-style';
 import { athlacePinElement, fitArea, mapZoom, wrap } from '@/components/map/map-helpers';
 
 export interface VenuePoint {
@@ -16,6 +16,7 @@ export function VenuesMap({ points }: { points: VenuePoint[] }) {
 
   useEffect(() => {
     if (!ref.current || points.length === 0) return;
+    registerMapProtocols();
     const map = new maplibregl.Map({
       container: ref.current,
       style: athlaceMapStyle(false),
