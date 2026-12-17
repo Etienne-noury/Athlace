@@ -26,10 +26,10 @@ export function ClubCardVisual({ club, className, children }: { club: EnrichedCl
       {clubPhoto ? (
         <img src={clubPhoto} onError={() => setPhotoBroken(true)} alt={`Photo de ${club.name}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       ) : logo ? (
-        // Fond blanc ; logo flouté au centre, son fond blanc ou gris effacé (multiply sur le blanc).
-        // Le logo d'origine, avec son fond, est en badge dans le coin (plus bas).
-        <img src={logo} onError={() => setBroken(true)} alt="" aria-hidden="true" loading="lazy" decoding="async"
-          className="absolute inset-0 m-auto h-[52%] w-[52%] object-contain mix-blend-multiply [filter:blur(2px)_brightness(1.12)_contrast(1.1)]" />
+        // Logo net sur fond blanc, volontairement petit pour ne pas révéler la basse qualité des logos fédéraux ;
+        // son fond blanc ou gris est effacé (multiply sur le blanc).
+        <img src={logo} onError={() => setBroken(true)} alt={`Logo de ${club.name}`} loading="lazy" decoding="async"
+          className="absolute inset-0 m-auto h-[46%] w-[46%] object-contain mix-blend-multiply [filter:brightness(1.12)_contrast(1.1)]" />
       ) : illustration ? (
         <>
           <img src={illustration.src} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
@@ -39,12 +39,6 @@ export function ClubCardVisual({ club, className, children }: { club: EnrichedCl
       ) : (
         <div className="absolute inset-0 flex items-center justify-center">
           <span className="text-3xl font-black text-bleu-athlace/40" aria-hidden>{club.disciplineName}</span>
-        </div>
-      )}
-      {logo && (
-        // Badge : le logo entier avec son fond ; le cadre prend la forme du logo (haut ou large), contour blanc et ombre.
-        <div className="absolute bottom-2 left-2 overflow-hidden rounded-lg bg-blanc shadow-md ring-2 ring-blanc">
-          <img src={logo} onError={() => setBroken(true)} alt={`Logo de ${club.name}`} loading="lazy" className="block h-11 w-auto min-w-6 max-w-[5.5rem] object-contain" />
         </div>
       )}
       {children}

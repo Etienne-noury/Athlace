@@ -89,9 +89,17 @@ export default function Recherche() {
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const clubRefs = useRef(new Map<string, HTMLAnchorElement>());
-  // Survol d'un pin : la fiche du club se met en avant dans la liste, sans rien faire défiler (page figée).
+  // Survol d'un pin : la fiche du club se met en avant et la liste (seule) défile jusqu'à elle ; la page reste figée.
   const hoverFromMap = useCallback((id: string | null) => {
     setHoveredClubId(id);
+    const card = id ? clubRefs.current.get(id) : undefined;
+    const list = listRef.current;
+    if (!card || !list || !window.matchMedia('(min-width: 1280px)').matches) return;
+    const c = card.getBoundingClientRect();
+    const l = list.getBoundingClientRect();
+    if (c.top >= l.top && c.bottom <= l.bottom) return;
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    list.scrollTo({ top: list.scrollTop + c.top - l.top - (list.clientHeight - c.height) / 2, behavior });
   }, []);
 
   const selectMapClub = useCallback((id: string) => {
