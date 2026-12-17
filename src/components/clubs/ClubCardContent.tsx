@@ -26,9 +26,14 @@ export function ClubCardVisual({ club, className, children }: { club: EnrichedCl
       {clubPhoto ? (
         <img src={clubPhoto} onError={() => setPhotoBroken(true)} alt={`Photo de ${club.name}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       ) : logo ? (
-        // Logo du club en fond, agrandi et flouté ; le logo net est en badge dans le coin (plus bas).
-        <img src={logo} onError={() => setBroken(true)} alt="" aria-hidden="true" loading="lazy" decoding="async"
-          className="absolute inset-0 h-full w-full scale-110 object-cover blur-[6px]" />
+        // Logo du club en fond, entier et légèrement flouté, sur ses propres couleurs très floutées
+        // pour remplir les côtés ; le logo net est en badge dans le coin (plus bas).
+        <>
+          <img src={logo} onError={() => setBroken(true)} alt="" aria-hidden="true" loading="lazy" decoding="async"
+            className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl" />
+          <img src={logo} alt="" aria-hidden="true" loading="lazy" decoding="async"
+            className="absolute inset-0 m-auto h-[78%] w-[78%] object-contain blur-[3px] [mask-image:radial-gradient(closest-side,black_65%,transparent)]" />
+        </>
       ) : illustration ? (
         <>
           <img src={illustration.src} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
@@ -41,8 +46,9 @@ export function ClubCardVisual({ club, className, children }: { club: EnrichedCl
         </div>
       )}
       {logo && (
-        <div className="absolute bottom-2 left-2 h-12 w-12 rounded-xl bg-blanc p-1 shadow-sm">
-          <img src={logo} onError={() => setBroken(true)} alt={`Logo de ${club.name}`} loading="lazy" className="h-full w-full object-contain" />
+        // Badge : le logo remplit tout le carré (pas de cadre blanc autour), contour blanc et ombre.
+        <div className="absolute bottom-2 left-2 h-11 w-11 overflow-hidden rounded-lg bg-blanc shadow-md ring-2 ring-blanc">
+          <img src={logo} onError={() => setBroken(true)} alt={`Logo de ${club.name}`} loading="lazy" className="h-full w-full object-cover" />
         </div>
       )}
       {children}
