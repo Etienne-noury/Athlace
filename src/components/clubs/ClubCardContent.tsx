@@ -23,18 +23,27 @@ export function ClubCardVisual({ club, className, children }: { club: EnrichedCl
   const clubPhoto = clubPhotoUrl && !photoBroken ? clubPhotoUrl : null;
   const illustration = clubPhoto || logo ? undefined : sportCover(club.discipline ? slugifyDiscipline(club.discipline) : null);
   return (
-    <div className={cn('relative overflow-hidden', logo && !clubPhoto ? 'bg-blanc' : 'bg-creme', className)}>
+    <div className={cn('relative isolate overflow-hidden', logo && !clubPhoto ? 'bg-blanc' : 'bg-creme', className)}>
       {clubPhoto ? (
         <img src={clubPhoto} onError={() => setPhotoBroken(true)} alt={`Photo de ${club.name}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       ) : logo ? (
-        <div className="absolute inset-0 flex items-center justify-center p-[10%]">
-          {/* Fond gris ou blanc des logos fédéraux fondu dans la carte (multiply) ; jamais agrandi
-              au-delà de 2× sa taille réelle, pour rester net. */}
-          <img src={logo} onError={() => setBroken(true)} alt={`Logo de ${club.name}`} loading="lazy" decoding="async"
-            onLoad={(e) => setLogoSize({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
-            style={logoSize ? { width: logoSize.w * 2, height: logoSize.h * 2 } : undefined}
-            className="max-h-full max-w-full object-contain mix-blend-multiply [filter:brightness(1.08)_contrast(1.08)]" />
-        </div>
+        <>
+          {/* Fond propre à chaque club : son logo très agrandi et flouté, éclairci pour rester doux. */}
+          <img src={logo} alt="" aria-hidden="true" loading="lazy" decoding="async"
+            className="absolute inset-0 h-full w-full scale-150 object-cover opacity-85 blur-2xl saturate-200" />
+          <div className="absolute inset-0 bg-blanc/15" />
+          <div className="absolute inset-0 flex items-center justify-center p-[12%]">
+            {/* Logo net : affiché au plus à sa taille réelle (petits logos montés à 96 px au maximum).
+                Son fond blanc ou gris se fond dans la couleur derrière (multiply). */}
+            <img src={logo} onError={() => setBroken(true)} alt={`Logo de ${club.name}`} loading="lazy" decoding="async"
+              onLoad={(e) => setLogoSize({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
+              style={logoSize ? (() => {
+                const f = Math.max(1, 96 / Math.max(logoSize.w, logoSize.h, 1));
+                return { width: logoSize.w * f, height: logoSize.h * f };
+              })() : undefined}
+              className="relative max-h-full max-w-full object-contain mix-blend-multiply [filter:brightness(1.12)_contrast(1.1)]" />
+          </div>
+        </>
       ) : illustration ? (
         <>
           <img src={illustration.src} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
