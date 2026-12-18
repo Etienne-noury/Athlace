@@ -358,6 +358,13 @@
       "when": 1797420000000,
       "tag": "0050_clubs_cleanup",
       "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1797580000000,
+      "tag": "0051_club_media_publication_gate",
+      "breakpoints": true
     }
   ]
 }
