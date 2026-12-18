@@ -1,6 +1,6 @@
 // Tests de sécurité permanents (registre d'audit, T12) : aucune donnée venue de la base ne doit
 // être injectée comme HTML brut dans la page. Ces tests lisent le code source et échouent si un
-// motif dangereux réapparaît (popups Leaflet en chaîne HTML, innerHTML, dangerouslySetInnerHTML hors liste blanche).
+// motif dangereux réapparaît (popups de carte en HTML, Leaflet ou MapLibre setHTML, innerHTML, dangerouslySetInnerHTML hors liste blanche).
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -18,9 +18,9 @@ function sourceFiles(dir: string): string[] {
 const files = sourceFiles(ROOT).map((f) => ({ path: relative(ROOT, f), code: readFileSync(f, 'utf8') }));
 
 describe('Pas de HTML brut construit à partir des données', () => {
-  it('les popups et infobulles de carte reçoivent un élément DOM, jamais une chaîne HTML', () => {
+  it('les popups et infobulles de carte reçoivent un élément DOM ou du texte, jamais une chaîne HTML', () => {
     const offenders = files.flatMap(({ path, code }) =>
-      [...code.matchAll(/\.(bindPopup|bindTooltip|setContent)\(\s*(`|'|")/g)].map(() => path),
+      [...code.matchAll(/\.(bindPopup|bindTooltip|setContent)\(\s*(`|'|")|\.setHTML\(/g)].map(() => path),
     );
     expect(offenders).toEqual([]);
   });
