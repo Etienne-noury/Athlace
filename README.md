@@ -6,7 +6,7 @@ Le projet est édité avec [Lovable](https://lovable.dev) : les modifications fa
 
 ## Stack
 
-- **Front** : React 18 + TypeScript, Vite, Tailwind CSS, composants shadcn/ui, React Router, TanStack Query, Leaflet (carte).
+- **Front** : React 18 + TypeScript, Vite, Tailwind CSS, composants shadcn/ui, React Router, TanStack Query, MapLibre GL (carte : fond « Plans » OpenFreeMap, vue Satellite IGN, voir `src/components/map/athlace-map-style.ts`).
 - **Back** : Supabase (PostgreSQL + RLS, Auth, Storage, fonctions edge Deno).
 - **Tests** : Vitest + Testing Library.
 
@@ -14,7 +14,7 @@ Le projet est édité avec [Lovable](https://lovable.dev) : les modifications fa
 
 | Dossier | Rôle |
 | --- | --- |
-| `src/pages/` | Une page = une route (voir `src/App.tsx` pour la table des routes). Une page trop longue est découpée dans un sous-dossier à son nom (ex. `my-club/` pour « Mon club », `admin/` pour l'administration : coquille `AdminShell.tsx` et lecture des fichiers d'import `import-parsers.ts`). |
+| `src/pages/` | Une page = une route (voir `src/App.tsx` pour la table des routes). Une page trop longue est découpée dans un sous-dossier à son nom (ex. `my-club/` pour « Mon club », `club-detail/` pour la fiche club, `admin/` pour l'administration : coquille `AdminShell.tsx` et lecture des fichiers d'import `import-parsers.ts`). |
 | `src/components/` | Composants réutilisables, rangés par domaine (`clubs`, `map`, `search`, `admin`, `auth`, `layout`…). `ui/` = composants shadcn générés. |
 | `src/lib/` | Logique sans affichage : accès aux données (`api/`), authentification (`auth.tsx`), formulaire club (`club-form.ts`), helpers (`safe-url.ts`, `geo.ts`…). |
 | `src/hooks/` | Hooks React partagés. |
@@ -68,6 +68,6 @@ Les variables nécessaires sont dans `.env` (URL et clé publique Supabase, clé
 - Un visiteur non connecté n'a aucun droit d'écriture en base ; les formulaires publics passent par une fonction edge qui valide et limite les envois.
 - Supprimer son compte efface toutes ses données (fonction `delete-account` + cascade en base).
 - Tout lien externe affiché sur le site passe par `safeExternalUrl` (`src/lib/safe-url.ts`).
-- Aucune donnée venant de la base n'est insérée comme HTML brut : textes affichés par React ou, pour les popups de carte Leaflet, via des éléments DOM et `textContent`.
+- Aucune donnée venant de la base n'est insérée comme HTML brut : textes affichés par React ou, pour les popups de carte MapLibre, via `setText` ou `setDOMContent` (jamais `setHTML`).
 - Tests de sécurité permanents dans `src/test/security/` (lancés avec `npm test`) : ils échouent si un motif dangereux réapparaît (HTML brut construit avec des données, `innerHTML`, `dangerouslySetInnerHTML` hors liste blanche), si une fonction edge admin oublie `requireAdmin`, si une nouvelle fonction edge n'est pas classée (admin ou publique, avec la raison), si une fonction désactive la vérification du JWT sans être prévue, ou si le site écrit dans `user_roles`.
 - Le rôle admin vient uniquement de la table `user_roles`, que personne ne peut écrire depuis l'API (aucune policy d'écriture, aucun droit d'insertion) : un admin s'ajoute à la main dans la base. `src/test/security/verifications-base.sql` rassemble les vérifications de la base à relancer en lecture seule (RLS, policies, fonctions, rôle admin, contacts).
