@@ -67,6 +67,7 @@ Les variables nécessaires sont dans `.env` (URL et clé publique Supabase, clé
 - Les écritures sensibles passent par des fonctions SQL ou edge qui vérifient le rôle `admin` côté serveur. Les protections de routes côté navigateur (`RequireAuth`, `RequireAdmin`) ne servent qu'à l'affichage.
 - Un visiteur non connecté n'a aucun droit d'écriture en base ; les formulaires publics passent par une fonction edge qui valide et limite les envois.
 - Supprimer son compte efface toutes ses données (fonction `delete-account` + cascade en base).
+- Les logos et photos des clubs (bucket `club-media`) suivent la même règle de publication que `clubs_public` : un visiteur ne voit que ceux des clubs publiés ; le club propriétaire voit toujours les siens.
 - Tout lien externe affiché sur le site passe par `safeExternalUrl` (`src/lib/safe-url.ts`).
 - Aucune donnée venant de la base n'est insérée comme HTML brut : textes affichés par React ou, pour les popups de carte MapLibre, via `setText` ou `setDOMContent` (jamais `setHTML`).
 - Tests de sécurité permanents dans `src/test/security/` (lancés avec `npm test`) : ils échouent si un motif dangereux réapparaît (HTML brut construit avec des données, `innerHTML`, `dangerouslySetInnerHTML` hors liste blanche), si une fonction edge admin oublie `requireAdmin`, si une nouvelle fonction edge n'est pas classée (admin ou publique, avec la raison), si une fonction désactive la vérification du JWT sans être prévue, ou si le site écrit dans `user_roles`.
