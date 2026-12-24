@@ -762,6 +762,28 @@ export type Database = {
         }
         Relationships: []
       }
+      clubs_cleanup_backup: {
+        Row: {
+          before: NonNullable<Json>
+          cleaned_at: string
+          club_id: string
+          reason: string
+        }
+        ComputedFields: never
+        Insert: {
+          before: NonNullable<Json>
+          cleaned_at?: string
+          club_id: string
+          reason: string
+        }
+        Update: {
+          before?: NonNullable<Json>
+          cleaned_at?: string
+          club_id?: string
+          reason?: string
+        }
+        Relationships: []
+      }
       clubs_enriched: {
         Row: {
           address: string | null
