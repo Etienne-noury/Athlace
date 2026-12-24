@@ -180,6 +180,15 @@ export function TeamBlock({ t, index, onChange, onRemove, onDuplicate, venueName
         )}
       </div>
 
+      {spec.prerequisite?.perTeam && (
+        <Field label={`${spec.prerequisite.label} : niveau minimum pour ce groupe`}>
+          <select className={cn(selectCls, 'max-w-sm')} value={t.required_level ?? ''} onChange={(e) => up({ required_level: e.target.value || undefined })}>
+            <option value="">-</option>
+            {[...new Set([...spec.prerequisite.options, t.required_level ?? ''].filter(Boolean))].map((o) => <option key={o} value={o}>{o}</option>)}
+          </select>
+        </Field>
+      )}
+
       <Field label="Lieux">
         {venueNames.length > 0
           ? <Chips options={[...new Set([...venueNames, ...t.venues])]} value={t.venues} onChange={(v) => up({ venues: v })} />

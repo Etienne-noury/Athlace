@@ -15,7 +15,7 @@ export function Step4({ p, set, fed, spec }: StepProps & { spec: SportFormSpec &
           <Field label="Labels du club" fed={fed('labels')}>
             <ChipsOther options={spec.labels} value={p.labels_list} onChange={(v) => set('labels_list', v)} placeholder="Autre label…" />
           </Field>
-          {spec.prerequisite && (
+          {spec.prerequisite && (!spec.prerequisite.perTeam || p.prerequisite) && (
             <Field label={spec.prerequisite.label}>
               <select className={cn(selectCls, 'max-w-sm')} value={p.prerequisite ?? ''} onChange={(e) => set('prerequisite', e.target.value)}>
                 <option value="">-</option>

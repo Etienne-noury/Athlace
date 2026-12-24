@@ -35,7 +35,7 @@ const FIELDS: [keyof ClubPayload, string][] = [
 
 /** Une ligne lisible par équipe : catégorie, genre, niveau, créneaux, tarifs, encadrants. */
 const teamSummary = (t: Partial<TeamDraft>) => [
-  t.name?.trim(), t.categories?.[0], t.gender, teamSubs(t).join(', '), t.level, t.division,
+  t.name?.trim(), t.categories?.[0], t.gender, teamSubs(t).join(', '), t.level, t.division, t.required_level ? `Niveau minimum : ${t.required_level}` : '',
   t.min_age || t.max_age ? `${t.min_age || '?'}-${t.max_age || '?'} ans` : '',
   (t.slots ?? []).filter((x) => x.day).map((x) => `${x.day} ${x.start_time}${x.end_time ? `-${x.end_time}` : ''}${x.venue ? ` (${x.venue})` : ''}`).join(', '),
   (t.prices ?? []).filter((x) => x.amount).map((x) => `${x.amount} €/${x.period}`).join(', '),

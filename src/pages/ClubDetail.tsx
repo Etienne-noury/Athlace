@@ -148,7 +148,7 @@ function TeamsSection({ teams }: { teams: Partial<TeamDraft>[] }) {
             : '';
           const tags = [
             t.categories?.[0] && t.name?.trim() ? t.categories[0] : '', t.gender && t.name?.trim() ? t.gender : '', ...teamSubs(t), ages,
-            t.level ? TEAM_LEVEL[t.level] : '', t.division, t.beginners_ok === true ? 'Débutants acceptés' : t.beginners_ok === false ? 'Confirmés' : '',
+            t.level ? TEAM_LEVEL[t.level] : '', t.division, t.required_level ? `Niveau minimum : ${t.required_level}` : '', t.beginners_ok === true ? 'Débutants acceptés' : t.beginners_ok === false ? 'Confirmés' : '',
           ].filter(Boolean) as string[];
           const coaches = t.coaches_count && t.coaches_count !== '0'
             ? `${t.coaches_count} encadrant${t.coaches_count === '1' ? '' : 's'}${[...(t.coach_types ?? []), ...(t.coach_titles ?? [])].length ? ` : ${[...(t.coach_types ?? []), ...(t.coach_titles ?? [])].join(', ')}` : ''}`

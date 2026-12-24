@@ -23,7 +23,7 @@ export interface SportFormSpec {
   /** Matériel à acheter par l'adhérent. */
   toBuy: string[];
   /** Prérequis ou niveau propre au sport (grades, brevets, galops…) : libellé et valeurs. */
-  prerequisite?: { label: string; options: string[] };
+  prerequisite?: { label: string; options: string[]; /** Demandé pour chaque groupe (étape 3) et non pour tout le club. */ perTeam?: boolean };
   /** Diplômes d'encadrement propres à la fédération, proposés quand une équipe a des encadrants diplômés. */
   coachTitles?: string[];
   /** Questions propres au sport (étape 4), enregistrées dans sport_answers et affichées sur la fiche club. */
@@ -228,7 +228,7 @@ const SPORT: Record<string, Partial<SportFormSpec>> = {
   },
   'Canoë-kayak': {
     provided: ['Embarcation', 'Pagaie', 'Gilet', 'Casque'], toBuy: ['Chaussons', 'Combinaison', 'Coupe-vent'],
-    prerequisite: { label: 'Pagaies couleurs', options: ['Aucune (débutant)', 'Pagaie blanche', 'Pagaie jaune', 'Pagaie verte', 'Pagaie bleue', 'Pagaie rouge', 'Pagaie noire'] },
+    prerequisite: { label: 'Pagaies couleurs', options: ['Aucune (débutant)', 'Pagaie blanche', 'Pagaie jaune', 'Pagaie verte', 'Pagaie bleue', 'Pagaie rouge', 'Pagaie noire'], perTeam: true },
   },
   Aviron: { provided: ['Bateau', 'Avirons'], toBuy: ['Tenue (combinaison d\'aviron)'], prerequisite: { label: 'Prérequis', options: ['Savoir nager'] } },
   Surf: { provided: ['Planche en prêt', 'Combinaison en prêt'], toBuy: ['Planche', 'Combinaison', 'Leash'] },

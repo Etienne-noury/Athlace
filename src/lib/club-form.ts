@@ -24,6 +24,8 @@ export interface TeamDraft {
   max_age: string;
   level: TeamLevel;
   division: string;
+  /** Niveau minimum du groupe, pour les sports qui le demandent par groupe (pagaies couleurs). */
+  required_level?: string;
   venues: string[];
   slots: TeamSlot[];
   prices: PriceDraft[];
@@ -145,9 +147,10 @@ export function isFilled(v: unknown): boolean {
   return true; // boolean, number
 }
 
-/** Champ rempli, y compris quand sa valeur se saisit ailleurs (équipements : dans chaque lieu). */
+/** Champ rempli, y compris quand sa valeur se saisit ailleurs (équipements : dans chaque lieu ; niveau : dans chaque groupe). */
 function fieldFilled(p: ClubPayload, k: keyof ClubPayload): boolean {
   if (k === 'amenities' && (p.venues ?? []).some((v) => isFilled(v.amenities))) return true;
+  if (k === 'prerequisite' && (p.teams ?? []).some((t) => isFilled(t.required_level))) return true;
   return isFilled(p[k]);
 }
 

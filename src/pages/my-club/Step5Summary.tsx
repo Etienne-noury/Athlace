@@ -79,7 +79,7 @@ export function Step5({
                     teamSubs(t).join(', '), t.gender, t.categories.join(', '),
                     t.min_age || t.max_age ? `${t.min_age || '?'} à ${t.max_age || '?'} ans` : '',
                     t.beginners_ok === true ? 'Débutants acceptés' : '',
-                    LEVELS.find((l) => l.v === t.level)?.l, t.division,
+                    LEVELS.find((l) => l.v === t.level)?.l, t.division, t.required_level ? `Niveau minimum : ${t.required_level}` : '',
                     t.slots.filter((sl) => sl.day).map((sl) => `${sl.day} ${sl.start_time}-${sl.end_time}${sl.venue ? ` (${sl.venue})` : ''}`).join(', '),
                     t.prices.filter((x) => x.amount).map((x) => `${x.label ? `${x.label} ` : ''}${x.amount} € / ${x.period}`).join(', '),
                     REGISTRATION.find((r) => r.v === t.registration)?.l,
