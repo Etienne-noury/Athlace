@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
-import { BarChart3, CalendarDays, ClipboardCheck, Database, Flag, HelpCircle, LayoutDashboard, Menu, X } from "lucide-react";
+import { BadgeCheck, BarChart3, CalendarDays, ClipboardCheck, Database, Flag, Gauge, HelpCircle, LayoutDashboard, Menu, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SportQuestionsAdmin } from "@/components/admin/SportQuestionsAdmin";
 import { ClubSubmissionsAdmin } from "@/components/admin/ClubSubmissionsAdmin";
@@ -10,13 +10,17 @@ import { EventsAdmin } from "@/components/admin/EventsAdmin";
 import { ScrapingAdmin } from "@/components/admin/ScrapingAdmin";
 import { AdminOverview, type AdminSection } from "@/components/admin/AdminOverview";
 import { FederationsBoard } from "@/components/admin/FederationsBoard";
+import { DataQualityAdmin } from "@/components/admin/DataQualityAdmin";
+import { VerifiedClubsAdmin } from "@/components/admin/VerifiedClubsAdmin";
 import { useAdminFederations } from "@/hooks/useAdminFederations";
 import { cn } from "@/lib/utils";
 
 const NAV: { id: AdminSection; label: string; icon: typeof LayoutDashboard; soon?: boolean }[] = [
   { id: "overview", label: "Vue d'ensemble", icon: LayoutDashboard },
   { id: "federations", label: "Fédérations", icon: Flag },
+  { id: "quality", label: "Suivi data", icon: Gauge },
   { id: "fiches", label: "Fiches clubs", icon: ClipboardCheck },
+  { id: "verified", label: "Fiches vérifiées", icon: BadgeCheck },
   { id: "data", label: "Clubs et données", icon: Database },
   { id: "questions", label: "Questions par sport", icon: HelpCircle },
   { id: "events", label: "Événements", icon: CalendarDays, soon: true },
@@ -24,6 +28,8 @@ const NAV: { id: AdminSection; label: string; icon: typeof LayoutDashboard; soon
 const TITLES: Record<AdminSection, { title: string; sub: string }> = {
   overview: { title: "Vue d'ensemble", sub: "Ce qui attend une action, et où en est Athlace." },
   federations: { title: "Fédérations", sub: "De « à tenter » à « publiée » : le pipeline des 93 fédérations agréées." },
+  quality: { title: "Suivi data", sub: "Avancement du scraping, contrôle de chaque fédé importée et fédés restant à scraper." },
+  verified: { title: "Fiches vérifiées", sub: "Les clubs qui affichent le badge « Fiche vérifiée par le club » : retirer ou remettre le badge." },
   fiches: { title: "Fiches clubs", sub: "Les fiches envoyées par les clubs, comparées aux données des fédérations." },
   data: { title: "Clubs et données", sub: "Imports, géocodage, rendez-vous et archives." },
   questions: { title: "Questions par sport", sub: "Les questions propres à chaque sport dans la fiche club." },
@@ -121,7 +127,9 @@ export function AdminShell({ lastRefresh, stats, dataSection }: {
 
         {section === "overview" && <AdminOverview onNavigate={go} />}
         {section === "federations" && (showTable ? <ScrapingAdmin /> : <FederationsBoard />)}
+        {section === "quality" && <DataQualityAdmin />}
         {section === "fiches" && <ClubSubmissionsAdmin />}
+        {section === "verified" && <VerifiedClubsAdmin />}
         {section === "data" && dataSection}
         {section === "questions" && <SportQuestionsAdmin />}
         {section === "events" && <EventsAdmin />}

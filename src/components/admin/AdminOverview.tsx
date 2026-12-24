@@ -5,7 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
 import { FED_ORDER, FED_STATUS, frNum, useAdminFederations } from '@/hooks/useAdminFederations';
 
-export type AdminSection = 'overview' | 'federations' | 'fiches' | 'data' | 'questions' | 'events';
+export type AdminSection = 'overview' | 'federations' | 'quality' | 'fiches' | 'verified' | 'data' | 'questions' | 'events';
 
 interface SubRow { id: string; status: string; created_at: string; updated_at: string; submitted_at: string | null; club_id: string | null; new_name: string | null }
 

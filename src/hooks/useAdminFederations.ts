@@ -13,6 +13,9 @@ export interface FedRow {
   block_reason: string | null;
   next_step: string | null;
   source_total: number | null;
+  /** Date du dernier contrôle du nombre de clubs contre l'annuaire officiel de la fédé. */
+  source_checked_on: string | null;
+  check_note: string | null;
   last_scraped_on: string | null;
   clubs: number;
   gps: number;
@@ -90,6 +93,8 @@ export function useAdminFederations() {
         block_reason: status === manual ? s?.block_reason ?? null : null,
         next_step: s?.next_step ?? null,
         source_total: s?.source_total ?? null,
+        source_checked_on: (s as { source_checked_on?: string | null } | undefined)?.source_checked_on ?? null,
+        check_note: (s as { check_note?: string | null } | undefined)?.check_note ?? null,
         last_scraped_on: lastImport ?? s?.last_scraped_on ?? null,
         clubs,
         gps: stats.reduce((a, r) => a + r.gps, 0),
