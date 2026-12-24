@@ -19,7 +19,7 @@ const RECAP: { page: number; title: string; fields: [keyof ClubPayload, string][
   { page: 1, title: 'Votre club et contact', fields: [['email', 'Email'], ['phone', 'Téléphone'], ['website', 'Site web']] },
   { page: 2, title: 'Identité et description', fields: [
     ['description', 'Description'], ['creation_date', 'Date de création'], ['health_certificate', 'Certificat / questionnaire santé'],
-    ['specific_conditions', 'Conditions spécifiques'], ['amenities', 'Équipements'], ['pmr', 'Accessibilité PMR'], ['video_urls', 'Vidéos'],
+    ['specific_conditions', 'Conditions spécifiques'], ['amenities', 'Équipements sans lieu précis'], ['pmr', 'Accessibilité PMR'], ['video_urls', 'Vidéos'],
   ] },
   { page: 3, title: 'Équipes et groupes', fields: [
     ['registration_start', 'Début des inscriptions'], ['registration_end', 'Fin des inscriptions'], ['season_start', 'Reprise de la saison'],
@@ -70,7 +70,7 @@ export function Step5({
               {sec.page === 1 && (p.socials ?? []).filter((x) => x.url.trim()).map((x, i) => <Row key={`s${i}`} label={x.network}>{x.url}</Row>)}
               {sec.page === 2 && isFilled(p.logo) && <Row label="Logo">Fourni</Row>}
               {sec.page === 2 && isFilled(p.venues) && (
-                <Row label="Lieux">{p.venues!.map((v) => [v.name, v.address].filter(Boolean).join(' - ') + (v.is_main ? ' (principal)' : '')).join(' ; ')}</Row>
+                <Row label="Lieux">{p.venues!.map((v) => [v.name, v.address].filter(Boolean).join(' - ') + (v.is_main ? ' (principal)' : '') + (v.amenities?.length ? ` : ${v.amenities.join(', ')}` : '')).join(' ; ')}</Row>
               )}
               {sec.page === 2 && isFilled(p.photos) && <Row label="Photos">{p.photos!.length}</Row>}
               {sec.page === 3 && (p.teams ?? []).map((t, i) => (

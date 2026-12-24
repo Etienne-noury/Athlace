@@ -751,6 +751,7 @@ export default function ClubDetail() {
                         {v.is_main && <Badge variant="secondary">Principal</Badge>}
                       </div>
                       {addr && <p className="text-sm text-muted-foreground">{addr}</p>}
+                      {has(v.amenities) && <div className="mt-2"><Pills items={v.amenities!} /></div>}
                     </li>
                   );
                 })}

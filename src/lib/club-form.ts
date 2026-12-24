@@ -1,6 +1,6 @@
 /** Questionnaire « Mon club » : forme du brouillon (club_submissions.payload) et calculs. */
 
-export interface VenueDraft { name: string; address: string; is_main: boolean }
+export interface VenueDraft { name: string; address: string; is_main: boolean; /** Équipements de ce lieu (vestiaires, parking…). */ amenities?: string[] }
 export interface ScheduleDraft { day: string; start_time: string; end_time: string; category: string; level: string; venue: string }
 export interface PriceDraft { label: string; amount: string; period: 'saison' | 'mois' | 'trimestre' | 'séance'; includes_license: boolean }
 export interface TeamSlot { day: string; start_time: string; end_time: string; venue: string }
@@ -101,6 +101,7 @@ export interface ClubPayload {
   coaches_certified?: string;
   labels?: string;
   ambiance?: number | null;
+  /** Équipements du club non rattachés à un lieu ; à l'envoi, réunis avec ceux des lieux (flattenPayload). */
   amenities?: string[];
   pmr?: boolean | null;
   events?: string;
@@ -138,10 +139,16 @@ export function isFilled(v: unknown): boolean {
   return true; // boolean, number
 }
 
+/** Champ rempli, y compris quand sa valeur se saisit ailleurs (équipements : dans chaque lieu). */
+function fieldFilled(p: ClubPayload, k: keyof ClubPayload): boolean {
+  if (k === 'amenities' && (p.venues ?? []).some((v) => isFilled(v.amenities))) return true;
+  return isFilled(p[k]);
+}
+
 /** Pourcentage de champs remplis : champs fixes + club identifié + chaque question du sport. */
 export function completionPercent(p: ClubPayload, sportQuestionKeys: string[] = []): number {
   let total = COMPLETION_FIELDS.length + 1 + sportQuestionKeys.length;
-  let filled = COMPLETION_FIELDS.filter((k) => isFilled(p[k])).length;
+  let filled = COMPLETION_FIELDS.filter((k) => fieldFilled(p, k)).length;
   if (p.club_id || isFilled(p.new_club)) filled++;
   for (const k of sportQuestionKeys) if (isFilled(p.sport_answers?.[k])) filled++;
   if (total === 0) total = 1;
@@ -200,6 +207,9 @@ export function flattenPayload(p: ClubPayload): ClubPayload {
   }
   if (p.has_specific_conditions !== undefined) {
     out.other_conditions = p.has_specific_conditions ? (p.specific_conditions ?? []).map((c) => c.trim()).filter(Boolean).join(' ; ') : '';
+  }
+  if ((p.venues ?? []).some((v) => isFilled(v.amenities))) {
+    out.amenities = [...new Set([...(p.amenities ?? []), ...p.venues!.flatMap((v) => v.amenities ?? [])])];
   }
   if (p.video_urls) {
     out.video_urls = p.video_urls.map((v) => v.trim()).filter(Boolean);
@@ -266,6 +276,15 @@ export function teamsFromPrefill(p: ClubPayload): TeamDraft[] {
 /** Convertit les anciens champs du brouillon (réseaux, vidéo, labels, pièces) vers la nouvelle forme. */
 export function upgradePayload(p: ClubPayload): ClubPayload {
   const out: ClubPayload = { ...p, teams: teamsFromPrefill(p) };
+  // Équipements : ceux d'un lieu ne restent pas dans la liste du club ; un club à lieu unique les y retrouve tous.
+  if (out.amenities?.length && out.venues?.length) {
+    const placed = new Set(out.venues.flatMap((v) => v.amenities ?? []));
+    const rest = out.amenities.filter((a) => !placed.has(a));
+    if (out.venues.length === 1 && rest.length) {
+      out.venues = [{ ...out.venues[0], amenities: [...placed, ...rest] }];
+      out.amenities = [];
+    } else out.amenities = rest;
+  }
   if (!out.socials) {
     out.socials = Object.entries(SOCIAL_FIELDS)
       .filter(([, f]) => typeof p[f] === 'string' && (p[f] as string).trim())
@@ -336,6 +355,7 @@ export function prefillFromClub(
       name: s(v.name) ?? '',
       address: [s(v.address), s(v.postal_code), s(v.city)].filter(Boolean).join(' '),
       is_main: !!v.is_main,
+      amenities: arr(v.amenities),
     }));
   }
   if (schedules.length) {

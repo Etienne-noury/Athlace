@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { completionPercent, clubIdentified, COMPLETION_FIELDS, flattenPayload, flattenTeams, missingRequired, newTeam, teamsFromPrefill } from '@/lib/club-form';
+import { completionPercent, clubIdentified, COMPLETION_FIELDS, flattenPayload, flattenTeams, missingRequired, newTeam, teamsFromPrefill, upgradePayload } from '@/lib/club-form';
 
 describe('questionnaire club', () => {
   it("la page 1 n'exige que l'identification du club", () => {
@@ -55,5 +55,19 @@ describe('flattenPayload : champs visibles sur la fiche publique', () => {
     expect(out.video_url).toBe('https://youtu.be/a');
     expect(out.twitter_url).toBe('https://x.com/club');
     expect(out.other_links).toEqual([{ network: 'Strava', url: 'https://strava.com/clubs/1' }]);
+  });
+});
+
+describe('équipements par lieu de pratique', () => {
+  const lieu = (name: string, amenities?: string[]) => ({ name, address: '', is_main: false, amenities });
+  it('réunit les équipements des lieux pour la fiche du club, sans les dupliquer à la réouverture', () => {
+    const flat = flattenPayload({ venues: [lieu('Base', ['Vestiaires']), lieu('Piscine', ['Douches', 'Vestiaires'])], amenities: ['Parking'] });
+    expect(flat.amenities).toEqual(['Parking', 'Vestiaires', 'Douches']);
+    expect(upgradePayload(flat).amenities).toEqual(['Parking']);
+  });
+  it('un club à lieu unique retrouve ses équipements dans ce lieu', () => {
+    const p = upgradePayload({ venues: [lieu('Base')], amenities: ['Parking'] });
+    expect(p.venues?.[0].amenities).toEqual(['Parking']);
+    expect(p.amenities).toEqual([]);
   });
 });

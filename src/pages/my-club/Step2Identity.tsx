@@ -11,7 +11,7 @@ import { toast } from '@/hooks/use-toast';
 import { type VenueDraft } from '@/lib/club-form';
 import { AMENITY_OPTIONS } from '@/data/club-form-catalog';
 import { MEDIA_BUCKET, MEDIA_TYPES, MEDIA_MAX_BYTES } from './constants';
-import { FedBadge, Field, Block, YesNo, MediaImg, ChipsOther, ListInput } from './widgets';
+import { FedBadge, Field, Block, YesNo, Chips, MediaImg, ChipsOther, ListInput } from './widgets';
 import { type StepProps } from './types';
 
 export function Step2({ p, set, fed, userId }: StepProps & { userId: string }) {
@@ -70,6 +70,9 @@ export function Step2({ p, set, fed, userId }: StepProps & { userId: string }) {
               <Field label="Nom"><Input placeholder="Gymnase Jean Moulin" value={v.name} onChange={(e) => upV(i, { name: e.target.value })} /></Field>
               <Field label="Adresse"><Input value={v.address} onChange={(e) => upV(i, { address: e.target.value })} /></Field>
             </div>
+            <Field label="Équipements de ce lieu">
+              <ChipsOther options={AMENITY_OPTIONS} value={v.amenities} onChange={(a) => upV(i, { amenities: a.length ? a : undefined })} placeholder="Autre équipement…" />
+            </Field>
             <div className="flex items-center justify-between">
               <label className="flex items-center gap-2 text-small text-nuit">
                 <Checkbox checked={v.is_main} onCheckedChange={(c) => upV(i, { is_main: !!c })} /> Lieu principal
@@ -100,10 +103,13 @@ export function Step2({ p, set, fed, userId }: StepProps & { userId: string }) {
         <p className="text-caption text-nuit/70">Âges, publics et débutants se précisent par équipe ou groupe, à l'étape 3.</p>
       </Block>
 
-      <Block title="Équipements">
-        <Field label="Équipements disponibles" fed={fed('amenities')}>
-          <ChipsOther options={AMENITY_OPTIONS} value={p.amenities} onChange={(v) => set('amenities', v)} placeholder="Autre équipement…" />
-        </Field>
+      <Block title="Accessibilité">
+        {(p.amenities ?? []).length > 0 && (
+          <Field label="Équipements à rattacher à un lieu" fed={fed('amenities')}
+            hint="Cochez-les dans le bon lieu de pratique, puis retirez-les d'ici en cliquant dessus.">
+            <Chips options={p.amenities!} value={p.amenities} onChange={(v) => set('amenities', v)} />
+          </Field>
+        )}
         <Field label="Accessible aux personnes à mobilité réduite"><YesNo value={p.pmr} onChange={(v) => set('pmr', v)} /></Field>
       </Block>
 

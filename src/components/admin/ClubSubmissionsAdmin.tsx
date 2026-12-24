@@ -47,7 +47,7 @@ const fmt = (v: unknown): string => {
   if (v === true) return 'Oui';
   if (v === false) return 'Non';
   if (Array.isArray(v)) {
-    return v.map((x) => (x && typeof x === 'object' ? Object.values(x).filter((y) => y !== '' && y !== null).map(fmt).join(' · ') : String(x))).join(' ; ');
+    return v.map((x) => (x && typeof x === 'object' ? Object.values(x).filter((y) => y !== '' && y !== null && y !== undefined).map(fmt).join(' · ') : String(x))).join(' ; ');
   }
   return String(v);
 };
@@ -211,7 +211,7 @@ function Value({ v, strong }: { v: unknown; strong?: boolean }) {
   if (Array.isArray(v)) {
     return (
       <ul className={cn('list-disc space-y-0.5 pl-4', strong ? 'text-nuit' : 'text-nuit/70')}>
-        {v.map((x, i) => <li key={i} className="break-words">{x && typeof x === 'object' ? Object.values(x).filter((y) => y !== '' && y !== null && y !== false).map(fmt).join(' · ') : String(x)}</li>)}
+        {v.map((x, i) => <li key={i} className="break-words">{x && typeof x === 'object' ? Object.values(x).filter((y) => y !== '' && y !== null && y !== undefined && y !== false).map(fmt).join(' · ') : String(x)}</li>)}
       </ul>
     );
   }
