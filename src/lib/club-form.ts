@@ -10,7 +10,10 @@ export type TeamRegistration = '' | 'ouvertes' | 'liste_attente' | 'complet';
 export interface TeamDraft {
   id: string;
   name: string;
-  sub_discipline: string;
+  /** Un groupe peut changer de sous-discipline selon les semaines : plusieurs choix possibles. */
+  sub_disciplines: string[];
+  /** @deprecated ancien choix unique, encore présent dans des fiches enregistrées : lire avec teamSubs. */
+  sub_discipline?: string;
   /** Hommes, Femmes ou Mixte. */
   gender: string;
   /** Catégories officielles du sport (U11, Minimes…) ou « Tous âges ». */
@@ -179,19 +182,25 @@ export function missingRequired(p: ClubPayload): { page: number; label: string }
 export const newTeam = (n = 1): TeamDraft => ({
   id: `t${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
   name: n > 1 ? `Groupe ${n}` : '',
-  sub_discipline: '', gender: '', categories: [], audiences: [], beginners_ok: null, min_age: '', max_age: '',
+  sub_disciplines: [], gender: '', categories: [], audiences: [], beginners_ok: null, min_age: '', max_age: '',
   level: '', division: '', venues: [], slots: [], prices: [], registration: '', coaches_count: '', coach_types: [],
 });
 
+/** Sous-disciplines d'une équipe, y compris celles enregistrées avec l'ancien choix unique. */
+export const teamSubs = (t: Partial<TeamDraft>): string[] =>
+  t.sub_disciplines?.length ? t.sub_disciplines : t.sub_discipline?.trim() ? [t.sub_discipline.trim()] : [];
+
 /** Complète une équipe d'un ancien brouillon avec les champs ajoutés depuis. */
-export const normalizeTeam = (t: Partial<TeamDraft>): TeamDraft => ({ ...newTeam(), ...t, id: t.id ?? newTeam().id });
+export const normalizeTeam = ({ sub_discipline, ...t }: Partial<TeamDraft>): TeamDraft => ({
+  ...newTeam(), ...t, id: t.id ?? newTeam().id, sub_disciplines: teamSubs({ ...t, sub_discipline }),
+});
 
 const SOCIAL_FIELDS: Record<string, keyof ClubPayload> = {
   Instagram: 'instagram_url', Facebook: 'facebook_url', TikTok: 'tiktok_url', YouTube: 'youtube_url', LinkedIn: 'linkedin_url',
   'X (Twitter)': 'twitter_url',
 };
 
-const teamLabel = (t: TeamDraft) => t.name.trim() || [t.sub_discipline, ...t.categories].filter(Boolean).join(' ') || 'Groupe';
+const teamLabel = (t: TeamDraft) => t.name.trim() || [...teamSubs(t), ...t.categories].filter(Boolean).join(' ') || 'Groupe';
 
 /** Recopie les nouveaux champs (réseaux, conditions, médias, labels, pièces) dans les champs historiques. */
 export function flattenPayload(p: ClubPayload): ClubPayload {
@@ -241,7 +250,7 @@ export function flattenTeams(p: ClubPayload): ClubPayload {
       venue: sl.venue || t.venues[0] || '',
     }))),
     prices: teams.flatMap((t) => t.prices.map((x) => ({ ...x, label: [teamLabel(t), x.label.trim()].filter(Boolean).join(' · ') }))),
-    sub_disciplines: uniq([...(p.sub_disciplines ?? []), ...teams.map((t) => t.sub_discipline)]),
+    sub_disciplines: uniq([...(p.sub_disciplines ?? []), ...teams.flatMap(teamSubs)]),
     age_categories: uniq(teams.flatMap((t) => t.categories)),
     audiences: uniq([...teams.flatMap((t) => t.audiences ?? []), ...teams.map((t) => (t.gender === 'Femmes' ? 'Féminines' : ''))]),
     beginners_ok: teams.some((t) => t.beginners_ok === true) ? true : teams.some((t) => t.beginners_ok === false) ? false : p.beginners_ok,
@@ -266,7 +275,7 @@ export function teamsFromPrefill(p: ClubPayload): TeamDraft[] {
   t.slots = (p.schedules ?? []).map((sl) => ({ day: sl.day, start_time: sl.start_time, end_time: sl.end_time, venue: sl.venue }));
   t.venues = [...new Set(t.slots.map((sl) => sl.venue).filter(Boolean))];
   t.prices = p.prices ?? [];
-  if ((p.sub_disciplines ?? []).length === 1) t.sub_discipline = p.sub_disciplines![0];
+  if ((p.sub_disciplines ?? []).length === 1) t.sub_disciplines = [...p.sub_disciplines!];
   t.audiences = p.audiences ?? [];
   t.min_age = p.min_age ?? '';
   t.max_age = p.max_age ?? '';

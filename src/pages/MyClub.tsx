@@ -12,7 +12,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { fetchAvailableDisciplines } from '@/hooks/useAvailableDisciplines';
 import { toast } from '@/hooks/use-toast';
-import { clubIdentified, completionPercent, flattenPayload, isFilled, missingRequired, prefillFromClub, upgradePayload, type ClubPayload } from '@/lib/club-form';
+import { clubIdentified, completionPercent, flattenPayload, isFilled, missingRequired, prefillFromClub, teamSubs, upgradePayload, type ClubPayload } from '@/lib/club-form';
 import { ARBORESCENCE } from '@/data/disciplines';
 import { getSportFormSpec } from '@/data/club-form-catalog';
 import { STEPS, type ClubRow } from './my-club/constants';
@@ -134,7 +134,7 @@ export default function MyClub() {
   const subOptions = useMemo(() => {
     const row = discRows.find((r) => r.discipline === discipline);
     const fromDb = Object.keys(row?.subs ?? {}).sort((a, b) => a.localeCompare(b, 'fr'));
-    return [...new Set([...fromDb, ...(prefill.sub_disciplines ?? []), ...(p.teams ?? []).map((t) => t.sub_discipline).filter(Boolean)])];
+    return [...new Set([...fromDb, ...(prefill.sub_disciplines ?? []), ...(p.teams ?? []).flatMap(teamSubs)])];
   }, [discRows, discipline, prefill.sub_disciplines, p.teams]);
 
   const percent = completionPercent(p);

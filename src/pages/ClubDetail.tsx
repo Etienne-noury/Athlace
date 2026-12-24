@@ -23,7 +23,7 @@ import { getDisciplineById } from '@/data/disciplines';
 import { safeExternalUrl } from '@/lib/safe-url';
 import { cn } from '@/lib/utils';
 import { useClubMediaUrl } from '@/hooks/useClubMediaUrl';
-import type { TeamDraft } from '@/lib/club-form';
+import { teamSubs, type TeamDraft } from '@/lib/club-form';
 import { sportExtraLabel } from '@/data/club-form-catalog';
 
 type Venue = Tables<'club_venues'>;
@@ -147,7 +147,7 @@ function TeamsSection({ teams }: { teams: Partial<TeamDraft>[] }) {
             ? t.min_age && t.max_age ? `${t.min_age} à ${t.max_age} ans` : t.min_age ? `Dès ${t.min_age} ans` : `Jusqu'à ${t.max_age} ans`
             : '';
           const tags = [
-            t.categories?.[0] && t.name?.trim() ? t.categories[0] : '', t.gender && t.name?.trim() ? t.gender : '', t.sub_discipline, ages,
+            t.categories?.[0] && t.name?.trim() ? t.categories[0] : '', t.gender && t.name?.trim() ? t.gender : '', ...teamSubs(t), ages,
             t.level ? TEAM_LEVEL[t.level] : '', t.division, t.beginners_ok === true ? 'Débutants acceptés' : t.beginners_ok === false ? 'Confirmés' : '',
           ].filter(Boolean) as string[];
           const coaches = t.coaches_count && t.coaches_count !== '0'

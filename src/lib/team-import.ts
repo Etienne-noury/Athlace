@@ -104,7 +104,9 @@ export function parseTeamsCsv(text: string): TeamImportResult {
       byKey.set(k, t);
     }
     const fill = <K extends keyof TeamDraft>(f: K, v: TeamDraft[K]) => { if (v && !t![f]) t![f] = v; };
-    fill('sub_discipline', get(r, 'Sous-discipline'));
+    for (const x of get(r, 'Sous-discipline').split(/[,;+]/).map(norm).filter(Boolean)) {
+      if (!t.sub_disciplines.includes(x)) t.sub_disciplines.push(x);
+    }
     if (!t.gender) t.gender = g;
     if (!t.categories.length && cat) t.categories = [cat];
     fill('level', level(get(r, 'Niveau')));

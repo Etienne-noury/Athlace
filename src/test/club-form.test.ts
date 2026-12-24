@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { completionPercent, clubIdentified, COMPLETION_FIELDS, flattenPayload, flattenTeams, missingRequired, newTeam, teamsFromPrefill, upgradePayload } from '@/lib/club-form';
+import { completionPercent, clubIdentified, COMPLETION_FIELDS, flattenPayload, flattenTeams, missingRequired, newTeam, normalizeTeam, teamsFromPrefill, upgradePayload } from '@/lib/club-form';
 
 describe('questionnaire club', () => {
   it("la page 1 n'exige que l'identification du club", () => {
@@ -17,13 +17,13 @@ describe('questionnaire club', () => {
   });
 
   it('recopie les équipes dans les champs lus par la validation admin', () => {
-    const t = { ...newTeam(), name: 'U11', sub_discipline: 'Futsal', categories: ['Moins de 12 ans'], level: 'competition' as const, division: 'D2',
+    const t = { ...newTeam(), name: 'U11', sub_disciplines: ['Futsal', 'Foot à 5'], categories: ['Moins de 12 ans'], level: 'competition' as const, division: 'D2',
       slots: [{ day: 'Mercredi', start_time: '14:00', end_time: '15:30', venue: 'Gymnase' }],
       prices: [{ label: 'Cotisation', amount: '120', period: 'saison' as const, includes_license: true }] };
     const flat = flattenTeams({ teams: [t] });
     expect(flat.schedules).toEqual([{ day: 'Mercredi', start_time: '14:00', end_time: '15:30', category: 'U11 · Moins de 12 ans', level: 'D2', venue: 'Gymnase' }]);
     expect(flat.prices?.[0].label).toBe('U11 · Cotisation');
-    expect(flat.sub_disciplines).toEqual(['Futsal']);
+    expect(flat.sub_disciplines).toEqual(['Futsal', 'Foot à 5']);
     expect(flat.practice_level).toBe('competition');
   });
 
@@ -70,4 +70,10 @@ describe('équipements par lieu de pratique', () => {
     expect(p.venues?.[0].amenities).toEqual(['Parking']);
     expect(p.amenities).toEqual([]);
   });
+});
+
+it("garde la sous-discipline des équipes enregistrées avec l'ancien choix unique", () => {
+  const t = normalizeTeam({ id: 'a', sub_discipline: 'Slalom' });
+  expect(t.sub_disciplines).toEqual(['Slalom']);
+  expect('sub_discipline' in t).toBe(false);
 });

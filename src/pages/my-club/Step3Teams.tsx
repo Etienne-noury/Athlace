@@ -11,12 +11,12 @@ import { newTeam, type PriceDraft, type TeamDraft, type TeamSlot } from '@/lib/c
 import { parseTeamsCsv, teamTemplateCsv } from '@/lib/team-import';
 import { COACH_TYPES, GENDERS, type SportFormSpec } from '@/data/club-form-catalog';
 import { LEVELS, REGISTRATION, COACH_COUNTS, DAYS, PERIODS, AIDS } from './constants';
-import { FedBadge, Field, Block, Chips, YesNo, selectCls, PillChoice, ListInput, SelectOther } from './widgets';
+import { FedBadge, Field, Block, Chips, YesNo, selectCls, PillChoice, ListInput, ChipsOther, SelectOther } from './widgets';
 import { type StepProps } from './types';
 
 /** Équipe ajoutée par défaut et jamais remplie : remplacée lors d'un ajout groupé ou d'un import. */
 const isEmptyTeam = (t: TeamDraft) =>
-  !t.categories.length && !t.gender && !t.sub_discipline && !t.level && !t.slots.length && !t.prices.length && !t.venues.length;
+  !t.categories.length && !t.gender && !t.sub_disciplines.length && !t.level && !t.slots.length && !t.prices.length && !t.venues.length;
 
 /**
  * Remplir vite beaucoup d'équipes : création groupée (une équipe par catégorie cochée, avec lieux, créneaux,
@@ -100,7 +100,7 @@ export function TeamsBulk({ spec, teams, onAdd }: { spec: SportFormSpec; teams: 
         <div className="space-y-3 rounded-xl bg-background p-4 text-small text-nuit">
           <ol className="list-decimal space-y-1 pl-5 text-nuit/70">
             <li>Téléchargez le modèle et ouvrez-le dans Excel (ou Google Sheets).</li>
-            <li>Une ligne par créneau : répétez le même nom d'équipe pour lui donner plusieurs créneaux.</li>
+            <li>Une ligne par créneau : répétez le même nom d'équipe pour lui donner plusieurs créneaux. Plusieurs sous-disciplines : séparez-les par une virgule.</li>
             <li>Enregistrez au format CSV, puis importez-le ici. Les équipes s'ajoutent à la liste, vous pouvez tout modifier ensuite.</li>
           </ol>
           <div className="flex flex-wrap gap-2">
@@ -148,21 +148,12 @@ export function TeamBlock({ t, index, onChange, onRemove, onDuplicate, venueName
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <Field label="Nom (facultatif)" hint="Ex. U11 garçons, Adultes loisir, Groupe compétition">
-          <Input value={t.name} onChange={(e) => up({ name: e.target.value })} />
-        </Field>
-        <Field label="Sous-discipline">
-          {subOptions.length > 0 ? (
-            <select className={selectCls} value={t.sub_discipline} onChange={(e) => up({ sub_discipline: e.target.value })}>
-              <option value="">-</option>
-              {subOptions.map((o) => <option key={o} value={o}>{o}</option>)}
-            </select>
-          ) : (
-            <Input value={t.sub_discipline} onChange={(e) => up({ sub_discipline: e.target.value })} />
-          )}
-        </Field>
-      </div>
+      <Field label="Nom (facultatif)" hint="Ex. U11 garçons, Adultes loisir, Groupe compétition">
+        <Input className="max-w-xl" value={t.name} onChange={(e) => up({ name: e.target.value })} />
+      </Field>
+      <Field label="Sous-disciplines" hint="Plusieurs choix possibles si le groupe varie selon les semaines.">
+        <ChipsOther options={subOptions} value={t.sub_disciplines} onChange={(v) => up({ sub_disciplines: v })} placeholder="Autre sous-discipline…" />
+      </Field>
 
       <div className="grid gap-4 md:grid-cols-[auto_1fr]">
         <Field label="Genre"><PillChoice options={GENDERS.map((g) => ({ v: g, l: g }))} value={t.gender} onChange={(v) => up({ gender: v })} /></Field>

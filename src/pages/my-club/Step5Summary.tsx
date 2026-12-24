@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { cn } from '@/lib/utils';
-import { isFilled, type ClubPayload } from '@/lib/club-form';
+import { isFilled, teamSubs, type ClubPayload } from '@/lib/club-form';
 import { type SportFormSpec } from '@/data/club-form-catalog';
 import { ROLES, LEVELS, REGISTRATION, type ClubRow } from './constants';
 import { Field, Block, Row } from './widgets';
@@ -76,7 +76,7 @@ export function Step5({
               {sec.page === 3 && (p.teams ?? []).map((t, i) => (
                 <Row key={t.id} label={t.name.trim() || `Équipe ou groupe ${i + 1}`}>
                   {[
-                    t.sub_discipline, t.gender, t.categories.join(', '),
+                    teamSubs(t).join(', '), t.gender, t.categories.join(', '),
                     t.min_age || t.max_age ? `${t.min_age || '?'} à ${t.max_age || '?'} ans` : '',
                     t.beginners_ok === true ? 'Débutants acceptés' : '',
                     LEVELS.find((l) => l.v === t.level)?.l, t.division,

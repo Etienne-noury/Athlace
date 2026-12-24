@@ -11,7 +11,7 @@ import {
 import { toast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
-import { completionPercent, isFilled, prefillFromClub, type ClubPayload, type TeamDraft } from '@/lib/club-form';
+import { completionPercent, isFilled, prefillFromClub, teamSubs, type ClubPayload, type TeamDraft } from '@/lib/club-form';
 import { sportExtraLabel } from '@/data/club-form-catalog';
 
 const FIELDS: [keyof ClubPayload, string][] = [
@@ -35,7 +35,7 @@ const FIELDS: [keyof ClubPayload, string][] = [
 
 /** Une ligne lisible par équipe : catégorie, genre, niveau, créneaux, tarifs, encadrants. */
 const teamSummary = (t: Partial<TeamDraft>) => [
-  t.name?.trim(), t.categories?.[0], t.gender, t.sub_discipline, t.level, t.division,
+  t.name?.trim(), t.categories?.[0], t.gender, teamSubs(t).join(', '), t.level, t.division,
   t.min_age || t.max_age ? `${t.min_age || '?'}-${t.max_age || '?'} ans` : '',
   (t.slots ?? []).filter((x) => x.day).map((x) => `${x.day} ${x.start_time}${x.end_time ? `-${x.end_time}` : ''}${x.venue ? ` (${x.venue})` : ''}`).join(', '),
   (t.prices ?? []).filter((x) => x.amount).map((x) => `${x.amount} €/${x.period}`).join(', '),
