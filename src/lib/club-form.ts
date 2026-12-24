@@ -51,7 +51,10 @@ export interface ClubPayload {
   // Page 3 · Équipes et groupes
   teams?: TeamDraft[];
   aids_other?: string;
+  /** Pièces pour l'inscription ou la licence. */
   documents_list?: string[];
+  /** Pièces ou prérequis pour la séance d'essai (savoir nager…). */
+  trial_documents_list?: string[];
   // Page 1 · réseaux sociaux (repliés par défaut)
   socials?: SocialLink[];
   // Page 2 · conditions spécifiques et médias
@@ -202,6 +205,17 @@ const SOCIAL_FIELDS: Record<string, keyof ClubPayload> = {
 
 const teamLabel = (t: TeamDraft) => t.name.trim() || [...teamSubs(t), ...t.categories].filter(Boolean).join(' ') || 'Groupe';
 
+const TRIAL_DOC = "Séance d'essai : ";
+
+/** Sépare le texte « pièces à fournir » enregistré : inscription d'un côté, séance d'essai (préfixée) de l'autre. */
+export function splitDocuments(text: string): { signup: string[]; trial: string[] } {
+  const all = text.split(/\n|;/).map((x) => x.trim()).filter(Boolean);
+  return {
+    signup: all.filter((x) => !x.startsWith(TRIAL_DOC)),
+    trial: all.filter((x) => x.startsWith(TRIAL_DOC)).map((x) => x.slice(TRIAL_DOC.length).trim()),
+  };
+}
+
 /** Recopie les nouveaux champs (réseaux, conditions, médias, labels, pièces) dans les champs historiques. */
 export function flattenPayload(p: ClubPayload): ClubPayload {
   const out: ClubPayload = { ...flattenTeams(p) };
@@ -224,7 +238,10 @@ export function flattenPayload(p: ClubPayload): ClubPayload {
     out.video_urls = p.video_urls.map((v) => v.trim()).filter(Boolean);
     out.video_url = out.video_urls[0] ?? '';
   }
-  if (p.documents_list) out.documents = p.documents_list.map((d) => d.trim()).filter(Boolean).join(' ; ');
+  if (p.documents_list || p.trial_documents_list) {
+    const clean = (xs?: string[]) => (xs ?? []).map((d) => d.trim()).filter(Boolean);
+    out.documents = [...clean(p.documents_list), ...(p.trial ? clean(p.trial_documents_list).map((d) => TRIAL_DOC + d) : [])].join(' ; ');
+  }
   if (p.labels_list) out.labels = p.labels_list.join(', ');
   if (p.aids_other?.trim()) out.aids = [...(p.aids ?? []).filter((a) => a !== 'Autre'), p.aids_other.trim()];
   if (p.prerequisite) out.required_level = p.prerequisite;
@@ -302,7 +319,11 @@ export function upgradePayload(p: ClubPayload): ClubPayload {
   }
   if (!out.video_urls && p.video_url) out.video_urls = [p.video_url];
   if (!out.labels_list && p.labels) out.labels_list = p.labels.split(',').map((x) => x.trim()).filter(Boolean);
-  if (!out.documents_list && p.documents) out.documents_list = p.documents.split(/\n|;/).map((x) => x.trim()).filter(Boolean);
+  if (!out.documents_list && p.documents) {
+    const docs = splitDocuments(p.documents);
+    out.documents_list = docs.signup;
+    if (docs.trial.length) out.trial_documents_list ??= docs.trial;
+  }
   if (out.has_specific_conditions === undefined && p.other_conditions) {
     out.has_specific_conditions = true;
     out.specific_conditions = p.other_conditions.split(/\n|;/).map((x) => x.trim()).filter(Boolean);

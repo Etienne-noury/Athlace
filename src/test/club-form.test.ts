@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { completionPercent, clubIdentified, COMPLETION_FIELDS, flattenPayload, flattenTeams, missingRequired, newTeam, normalizeTeam, teamsFromPrefill, upgradePayload } from '@/lib/club-form';
+import { completionPercent, clubIdentified, COMPLETION_FIELDS, flattenPayload, flattenTeams, missingRequired, newTeam, normalizeTeam, splitDocuments, teamsFromPrefill, upgradePayload } from '@/lib/club-form';
 
 describe('questionnaire club', () => {
   it("la page 1 n'exige que l'identification du club", () => {
@@ -76,4 +76,10 @@ it("garde la sous-discipline des équipes enregistrées avec l'ancien choix uniq
   const t = normalizeTeam({ id: 'a', sub_discipline: 'Slalom' });
   expect(t.sub_disciplines).toEqual(['Slalom']);
   expect('sub_discipline' in t).toBe(false);
+});
+
+it("sépare les pièces de l'inscription et celles de la séance d'essai", () => {
+  const flat = flattenPayload({ trial: true, documents_list: ['Photo'], trial_documents_list: ['Savoir nager'] });
+  expect(splitDocuments(flat.documents!)).toEqual({ signup: ['Photo'], trial: ['Savoir nager'] });
+  expect(flattenPayload({ trial: false, documents_list: ['Photo'], trial_documents_list: ['Savoir nager'] }).documents).toBe('Photo');
 });

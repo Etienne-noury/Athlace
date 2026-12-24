@@ -23,7 +23,7 @@ import { getDisciplineById } from '@/data/disciplines';
 import { safeExternalUrl } from '@/lib/safe-url';
 import { cn } from '@/lib/utils';
 import { useClubMediaUrl } from '@/hooks/useClubMediaUrl';
-import { teamSubs, type TeamDraft } from '@/lib/club-form';
+import { splitDocuments, teamSubs, type TeamDraft } from '@/lib/club-form';
 import { sportExtraLabel } from '@/data/club-form-catalog';
 
 type Venue = Tables<'club_venues'>;
@@ -250,7 +250,9 @@ function ValidatedSections({ row: r, clubId }: { row: NonNullable<Awaited<Return
   if (regPeriod) signup.push({ label: "Période d'inscription", value: regPeriod });
   if (r.season_start) signup.push({ label: 'Date de reprise', value: formatDate(r.season_start) });
   if (r.waitlist != null) signup.push({ label: "Liste d'attente", value: yn(r.waitlist) });
-  if (r.required_documents) signup.push({ label: 'Pièces à fournir', value: <span className="whitespace-pre-line">{r.required_documents}</span> });
+  const docs = splitDocuments(r.required_documents ?? '');
+  if (docs.trial.length) signup.push({ label: "À prévoir pour la séance d'essai", value: <span className="whitespace-pre-line">{docs.trial.join('\n')}</span> });
+  if (docs.signup.length) signup.push({ label: "Pièces à fournir pour l'inscription", value: <span className="whitespace-pre-line">{docs.signup.join('\n')}</span> });
 
   const prereq: { label: string; value: React.ReactNode }[] = [];
   if (r.beginners_accepted != null) prereq.push({ label: 'Débutants acceptés', value: yn(r.beginners_accepted) });

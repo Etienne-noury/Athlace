@@ -24,7 +24,7 @@ const RECAP: { page: number; title: string; fields: [keyof ClubPayload, string][
   { page: 3, title: 'Équipes et groupes', fields: [
     ['registration_start', 'Début des inscriptions'], ['registration_end', 'Fin des inscriptions'], ['season_start', 'Reprise de la saison'],
     ['trial', "Séance d'essai"], ['trial_sessions', 'Séances gratuites'], ['installments', 'Paiement en plusieurs fois'],
-    ['aids', 'Aides acceptées'], ['aids_other', 'Autre aide'], ['documents_list', 'Pièces à fournir'], ['registration_url', "Lien d'inscription"],
+    ['aids', 'Aides acceptées'], ['aids_other', 'Autre aide'], ['trial_documents_list', "À prévoir pour l'essai"], ['documents_list', "Pièces pour l'inscription"], ['registration_url', "Lien d'inscription"],
   ] },
   { page: 4, title: 'Spécificités du sport', fields: [
     ['labels_list', 'Labels'], ['prerequisite', 'Niveau requis'], ['equipment_provided', 'Dotation fournie'],

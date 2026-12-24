@@ -313,7 +313,12 @@ export function Step3({ p, set, fed, subOptions, spec }: StepProps & { subOption
             <Input className="max-w-md" value={p.aids_other ?? ''} onChange={(e) => set('aids_other', e.target.value)} />
           </Field>
         )}
-        <Field label="Pièces à fournir">
+        {p.trial && (
+          <Field label="À prévoir pour la séance d'essai" hint="Ex. savoir nager, autorisation parentale.">
+            <ListInput value={p.trial_documents_list ?? []} onChange={(v) => set('trial_documents_list', v)} placeholder="Ex. savoir nager" addLabel="Ajouter une pièce ou un prérequis" />
+          </Field>
+        )}
+        <Field label="Pièces à fournir pour l'inscription ou la licence">
           <ListInput value={p.documents_list ?? []} onChange={(v) => set('documents_list', v)} placeholder="Ex. photo d'identité" addLabel="Ajouter une pièce" />
         </Field>
         <Field label="Lien d'inscription en ligne (si vous en avez un)" fed={fed('registration_url')}>

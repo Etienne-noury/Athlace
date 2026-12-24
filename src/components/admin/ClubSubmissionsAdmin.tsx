@@ -11,7 +11,7 @@ import {
 import { toast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
-import { completionPercent, isFilled, prefillFromClub, teamSubs, type ClubPayload, type TeamDraft } from '@/lib/club-form';
+import { completionPercent, isFilled, prefillFromClub, splitDocuments, teamSubs, type ClubPayload, type TeamDraft } from '@/lib/club-form';
 import { sportExtraLabel } from '@/data/club-form-catalog';
 
 const FIELDS: [keyof ClubPayload, string][] = [
@@ -200,7 +200,7 @@ const COMPLEX = new Set(['teams', 'venues', 'schedules', 'prices', 'photos', 'ot
 /** Champs du questionnaire dont la valeur envoyée à la validation est dérivée : on les garde alignés. */
 const MIRRORS: Record<string, (v: unknown) => Record<string, unknown>> = {
   labels: (v) => ({ labels_list: typeof v === 'string' ? v.split(',').map((x) => x.trim()).filter(Boolean) : [] }),
-  documents: (v) => ({ documents_list: typeof v === 'string' ? v.split('\n').map((x) => x.trim()).filter(Boolean) : [] }),
+  documents: (v) => { const d = splitDocuments(typeof v === 'string' ? v : ''); return { documents_list: d.signup, trial_documents_list: d.trial }; },
   other_conditions: (v) => ({ specific_conditions: typeof v === 'string' ? v.split(' ; ').map((x) => x.trim()).filter(Boolean) : [], has_specific_conditions: isFilled(v) }),
   video_url: (v) => ({ video_urls: isFilled(v) ? [v] : [] }),
 };
