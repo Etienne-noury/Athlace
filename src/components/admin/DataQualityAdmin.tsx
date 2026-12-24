@@ -23,9 +23,13 @@ interface QualityRow {
   no_contact: number;
   duplicates: number;
   verified: number;
+  no_location?: number;
+  bad_contact?: number;
+  dept_mismatch?: number;
+  gps_territory?: number;
 }
 type Quality = Omit<QualityRow, 'federation_code' | 'discipline'>;
-const EMPTY: Quality = { clubs: 0, hidden: 0, no_gps: 0, no_city: 0, no_postal_code: 0, html_entities: 0, personal_address: 0, no_contact: 0, duplicates: 0, verified: 0 };
+const EMPTY: Required<Quality> = { clubs: 0, hidden: 0, no_gps: 0, no_city: 0, no_postal_code: 0, html_entities: 0, personal_address: 0, no_contact: 0, duplicates: 0, verified: 0, no_location: 0, bad_contact: 0, dept_mismatch: 0, gps_territory: 0 };
 
 const frDate = (d: string | null) => (d ? new Date(d).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }) : null);
 
@@ -61,12 +65,12 @@ export function DataQualityAdmin() {
   const imported = useMemo(() => rows
     .filter((r) => r.clubs > 0)
     .map((r) => {
-      const q = quality.filter((x) => isFederationRow(r.sigle, x)).reduce<Quality>((acc, x) => {
+      const q = quality.filter((x) => isFederationRow(r.sigle, x)).reduce<Required<Quality>>((acc, x) => {
         (Object.keys(EMPTY) as (keyof Quality)[]).forEach((k) => { acc[k] += Number(x[k]) || 0; });
         return acc;
       }, { ...EMPTY });
       const gap = r.source_total != null ? (q.clubs || r.clubs) - r.source_total : null;
-      const issues = q.personal_address + q.html_entities + (gap && gap < 0 ? -gap : 0);
+      const issues = q.personal_address + q.html_entities + q.bad_contact + q.dept_mismatch + q.gps_territory + q.no_location + (gap && gap < 0 ? -gap : 0);
       return { ...r, q, gap, issues };
     })
     .sort((a, b) => b.clubs - a.clubs), [rows, quality]);
@@ -83,7 +87,7 @@ export function DataQualityAdmin() {
     <div className="space-y-8">
       {(error || saveError) && (
         <p role="alert" className="rounded-2xl bg-destructive/10 p-3 text-small text-destructive">
-          {error ? "Le contrôle qualité n'est pas disponible : lance la migration 0053 dans l'éditeur SQL." : saveError}
+          {error ? "Le contrôle qualité n'est pas disponible : lance les migrations 0053 puis 0054 dans l'éditeur SQL." : saveError}
         </p>
       )}
 
@@ -117,10 +121,10 @@ export function DataQualityAdmin() {
           </label>
         </div>
         <div className="overflow-x-auto rounded-3xl bg-blanc shadow-sm ring-1 ring-black/5">
-          <table className="w-full min-w-[1100px] text-small">
+          <table className="w-full min-w-[1300px] text-small">
             <thead className="bg-nuit text-left text-micro uppercase tracking-wide text-creme">
               <tr>
-                {['Fédé', 'En base', 'Annuaire', 'Écart', 'Contrôle', 'GPS', 'Sans ville', 'Adr. perso', 'Codes HTML', 'Doublons', 'Sans contact', 'Badge club', 'Note'].map((h) => (
+                {['Fédé', 'En base', 'Annuaire', 'Écart', 'Contrôle', 'GPS', 'Sans localisation', 'Dépt / GPS faux', 'Adr. perso', 'Codes HTML', 'Contacts invalides', 'Doublons', 'Sans contact', 'Badge club', 'Note'].map((h) => (
                   <th key={h} scope="col" className="px-3 py-2.5 font-bold">{h}</th>
                 ))}
               </tr>
@@ -150,9 +154,11 @@ export function DataQualityAdmin() {
                       )}
                     </td>
                     <td className="px-3 py-2.5"><span className={cn('font-bold', gpsPct < 95 ? 'text-destructive' : 'text-nuit')}>{gpsPct} %</span></td>
-                    <td className="px-3 py-2.5"><Alert n={r.q.no_city} total={total} /></td>
+                    <td className="px-3 py-2.5"><Alert n={r.q.no_location} total={total} strict /></td>
+                    <td className="px-3 py-2.5"><Alert n={r.q.dept_mismatch + r.q.gps_territory} total={total} strict /></td>
                     <td className="px-3 py-2.5"><Alert n={r.q.personal_address} total={total} strict /></td>
                     <td className="px-3 py-2.5"><Alert n={r.q.html_entities} total={total} strict /></td>
+                    <td className="px-3 py-2.5"><Alert n={r.q.bad_contact} total={total} strict /></td>
                     <td className="px-3 py-2.5"><Alert n={r.q.duplicates} total={total} /></td>
                     <td className="px-3 py-2.5"><Alert n={r.q.no_contact} total={total} /></td>
                     <td className="px-3 py-2.5">{r.q.verified || <span className="text-nuit/30">0</span>}</td>

@@ -372,6 +372,13 @@
       "when": 1798130000000,
       "tag": "0053_verified_clubs_and_data_quality",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1798131000000,
+      "tag": "0054_federations_audit_fixes",
+      "breakpoints": true
     }
   ]
 }
