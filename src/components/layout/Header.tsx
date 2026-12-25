@@ -1,156 +1,19 @@
+// En-tête du site : logo, méga-menus, recherche, compte et menu mobile.
 import { useState, useRef, useEffect } from 'react';
-import { useAvailableDisciplines, formatClubCount } from '@/hooks/useAvailableDisciplines';
+import { useAvailableDisciplines } from '@/hooks/useAvailableDisciplines';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import {
-  Menu,
-  X,
-  Search,
-  User,
-  MapPin,
-  Heart,
-  Bell,
-  ChevronDown,
-  HelpCircle,
-  Compass,
-  Map,
-  LocateFixed,
-  Newspaper,
-  Calendar,
-  Landmark,
-} from 'lucide-react';
+import { Menu, X, Search, User, MapPin, Heart, Bell, ChevronDown, HelpCircle, Compass } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { SoonBadge } from '@/components/ui/SoonBadge';
-import { ARBORESCENCE, slugifyDiscipline } from '@/data/disciplines';
-
+import { ARBORESCENCE } from '@/data/disciplines';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useAuth, signOut } from '@/lib/auth';
-
-
-type NavItem = {
-  id: string;
-  label: string;
-  href: string | null;
-  icon: typeof Compass;
-  megaMenu?: boolean;
-  type?: string;
-};
-
-const navItems: NavItem[] = [
-  {
-    id: 'sports',
-    label: 'Trouver par sport',
-    href: '/sports/',
-    icon: Compass,
-    megaMenu: true,
-    type: 'sports',
-  },
-  {
-    id: 'clubs',
-    label: 'Trouver par localisation',
-    href: '/clubs/',
-    icon: MapPin,
-    megaMenu: true,
-    type: 'clubs',
-  },
-  {
-    id: 'decouvrir',
-    label: 'Découvrir',
-    href: null,
-    icon: Compass,
-    megaMenu: true,
-    type: 'decouvrir',
-  },
-];
-
-type MenuLink = { label: string; description: string; href: string | null; icon: typeof Compass };
-
-const localisationMenuLinks: MenuLink[] = [
-  { label: 'Autour de moi', description: 'Les clubs proches de ta position', href: '/clubs/?autour=1', icon: LocateFixed },
-  { label: 'Par ville', description: 'Cherchez parmi toutes les villes', href: '/clubs/tout/?onglet=villes', icon: MapPin },
-  { label: 'Par département', description: 'Tous les départements, en un clic', href: '/clubs/tout/?onglet=departements', icon: Map },
-  { label: 'Par région', description: 'Les clubs région par région', href: '/clubs/tout/?onglet=regions', icon: Map },
-];
-
-const topCities = ['Paris', 'Lyon', 'Marseille', 'Bordeaux', 'Lille', 'Nantes', 'Strasbourg', 'Toulouse'];
-
-const decouvrirMenuLinks: MenuLink[] = [
-  { label: 'Le journal', description: 'Actualités, guides et conseils pour bien choisir son club', href: '/blog/', icon: Newspaper },
-  { label: 'Événements', description: 'Compétitions, portes ouvertes et rendez-vous sportifs à venir', href: '/evenements/', icon: Calendar },
-  { label: 'Fédérations', description: 'Les fédérations agréées par l\'État et leurs licences', href: '/federations/', icon: Landmark },
-];
-
-/** Lien de méga-menu : même rendu dans les trois menus. */
-function MegaMenuLink({ link, onClick }: { link: MenuLink; onClick?: () => void }) {
-  const body = (
-    <>
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-creme text-primary">
-        <link.icon className="h-4 w-4" />
-      </span>
-      <span className="min-w-0">
-        <span className="flex items-center gap-2 text-sm font-bold text-foreground">
-          {link.label}
-          {!link.href && <SoonBadge />}
-        </span>
-        <span className="block text-xs text-muted-foreground">{link.description}</span>
-      </span>
-    </>
-  );
-  if (!link.href) {
-    return <span className="flex items-start gap-3 rounded-lg p-2 opacity-60 cursor-not-allowed" aria-disabled="true">{body}</span>;
-  }
-  return (
-    <Link to={link.href} onClick={onClick} className="flex items-start gap-3 rounded-lg p-2 transition-colors hover:bg-muted">
-      {body}
-    </Link>
-  );
-}
-
-/** En-tête de colonne de méga-menu. */
-function MegaMenuHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="mb-2 px-2 text-sm font-bold text-nuit/70">{children}</h3>;
-}
-
-type Avail = ReturnType<typeof useAvailableDisciplines>;
-
-function SportMenuLink({
-  sport,
-  avail,
-  className,
-  onClick,
-}: {
-  sport: string;
-  avail: Avail;
-  className?: string;
-  onClick?: () => void;
-}) {
-  const id = slugifyDiscipline(sport);
-  if (!avail.isSportAvailable(id)) {
-    return (
-      <span className={cn(className, 'opacity-50 cursor-not-allowed hover:text-muted-foreground')} aria-disabled="true">
-        {sport} <span className="text-xs">· Bientôt</span>
-      </span>
-    );
-  }
-  return (
-    <Link to={`/sports/${id}/`} onClick={onClick} className={className}>
-      {sport}
-      {avail.isReady && (
-        <span className="ml-1 text-xs opacity-70">({formatClubCount(avail.sportCount(id))})</span>
-      )}
-    </Link>
-  );
-}
+import { navItems, localisationMenuLinks, topCities, decouvrirMenuLinks } from './header-nav';
+import { MegaMenuLink, MegaMenuHeading, SportMenuLink } from './HeaderMenuLinks';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
