@@ -53,4 +53,10 @@ SET LOCAL ROLE anon;
 SELECT count(*) FILTER (WHERE g.email IS NOT NULL OR g.phone IS NOT NULL) AS contacts_visibles_anon
 FROM (SELECT id FROM public.clubs_public LIMIT 200) x, LATERAL public.get_club_contact(x.id) g;
 
+-- T14 : un visiteur ne lit que les fichiers club-media des clubs publiés (même règle que clubs_public). Attendu : 0.
+SELECT count(*) AS fichiers_lisibles_hors_clubs_publies
+FROM storage.objects o
+WHERE o.bucket_id = 'club-media'
+  AND NOT EXISTS (SELECT 1 FROM public.clubs_public cp WHERE cp.logo_url = o.name OR o.name = ANY (cp.photo_urls));
+
 ROLLBACK;
