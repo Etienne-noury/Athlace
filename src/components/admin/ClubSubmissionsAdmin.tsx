@@ -342,7 +342,10 @@ function SubmissionDetail({ sub, onDone }: { sub: Submission; onDone: () => void
 
   const approve = async () => {
     setBusy(true);
-    const { error } = await supabase.rpc('approve_submission', { submission_id: sub.id });
+    // expected_payload : la base refuse la validation si le club a modifié sa fiche depuis cette relecture.
+    let { error } = await supabase.rpc('approve_submission', { submission_id: sub.id, expected_payload: p } as never);
+    // Tant que la migration 0056 n'est pas appliquée, la fonction n'accepte qu'un paramètre.
+    if (error?.code === 'PGRST202') ({ error } = await supabase.rpc('approve_submission', { submission_id: sub.id }));
     setBusy(false);
     if (error) { toast({ title: 'Validation impossible', description: error.message, variant: 'destructive' }); return; }
     toast({ title: 'Fiche validée', description: 'Les informations du club sont mises à jour.' });

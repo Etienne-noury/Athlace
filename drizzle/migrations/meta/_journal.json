@@ -386,6 +386,13 @@
       "when": 1798132000000,
       "tag": "0055_recount_federations_part1",
       "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1798132060000,
+      "tag": "0056_claim_review_hardening",
+      "breakpoints": true
     }
   ]
 }

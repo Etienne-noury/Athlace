@@ -105,7 +105,8 @@ export default function MyClub() {
           const r = await loadClubPrefill(clubParam);
           if (!cancelled && r) {
             setClub(r.club); setPrefill(r.prefill);
-            setP(upgradePayload({ ...r.prefill, club_id: r.club.id }));
+            // Le n° d'affiliation n'est jamais prérempli : c'est au club de le saisir (il sert de vérification).
+            setP(upgradePayload({ ...r.prefill, affiliation_number: undefined, club_id: r.club.id }));
           }
         }
       }
