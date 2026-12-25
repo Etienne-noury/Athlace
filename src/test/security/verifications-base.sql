@@ -39,7 +39,8 @@ FROM unnest(ARRAY['anon', 'authenticated']) r;
 SELECT p.proname
 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
 WHERE n.nspname = 'public' AND p.prosecdef
-  AND p.proname IN ('approve_submission', 'reject_submission', 'accept_federation_value', 'admin_scraping_stats')
+  AND p.proname IN ('approve_submission', 'reject_submission', 'accept_federation_value', 'admin_scraping_stats',
+                    'admin_set_club_verified', 'admin_federation_quality')
   AND pg_get_functiondef(p.oid) !~ 'has_role\(auth\.uid\(\)';
 
 -- T02, T13 : les tables d'administration ne s'écrivent qu'avec le rôle admin. Attendu : chaque policy contient has_role.
