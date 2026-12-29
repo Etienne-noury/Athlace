@@ -363,7 +363,7 @@ export default function ClubDetail() {
                   {contactRows.map(({ icon: Icon, text, href, external }) => (
                     <li key={href}>
                       <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="flex min-h-[48px] items-center gap-3 rounded-xl px-2 text-nuit transition-colors hover:bg-creme">
-                        <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden /><span className="min-w-0 [overflow-wrap:anywhere]">{text}</span>
+                        <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden /><span className={`min-w-0 [overflow-wrap:anywhere] ${text.length > 22 ? 'text-sm' : ''}`}>{text}</span>
                       </a>
                     </li>
                   ))}

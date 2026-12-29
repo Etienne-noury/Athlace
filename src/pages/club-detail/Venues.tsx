@@ -57,7 +57,7 @@ export function VenuesSection({ clubId, clubName, sport, venues, contacts, addre
             label={venues.length ? 'Carte des lieux de pratique' : 'Carte de l’adresse du club'} className="h-[340px] lg:h-[440px]" />
         )}
         {venues.length > 0 ? (
-          <ul ref={listRef} className={`relative -mt-1 xl:max-h-[440px] xl:overflow-y-auto xl:pr-2 ${sorted.length > 3 ? 'xl:pb-12 xl:[mask-image:linear-gradient(to_bottom,black_86%,transparent)]' : ''}`}>
+          <ul ref={listRef} className={`relative -mt-1 xl:max-h-[440px] xl:overflow-y-auto xl:pr-2 xl:[scrollbar-width:thin] ${sorted.length > 3 ? 'xl:pb-12 xl:[mask-image:linear-gradient(to_bottom,black_86%,transparent)]' : ''}`}>
             {sorted.map((v) => {
               const c = contacts[v.id];
               const located = v.latitude != null && v.longitude != null;
