@@ -1076,9 +1076,11 @@ export type Database = {
       federation_scraping_status: {
         Row: {
           block_reason: string | null
+          check_note: string | null
           last_scraped_on: string | null
           next_step: string | null
           sigle: string
+          source_checked_on: string | null
           source_total: number | null
           status: string
           updated_at: string
@@ -1086,18 +1088,22 @@ export type Database = {
         ComputedFields: never
         Insert: {
           block_reason?: string | null
+          check_note?: string | null
           last_scraped_on?: string | null
           next_step?: string | null
           sigle: string
+          source_checked_on?: string | null
           source_total?: number | null
           status?: string
           updated_at?: string
         }
         Update: {
           block_reason?: string | null
+          check_note?: string | null
           last_scraped_on?: string | null
           next_step?: string | null
           sigle?: string
+          source_checked_on?: string | null
           source_total?: number | null
           status?: string
           updated_at?: string
@@ -1629,6 +1635,28 @@ export type Database = {
         Args: { status_id: string }
         Returns: undefined
       }
+      admin_federation_quality: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          bad_contact: number
+          clubs: number
+          dept_mismatch: number
+          discipline: string
+          duplicates: number
+          federation_code: string
+          gps_territory: number
+          hidden: number
+          html_entities: number
+          last_scraped: string
+          no_city: number
+          no_contact: number
+          no_gps: number
+          no_location: number
+          no_postal_code: number
+          personal_address: number
+          verified: number
+        }[]
+      }
       admin_scraping_stats: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -1638,6 +1666,10 @@ export type Database = {
           gps: number
           last_import: string
         }[]
+      }
+      admin_set_club_verified: {
+        Args: { p_club: string; p_verified: boolean }
+        Returns: undefined
       }
       approve_submission: { Args: { submission_id: string }; Returns: string }
       available_disciplines: {
