@@ -6,7 +6,7 @@ import { PageTitle } from '@/components/PageTitle';
 import { Button } from '@/components/ui/button';
 import { SoonBadge } from '@/components/ui/SoonBadge';
 import { Badge } from '@/components/ui/badge';
-import { VenuesMap } from '@/components/clubs/VenuesMap';
+import { ClubMap, searchMapUrl } from '@/components/map/ClubMap';
 import { useEvent } from '@/hooks/useEvents';
 import { eventDates } from '@/lib/events';
 import { getDisciplineById } from '@/data/disciplines';
@@ -17,8 +17,7 @@ export default function EventDetail() {
   const { slug } = useParams<{ slug: string }>();
   const query = useEvent(slug);
   const event = query.data;
-  // Use text-only labels: Leaflet popup strings are interpreted as HTML.
-  const points = useMemo(() => event && event.latitude !== null && event.longitude !== null ? [{ lat: event.latitude, lng: event.longitude, label: event.city.replace(/[<>&"']/g, '') }] : [], [event]);
+  const points = useMemo(() => event && event.latitude !== null && event.longitude !== null ? [{ id: 'lieu', lat: event.latitude, lng: event.longitude, label: event.address || event.city }] : [], [event]);
   if (query.isLoading) return <Layout><p role="status" className="container mx-auto px-4 py-16">Chargement de l’événement…</p></Layout>;
   if (query.isError) return <Layout><div role="alert" className="container mx-auto px-4 py-16 space-y-4"><p>L’événement ne peut pas être chargé pour le moment.</p><Button variant="outline" onClick={() => query.refetch()}>Réessayer</Button></div></Layout>;
   if (!event) return <NotFound />;
@@ -46,7 +45,7 @@ export default function EventDetail() {
     <div className="container mx-auto px-4 py-12 space-y-8">
       {image && <img src={image} alt={event.title} className="w-full max-w-3xl aspect-video object-cover rounded-lg" />}
       {event.description && <section className="max-w-3xl"><h2 className="text-2xl font-black mb-4">À propos de l’événement</h2><p className="whitespace-pre-wrap break-words">{event.description}</p></section>}
-      {points.length > 0 && <section className="max-w-3xl"><h2 className="text-2xl font-black mb-4">Le lieu</h2><VenuesMap points={points} /></section>}
+      {points.length > 0 && <section className="max-w-3xl"><h2 className="text-2xl font-black mb-4">Le lieu</h2><ClubMap places={points} label="Carte du lieu de l’événement" className="h-80 lg:h-[420px]" /><Link to={searchMapUrl({ lat: points[0].lat, lng: points[0].lng, discipline: event.sport_id })} className="mt-4 inline-block font-bold text-primary underline-offset-4 hover:underline">Voir les clubs autour sur la carte</Link></section>}
       {event.federation_code && <Button asChild variant="outline"><Link to={`/federations/${encodeURIComponent(event.federation_code.toLowerCase())}/`}>La fédération {event.federation_code}</Link></Button>}
     </div>
   </Layout>;

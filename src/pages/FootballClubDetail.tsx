@@ -7,7 +7,7 @@ import {
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ClubMiniMap } from '@/components/foot/ClubMiniMap';
+import { ClubMap } from '@/components/map/ClubMap';
 import { fetchFootClubById, fetchGooglePlaces } from '@/lib/api/foot';
 import { safeExternalUrl } from '@/lib/safe-url';
 
@@ -84,11 +84,10 @@ export default function FootballClubDetail() {
           <div className="lg:col-span-2 space-y-6">
             <div className="bg-card rounded-2xl border border-border p-6">
               <h2 className="font-sans text-xl font-black mb-4">Localisation</h2>
-              <ClubMiniMap
-                lat={club.lat}
-                lng={club.lng}
-                address={`${club.adresse} ${club.code_postal} ${club.ville}`}
-              />
+              <p className="mb-4 text-muted-foreground">{club.adresse}, {club.code_postal} {club.ville}</p>
+              {club.lat != null && club.lng != null && (
+                <ClubMap places={[{ id: dataEsId, lat: club.lat, lng: club.lng, label: club.nom }]} label="Carte du club" className="h-80" />
+              )}
             </div>
 
             {horairesArr && horairesArr.length > 0 && (

@@ -1,29 +1,35 @@
-// Page /clubs/:id : fiche détaillée d'un club (en-tête, contact réservé aux inscrits, carte des lieux, sections validées).
-import { useMemo } from 'react';
+// Page /club/:id : fiche d'un club. En haut l'essentiel, puis horaires, lieux sur la carte, tarifs, et tout ce que le club a renseigné.
+// Règle : aucun bloc vide et aucune donnée inventée, chaque élément n'apparaît que si le champ existe en base.
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { MapPin, Phone, Globe, Star, Clock, ChevronLeft, CreditCard, Loader2, Info, Trophy, Mail, Users, Award, Accessibility, Dumbbell, ExternalLink, Facebook, Instagram, Twitter, Linkedin, Youtube, Music2, UserPlus, Building2, Navigation, BadgeCheck, Sparkles, Link2, Images } from 'lucide-react';
+import { BadgeCheck, ChevronDown, ChevronLeft, ExternalLink, Facebook, Globe, Instagram, Link2, Linkedin, Loader2, Lock, Mail, Music2, Navigation, Phone, Share2, Twitter, UserPlus, Youtube } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
+import { PageTitle } from '@/components/PageTitle';
 import { FavoriteButton } from '@/components/clubs/FavoriteButton';
-import { VenuesMap, type VenuePoint } from '@/components/clubs/VenuesMap';
+import { ClubPhotoCard, clubAges } from '@/components/clubs/ClubPhotoCard';
+import { searchMapUrl } from '@/components/map/ClubMap';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { ClubMiniMap } from '@/components/foot/ClubMiniMap';
-import { fetchEnrichedClubById, fetchEnrichedClubs } from '@/lib/api/enriched-clubs';
 import { PhotoHero } from '@/components/ui/photo-hero';
-import { ClubPhotoCard } from '@/components/clubs/ClubPhotoCard';
+import { useToast } from '@/hooks/use-toast';
+import { usePublishedFederations } from '@/hooks/usePublishedFederations';
+import { fetchEnrichedClubById, fetchEnrichedClubs } from '@/lib/api/enriched-clubs';
+import { fetchClubsNear } from '@/lib/api/geo-search';
+import { type TeamDraft } from '@/lib/club-form';
 import { sportCover } from '@/lib/photos';
+import { safeExternalUrl } from '@/lib/safe-url';
 import { supabase } from '@/integrations/supabase/client';
 import { getDisciplineById } from '@/data/disciplines';
-import { safeExternalUrl } from '@/lib/safe-url';
-import { cn } from '@/lib/utils';
-import { type TeamDraft } from '@/lib/club-form';
-import { Section, ComingSoonSection, Pills, InfoTile, KitImage, ClubLogo, TeamsSection, ClubPhoto, ClubCoverImage, ClubGalleryTile, PracticeSection, ValidatedSections } from './club-detail/sections';
-import type { Venue, Schedule } from './club-detail/sections';
-import { DAYS, normDay, hm, formatDate, has, availability } from './club-detail/format';
+import { ClubNav } from './club-detail/ClubNav';
+import { GallerySection } from './club-detail/Gallery';
+import { ScheduleSection } from './club-detail/Schedule';
+import { directionsUrl, VenuesSection } from './club-detail/Venues';
+import { ClubCoverImage, ClubLogo, InfoTile, KitImage, Pills, PracticeSection, Section, TeamsSection, ValidatedSections } from './club-detail/sections';
+import type { Schedule, Venue } from './club-detail/sections';
+import { DAYS, formatDate, formatPhone, has, normDay, ofSport, telHref } from './club-detail/format';
 
-/** 0612345678 devient 06 12 34 56 78 ; les autres formats restent tels quels. */
-const formatPhone = (phone: string) => (/^0\d{9}$/.test(phone) ? phone.replace(/(\d{2})(?=\d)/g, '$1 ') : phone);
+/** Rayon des « autres clubs autour », en km. */
+const NEARBY_KM = 30;
 
 export default function ClubDetail() {
   const { id } = useParams();
@@ -72,36 +78,32 @@ export default function ClubDetail() {
     enabled: !!cleanId,
   });
 
-  const { data: similarResult } = useQuery({
-    queryKey: ['club-similar', club?.id],
-    queryFn: () => fetchEnrichedClubs({ discipline: club!.row?.discipline ?? undefined, department: club!.departmentCode ?? undefined, limit: 5 }),
-    enabled: !!club?.row?.discipline && !!club?.departmentCode,
+  // Clubs du même sport les plus proches du club (par distance réelle) ; sans position connue, ceux du département.
+  const position = useMemo(
+    () => (club?.coordinates.lat && club.coordinates.lng ? { lat: club.coordinates.lat, lng: club.coordinates.lng } : null),
+    [club?.coordinates.lat, club?.coordinates.lng],
+  );
+  const { data: nearby = [] } = useQuery({
+    queryKey: ['club-nearby', club?.id],
+    queryFn: async () => {
+      const discipline = club!.row!.discipline!;
+      if (position) return (await fetchClubsNear({ ...position, disciplines: [discipline], radiusKm: NEARBY_KM, limit: 9 })).clubs;
+      return (await fetchEnrichedClubs({ discipline, department: club!.departmentCode ?? undefined, limit: 5 })).clubs;
+    },
+    enabled: !!club?.row?.discipline && (!!position || !!club?.departmentCode),
     staleTime: 5 * 60 * 1000,
   });
-  const similar = (similarResult?.clubs ?? []).filter((c) => c.id !== club?.id).slice(0, 4);
+  const others = nearby.filter((c, i, all) => c.id !== club?.id && all.findIndex((x) => x.id === c.id) === i).slice(0, 4);
 
-  const scheduleByDay = useMemo(() => {
-    const groups = new Map<string, Schedule[]>();
-    for (const s of schedules) {
-      const key = normDay(s.day);
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key)!.push(s);
-    }
-    const order = (k: string) => { const i = DAYS.indexOf(k); return i === -1 ? 99 : i; };
-    return [...groups.entries()]
-      .sort((a, b) => order(a[0]) - order(b[0]))
-      .map(([key, list]) => ({
-        day: list[0].day ?? key,
-        list: [...list].sort((a, b) => hm(a.start_time).localeCompare(hm(b.start_time))),
-      }));
-  }, [schedules]);
-
-  const venuePoints = useMemo<VenuePoint[]>(
-    () => venues
-      .filter((v) => v.latitude != null && v.longitude != null)
-      .map((v) => ({ lat: v.latitude!, lng: v.longitude!, label: v.name ?? 'Lieu de pratique' })),
-    [venues],
-  );
+  const { canLink } = usePublishedFederations();
+  const { toast } = useToast();
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [selectedVenue, setSelectedVenue] = useState<string | null>(null);
+  const showVenue = useCallback((venueId: string) => {
+    setSelectedVenue(venueId);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('lieux')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }, []);
 
   if (isLoading) {
     return (
@@ -130,11 +132,8 @@ export default function ClubDetail() {
   const websiteUrl = safeExternalUrl(club.website);
   const sourceUrl = safeExternalUrl(r?.source_url);
   const fullAddress = [club.address, r?.address_complement, `${club.postalCode} ${club.city}`.trim()].filter(Boolean).join(', ');
-  const directionsUrl = club.coordinates?.lat && club.coordinates?.lng
-    ? `https://www.google.com/maps/dir/?api=1&destination=${club.coordinates.lat},${club.coordinates.lng}`
-    : fullAddress
-      ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(fullAddress)}`
-      : null;
+  const mainVenue = venues.find((v) => v.is_main) ?? (venues.length === 1 ? venues[0] : undefined);
+  const goUrl = directionsUrl(mainVenue?.latitude != null && mainVenue.longitude != null ? { lat: mainVenue.latitude, lng: mainVenue.longitude } : position, fullAddress);
   const socials = [
     { url: r?.facebook_url, icon: Facebook, label: 'Facebook' },
     { url: r?.instagram_url, icon: Instagram, label: 'Instagram' },
@@ -148,395 +147,286 @@ export default function ClubDetail() {
   // Contacts réservés aux comptes inscrits (anti-spam) : sans compte, get_club_contact renvoie
   // une ligne vide quand le club a un contact, et on invite à s'inscrire pour le voir.
   const contactLocked = !!contact && !contact.email && !contact.phone;
-  const hasActions = registerUrl || websiteUrl || contact?.email || contact?.phone || contactLocked || socials.length > 0 || !!directionsUrl;
+  const place = club.city ? `${club.city}${club.departmentCode ? ` (${club.departmentCode})` : ''}` : '';
+  const trial = r?.trial_sessions ?? 0;
+  const fee = r?.membership_fee ?? 0;
+  const photos = (r?.photo_urls ?? []).filter(Boolean);
+  const videos = (has(r?.video_urls) ? r!.video_urls! : [r?.video_url]).map((v) => safeExternalUrl(v)).filter((v): v is string => !!v);
+  const illustration = photos.length ? undefined : sportCover(club.discipline);
+
+  // L'essentiel, sous le nom : les réponses que tout le monde cherche, dans l'ordre pour qui, quand, où, combien.
+  const ages = clubAges(club);
+  const audience = [...new Set((r?.audiences ?? []).filter(Boolean))];
+  const days = DAYS.filter((d) => schedules.some((s) => normDay(s.day) === d));
+  const venueCities = [...new Set(venues.map((v) => v.city?.trim()).filter(Boolean))];
+  const facts: { label: string; value: string; to?: string }[] = [];
+  if (ages) facts.push({ label: 'Pour qui', value: ages, to: 'presentation' });
+  else if (audience.length) facts.push({ label: 'Pour qui', value: audience.slice(0, 2).join(', ') + (audience.length > 2 ? ` et ${audience.length - 2} autre${audience.length > 3 ? 's' : ''}` : ''), to: 'presentation' });
+  if (days.length) facts.push({ label: 'Quand', value: days.length === 7 ? 'Tous les jours' : days.join(', ').replace(/^./, (c) => c.toUpperCase()), to: 'horaires' });
+  else if (r?.opening_hours) facts.push({ label: 'Quand', value: 'Voir les horaires', to: 'horaires' });
+  if (venues.length > 1) facts.push({ label: 'Où', value: `${venues.length} lieux${venueCities.length === 1 ? ` à ${venueCities[0]}` : ''}`, to: 'lieux' });
+  else if (venues.length === 1 && venues[0].name) facts.push({ label: 'Où', value: venues[0].name, to: 'lieux' });
+  else if (place) facts.push({ label: 'Où', value: place, to: 'lieux' });
+  if (fee > 0) facts.push({ label: 'Cotisation', value: `${fee.toLocaleString('fr-FR')} €`, to: 'tarifs' });
+  else if (r?.price_info) facts.push({ label: 'Tarifs', value: 'Voir les tarifs', to: 'tarifs' });
+  if (trial > 0) facts.push({ label: 'Essai', value: `${trial} séance${trial > 1 ? 's' : ''} gratuite${trial > 1 ? 's' : ''}`, to: 'inscription' });
+  if (facts.length < 3 && club.federationCode) facts.push({ label: 'Fédération', value: club.federationCode });
+  const shownFacts = facts.slice(0, 5);
 
   const total = r?.licensees_total ?? null;
   const pct = (n: number | null | undefined) => (total && n != null ? Math.round((n / total) * 100) : null);
   const femalePct = pct(r?.licensees_female);
   const youthPct = pct(r?.licensees_youth);
-
-  const essentials: { label: string; value: React.ReactNode }[] = [];
-  if (has(r?.age_categories)) essentials.push({ label: "Catégories d'âge", value: r!.age_categories!.join(', ') });
-  if (r?.min_age) essentials.push({ label: 'Âge minimum', value: `${r.min_age} ans` });
-  if (has(r?.audiences)) essentials.push({ label: 'Publics', value: r!.audiences!.join(', ') });
-  if (has(r?.practice_types)) essentials.push({ label: 'Types de pratique', value: r!.practice_types!.join(', ') });
+  const about: { label: string; value: React.ReactNode }[] = [];
+  if (has(r?.audiences)) about.push({ label: 'Publics', value: audience.join(', ') });
+  if (has(r?.age_categories)) about.push({ label: 'Catégories d’âge', value: r!.age_categories!.join(', ') });
+  if (r?.min_age) about.push({ label: 'Âge minimum', value: `${r.min_age} ans` });
+  if (has(r?.practice_types)) about.push({ label: 'Types de pratique', value: r!.practice_types!.join(', ') });
+  if (club.levelLabel) about.push({ label: 'Niveau', value: club.levelLabel });
   if (total != null) {
     const extra = [femalePct != null && `${femalePct} % de femmes`, youthPct != null && `${youthPct} % de jeunes`].filter(Boolean);
-    essentials.push({
-      label: 'Licenciés',
-      value: <>{total.toLocaleString('fr-FR')}{extra.length > 0 && <span className="block text-muted-foreground">{extra.join(', ')}</span>}</>,
-    });
+    about.push({ label: 'Licenciés', value: <>{total.toLocaleString('fr-FR')}{extra.length > 0 && <span className="font-light text-nuit/70">, dont {extra.join(' et ')}</span>}</> });
   }
-  if (r?.creation_date) essentials.push({ label: 'Création', value: formatDate(r.creation_date) });
-  if (r?.committee) essentials.push({ label: 'Comité', value: r.committee });
-  if (r?.structure_type) essentials.push({ label: 'Type de structure', value: r.structure_type });
-  if (r?.rna_number) essentials.push({ label: "Numéro d'association (RNA)", value: r.rna_number });
-  if (r?.siret) essentials.push({ label: 'SIRET', value: r.siret });
+  const official: { label: string; value: string }[] = [
+    { label: 'Fédération', value: club.federationCode ?? '' },
+    { label: 'Ligue', value: r?.league ?? '' },
+    { label: 'Comité', value: r?.committee ?? '' },
+    { label: 'Type de structure', value: r?.structure_type ?? '' },
+    { label: 'Sigle', value: r?.acronym ?? '' },
+    { label: 'Couleurs', value: r?.colors ?? '' },
+    { label: 'Création', value: formatDate(r?.creation_date) ?? '' },
+    { label: 'Numéro d’association (RNA)', value: r?.rna_number ?? '' },
+    { label: 'SIRET', value: r?.siret ?? '' },
+  ].filter((x) => x.value);
+  const equipment = [...new Set([...(r?.amenities ?? []), ...(r?.accessibility ?? [])].filter(Boolean))];
+  const labels = [...new Map((r?.labels ?? []).filter(Boolean).map((l) => [l.toLowerCase(), l])).values()];
+  // Une seule pratique, identique au sport déjà écrit sous le nom : inutile de la répéter.
+  const subs = [...new Set((club.subDisciplines ?? []).filter(Boolean))];
+  const practices = subs.length === 1 && subs[0].toLowerCase() === club.disciplineName.toLowerCase() ? [] : subs;
+  const updatedAt = formatDate(r?.claimed_by_club && r.club_verified_at ? r.club_verified_at : r?.scraped_at);
 
-  const cityLine = [club.city, r?.league].filter(Boolean).join(', ');
-  const trial = r?.trial_sessions ?? 0;
-  const fee = r?.membership_fee ?? null;
-  const clubCover = has(r?.photo_urls) ? r!.photo_urls![0] : null;
-  const heroIllustration = clubCover ? undefined : sportCover(club.discipline);
-  const highlights: { icon: React.ElementType; label: string }[] = [];
-  if (trial > 0) highlights.push({ icon: Sparkles, label: `${trial} séance${trial > 1 ? 's' : ''} d’essai gratuite${trial > 1 ? 's' : ''}` });
-  if (r?.beginners_accepted) highlights.push({ icon: Users, label: 'Débutants bienvenus' });
-  if (r?.min_age) highlights.push({ icon: BadgeCheck, label: `Dès ${r.min_age} ans` });
-  const updatedAt = formatDate(r?.scraped_at);
+  const share = async () => {
+    const url = window.location.href;
+    try {
+      if (navigator.share) await navigator.share({ title: club.name, url });
+      else { await navigator.clipboard.writeText(url); toast({ title: 'Lien de la fiche copié' }); }
+    } catch { /* partage annulé */ }
+  };
+
+  // Une seule action principale : la plus directe que le club permet.
+  const loginLink = { to: '/compte/connexion/', state: { from: location.pathname } };
+  const primary = registerUrl ? <a href={registerUrl} target="_blank" rel="noopener noreferrer"><UserPlus className="h-4 w-4" aria-hidden />S’inscrire</a>
+    : contactLocked ? <Link {...loginLink}><Lock className="h-4 w-4" aria-hidden />Voir les contacts</Link>
+    : contact?.phone ? <a href={telHref(contact.phone)}><Phone className="h-4 w-4" aria-hidden />Appeler le club</a>
+    : contact?.email ? <a href={`mailto:${contact.email}`}><Mail className="h-4 w-4" aria-hidden />Écrire au club</a>
+    : websiteUrl ? <a href={websiteUrl} target="_blank" rel="noopener noreferrer"><Globe className="h-4 w-4" aria-hidden />Voir le site du club</a>
+    : null;
+  const contactRows: { icon: React.ElementType; text: string; href: string; external?: boolean }[] = [
+    contact?.phone && { icon: Phone, text: formatPhone(contact.phone), href: telHref(contact.phone) },
+    contact?.email && { icon: Mail, text: contact.email, href: `mailto:${contact.email}` },
+    websiteUrl && { icon: Globe, text: new URL(websiteUrl).hostname.replace(/^www\./, ''), href: websiteUrl, external: true },
+    goUrl && { icon: Navigation, text: 'Itinéraire', href: goUrl, external: true },
+  ].flatMap((x) => (x ? [x] : []));
+  const mapUrl = position ? searchMapUrl({ ...position, clubId: club.id, discipline: discipline?.id }) : null;
 
   return (
     <Layout>
-      {/* 1. En-tête : photo du club (ou illustration du sport) + dégradé bleu */}
+      <PageTitle title={club.name} description={`${club.name}, club ${ofSport(club.disciplineName)}${place ? ` à ${place}` : ''} : horaires, lieux et contacts.`} />
+
       <PhotoHero
-        photo={heroIllustration}
-        contentClassName="pt-6 pb-32 lg:pb-44"
-        caption={heroIllustration && !clubCover ? 'Photo d’illustration' : undefined}
-        background={clubCover ? <ClubCoverImage path={clubCover} /> : undefined}
+        photo={illustration}
+        background={photos.length ? <ClubCoverImage path={photos[0]} /> : undefined}
+        caption={illustration ? 'Photo d’illustration' : undefined}
+        contentClassName="pt-6 pb-20 lg:pb-24"
       >
-        <nav aria-label="Fil d’Ariane" className="relative flex flex-wrap items-center gap-2 text-sm text-creme/90 mb-8">
-          <Link to="/clubs/" className="inline-flex items-center gap-1 hover:text-creme"><ChevronLeft className="w-4 h-4" /> Clubs</Link>
-          {discipline && <><span aria-hidden>/</span><Link to={`/sports/${discipline.parentId ?? discipline.id}/`} className="hover:text-creme">{club.disciplineName}</Link></>}
-          {club.city && <><span aria-hidden>/</span><span>{club.city}</span></>}
+        <nav aria-label="Fil d’Ariane" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-creme lg:mb-12">
+          <Link to="/clubs/" className="inline-flex min-h-[32px] items-center gap-1 underline-offset-4 hover:underline"><ChevronLeft className="h-4 w-4" aria-hidden />Clubs</Link>
+          {discipline && <><span aria-hidden>/</span><Link to={`/sports/${discipline.parentId ?? discipline.id}/`} className="underline-offset-4 hover:underline">{club.disciplineName}</Link></>}
         </nav>
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center lg:gap-8">
+          <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-3xl bg-blanc p-2 lg:h-32 lg:w-32">
+            <ClubLogo value={r?.logo_url ?? null} clubName={club.name} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <h1 className="font-sans text-3xl font-black leading-tight text-creme sm:text-4xl lg:text-5xl">{club.name}</h1>
+            <p className="mt-2 text-[length:var(--text-lead)] text-creme">Club {ofSport(club.disciplineName)}{place && ` à ${place}`}</p>
+            {r?.claimed_by_club && (
+              <p className="mt-3 inline-flex items-center gap-1.5 rounded-pill bg-blanc px-3 py-1 text-sm font-bold text-nuit">
+                <BadgeCheck className="h-4 w-4 text-primary" aria-hidden />Fiche vérifiée par le club
+              </p>
+            )}
+          </div>
+          <div className="flex shrink-0 gap-2">
+            <FavoriteButton clubId={club.id} withLabel className="h-11 border-0 bg-blanc px-4 text-nuit" />
+            <button type="button" onClick={share} aria-label="Partager la fiche" className="flex h-11 w-11 items-center justify-center rounded-pill bg-blanc text-nuit transition-colors hover:bg-creme">
+              <Share2 className="h-4 w-4" aria-hidden />
+            </button>
+          </div>
+        </div>
       </PhotoHero>
 
-      <div className="container mx-auto px-4 -mt-20 lg:-mt-24 relative">
-        <div className="bg-card rounded-3xl shadow-xl p-6 lg:p-8">
-          <div className="flex flex-col sm:flex-row gap-6">
-            <div className="w-24 h-24 lg:w-28 lg:h-28 rounded-2xl bg-creme flex items-center justify-center flex-shrink-0 overflow-hidden">
-              <ClubLogo value={r?.logo_url ?? null} clubName={club.name} />
-            </div>
-
-            <div className="flex-1 min-w-0">
-              <div className="flex flex-wrap items-start gap-2 mb-3">
-                {club.levelLabel && <Badge>{club.levelLabel}</Badge>}
-                <Badge variant="secondary">{club.disciplineName}</Badge>
-                {r?.claimed_by_club && (
-                  <span className="inline-flex items-center gap-1.5 rounded-pill bg-secondary px-3 py-1 text-xs font-bold text-secondary-foreground">
-                    <BadgeCheck className="w-4 h-4" aria-hidden /> Fiche vérifiée par le club
-                  </span>
-                )}
+      <div className="container relative mx-auto -mt-12 px-4 pb-24 lg:pb-12">
+        {shownFacts.length > 0 && (
+          <dl className="mb-4 grid grid-cols-2 overflow-hidden rounded-3xl bg-blanc py-2 shadow-lg sm:py-4 lg:flex">
+            {shownFacts.map((f) => (
+              <div key={f.label} className="relative min-w-0 px-5 py-3 last:odd:col-span-2 lg:flex-1 lg:border-l lg:border-border lg:first:border-0 lg:px-6">
+                <dt className="text-sm text-nuit/70">{f.label}</dt>
+                <dd className="font-bold leading-snug text-nuit [overflow-wrap:anywhere]">
+                  {f.to ? <a href={`#${f.to}`} className="underline-offset-4 after:absolute after:inset-0 hover:underline">{f.value}</a> : f.value}
+                </dd>
               </div>
-
-              <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:justify-between sm:gap-4 mb-1">
-                <h1 className="font-sans text-3xl lg:text-4xl font-black text-foreground break-words min-w-0">{club.name}</h1>
-                <FavoriteButton clubId={club.id} withLabel className="flex-shrink-0" />
-              </div>
-              {r?.acronym && <p className="text-sm text-muted-foreground mb-2">{r.acronym}</p>}
-              {r?.claimed_by_club && r.club_verified_at && (
-                <p className="text-xs text-nuit/70 mb-2">
-                  Mis à jour le {new Date(r.club_verified_at).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' })}
-                </p>
-              )}
-              {cityLine && (
-                <div className="flex items-center gap-1 text-muted-foreground mb-3">
-                  <MapPin className="w-4 h-4" aria-hidden /> <span>{cityLine}</span>
-                </div>
-              )}
-              {has(club.subDisciplines) && <Pills items={club.subDisciplines} />}
-            </div>
-          </div>
-
-          {/* Points forts : uniquement des champs renseignés */}
-          {highlights.length > 0 && (
-            <ul className="mt-6 pt-6 border-t border-border grid gap-3 sm:grid-cols-3">
-              {highlights.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-creme text-primary"><Icon className="h-5 w-5" /></span>
-                  <span className="font-bold text-sm">{label}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        {/* Galerie : vraies photos du club seulement */}
-        {has(r?.photo_urls) && r!.photo_urls!.length >= 2 && (
-          <div className="mt-6 grid grid-cols-4 grid-rows-2 gap-2 h-56 sm:h-72 lg:h-96 overflow-hidden rounded-3xl">
-            {r!.photo_urls!.slice(0, 5).map((ph, i, arr) => (
-              <ClubGalleryTile
-                key={ph}
-                path={ph}
-                alt={`Photo ${i + 1} de ${club.name}`}
-                className={cn(
-                  i === 0 && (arr.length === 2 ? 'col-span-2 row-span-2' : 'col-span-2 row-span-2'),
-                  i > 0 && arr.length === 2 && 'col-span-2 row-span-2',
-                  i > 0 && arr.length === 3 && 'col-span-2',
-                  i > 0 && arr.length === 4 && (i === 1 ? 'col-span-2' : ''),
-                )}
-              />
             ))}
-          </div>
+          </dl>
         )}
-      </div>
 
-      <div className="container mx-auto px-4 py-8">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
-          {/* Carte latérale : essai, cotisation, contact (données réelles uniquement) */}
-          {(hasActions || trial > 0 || fee != null) && (
-            <aside className="lg:order-2 lg:sticky lg:top-24 rounded-3xl border border-border bg-card p-6 shadow-sm space-y-4">
-              {trial > 0 && (
-                <div>
-                  <p className="font-sans text-xl font-black">Séance d’essai</p>
-                  <p className="text-sm text-muted-foreground">
-                    {trial} séance{trial > 1 ? 's' : ''} d’essai gratuite{trial > 1 ? 's' : ''} proposée{trial > 1 ? 's' : ''} par le club.
-                  </p>
-                </div>
-              )}
-              {fee != null && fee > 0 && (
-                <p className="text-sm">Cotisation : <span className="font-black text-lg">{fee.toLocaleString('fr-FR')} €</span></p>
-              )}
-              {registerUrl && (
-                <Button asChild size="lg" className="w-full rounded-pill font-bold">
-                  <a href={registerUrl} target="_blank" rel="noopener noreferrer"><UserPlus className="w-4 h-4" /> S'inscrire</a>
-                </Button>
-              )}
-              {trial > 0 && !registerUrl && (
-                <Button size="lg" disabled className="w-full rounded-pill font-bold">Réserver un essai (bientôt)</Button>
-              )}
-              <div className="flex flex-col gap-2">
-                {websiteUrl && (
-                  <Button asChild variant="secondary" className="rounded-pill justify-start">
-                    <a href={websiteUrl} target="_blank" rel="noopener noreferrer"><Globe className="w-4 h-4" /> Site web</a>
-                  </Button>
-                )}
-                {contact?.email && (
-                  <Button asChild variant="secondary" className="rounded-pill justify-start">
-                    <a href={`mailto:${contact.email}`}><Mail className="w-4 h-4" /> Email</a>
-                  </Button>
-                )}
-                {contact?.phone && (
-                  <Button asChild variant="secondary" className="rounded-pill justify-start">
-                    <a href={`tel:${contact.phone.replace(/\s/g, '')}`}><Phone className="w-4 h-4" /> {formatPhone(contact.phone)}</a>
-                  </Button>
-                )}
-                {contactLocked && (
-                  <div className="rounded-2xl bg-creme p-3 text-sm space-y-2">
-                    <p>Inscris-toi pour voir l’e-mail et le téléphone du club. C’est gratuit et ça prend une minute.</p>
-                    <Button asChild variant="secondary" className="w-full rounded-pill justify-start">
-                      <Link to="/compte/connexion/" state={{ from: location.pathname }}><Mail className="w-4 h-4" /> Voir le contact</Link>
-                    </Button>
+        <ClubNav content={contentRef} />
+
+        <div className="grid gap-5 pt-1 lg:grid-cols-[minmax(0,1fr)_330px] lg:items-start">
+          <div ref={contentRef} className="min-w-0 space-y-5">
+            {(club.description || about.length > 0 || practices.length > 0 || !!r?.kit_image_url) && (
+              <Section id="presentation" nav="Le club" title="Le club">
+                {club.description && <Description text={club.description} />}
+                {practices.length > 0 && (
+                  <div className="mb-5">
+                    <p className="mb-2 text-sm text-nuit/70">On y pratique</p>
+                    <Pills items={practices} />
                   </div>
                 )}
-                {directionsUrl && (
-                  <Button asChild variant="secondary" className="rounded-pill justify-start">
-                    <a href={directionsUrl} target="_blank" rel="noopener noreferrer"><Navigation className="w-4 h-4" /> Itinéraire</a>
-                  </Button>
+                {about.length > 0 && <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">{about.map((e) => <InfoTile key={e.label} label={e.label}>{e.value}</InfoTile>)}</div>}
+                {r?.kit_image_url && (
+                  <div className="mt-4">
+                    <p className="mb-2 text-sm text-nuit/70">Tenue du club</p>
+                    <KitImage src={r.kit_image_url} clubName={club.name} />
+                  </div>
                 )}
-              </div>
+              </Section>
+            )}
+
+            <ScheduleSection schedules={schedules} venues={venues} openingHours={r?.opening_hours ?? null} onVenue={showVenue} />
+
+            <VenuesSection
+              clubId={club.id} clubName={club.name} sport={{ id: discipline?.id, name: club.disciplineName }}
+              venues={venues} contacts={venueContacts} address={fullAddress} position={position} fromFederation={!r?.claimed_by_club}
+              selected={selectedVenue} onSelect={setSelectedVenue}
+            />
+
+            {Array.isArray(r?.teams) && <TeamsSection teams={r!.teams as Partial<TeamDraft>[]} />}
+            {r && <ValidatedSections row={r} clubId={cleanId!} />}
+            <GallerySection photos={photos} videos={videos} clubName={club.name} />
+            {r && <PracticeSection row={r} />}
+
+            {(equipment.length > 0 || labels.length > 0) && (
+              <Section id="equipements" nav="Équipements" title={equipment.length && labels.length ? 'Équipements et labels' : equipment.length ? 'Équipements' : 'Labels'}>
+                <div className="space-y-4">
+                  {equipment.length > 0 && <Pills items={equipment} />}
+                  {labels.length > 0 && (
+                    <div>
+                      {equipment.length > 0 && <p className="mb-2 text-sm text-nuit/70">Labels</p>}
+                      <Pills items={labels} />
+                    </div>
+                  )}
+                </div>
+              </Section>
+            )}
+
+            {(has(r?.competitions) || has(r?.competition_categories)) && <Competitions list={r?.competitions ?? []} categories={r?.competition_categories ?? []} />}
+
+            {official.length > 0 && (
+              <details className="group rounded-3xl bg-card px-5 sm:px-8">
+                <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 font-bold text-nuit [&::-webkit-details-marker]:hidden">
+                  Informations officielles
+                  <ChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
+                </summary>
+                <div className="grid grid-cols-1 gap-x-8 pb-6 sm:grid-cols-2">{official.map((e) => <InfoTile key={e.label} label={e.label}>{e.value}</InfoTile>)}</div>
+              </details>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-1 text-sm text-nuit/70">
+              {updatedAt && <p>Fiche mise à jour le {updatedAt}</p>}
+              {sourceUrl && canLink(sourceUrl) && (
+                <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 font-bold text-primary underline-offset-4 hover:underline">
+                  <ExternalLink className="h-4 w-4" aria-hidden />Voir sur le site de la fédération
+                </a>
+              )}
+              {!r?.claimed_by_club && <Link to="/pour-les-clubs/" className="inline-flex min-h-[44px] items-center font-bold text-primary underline-offset-4 hover:underline">C’est ton club ? Complète sa fiche</Link>}
+            </div>
+          </div>
+
+          {(primary || contactRows.length > 0 || socials.length > 0) && (
+            <aside aria-labelledby="contact-title" id="contact" className="scroll-mt-36 rounded-3xl bg-card p-5 sm:p-6 lg:sticky lg:top-40">
+              <h2 id="contact-title" className="mb-4 font-sans text-xl font-black">Rejoindre le club</h2>
+              {trial > 0 && <p className="mb-4 rounded-xl bg-lime px-4 py-3 font-bold text-nuit">{trial} séance{trial > 1 ? 's' : ''} d’essai gratuite{trial > 1 ? 's' : ''}</p>}
+              {primary && <Button asChild size="lg" className="w-full rounded-pill font-bold">{primary}</Button>}
+              {contactLocked && <p className="mt-3 text-sm text-nuit/70">L’e-mail et le téléphone du club sont réservés aux membres. L’inscription est gratuite.</p>}
+              {contactRows.length > 0 && (
+                <ul className="mt-3">
+                  {contactRows.map(({ icon: Icon, text, href, external }) => (
+                    <li key={href}>
+                      <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="flex min-h-[48px] items-center gap-3 rounded-xl px-2 text-nuit transition-colors hover:bg-creme">
+                        <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden /><span className="min-w-0 [overflow-wrap:anywhere]">{text}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
               {socials.length > 0 && (
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-border">
+                <div className="mt-3 flex flex-wrap gap-2 border-t border-border pt-4">
                   {socials.map(({ url, icon: Icon, label }) => (
-                    <a key={label} href={url!} target="_blank" rel="noopener noreferrer" aria-label={label}
-                      className="w-10 h-10 rounded-pill bg-creme text-bleu-athlace flex items-center justify-center hover:opacity-80">
-                      <Icon className="w-4 h-4" />
+                    <a key={url} href={url!} target="_blank" rel="noopener noreferrer" aria-label={label} className="flex h-11 w-11 items-center justify-center rounded-pill bg-creme text-primary transition-colors hover:bg-nuit/10">
+                      <Icon className="h-4 w-4" aria-hidden />
                     </a>
                   ))}
                 </div>
               )}
             </aside>
           )}
-
-        <div className="lg:order-1 min-w-0 space-y-6">
-          {/* 3. L'essentiel */}
-          {(essentials.length > 0 || !!r?.kit_image_url) && (
-            <Section icon={Users} title="L'essentiel">
-              {essentials.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {essentials.map((e) => <InfoTile key={e.label} label={e.label}>{e.value}</InfoTile>)}
-                </div>
-              )}
-              {r?.kit_image_url && (
-                <div className={cn(essentials.length > 0 && 'mt-4')}>
-                  <p className="text-sm font-bold text-nuit/70 mb-2">Tenue du club</p>
-                  <KitImage src={r.kit_image_url} clubName={club.name} />
-                </div>
-              )}
-            </Section>
-          )}
-
-          {/* Équipes et groupes (questionnaire club) */}
-          {Array.isArray(r?.teams) && <TeamsSection teams={r!.teams as Partial<TeamDraft>[]} />}
-
-          {/* 4. Horaires */}
-          {(scheduleByDay.length > 0 || !!r?.opening_hours) && (
-            <Section icon={Clock} title="Horaires">
-              {r?.opening_hours && (
-                <p className={cn('text-sm text-foreground whitespace-pre-line', scheduleByDay.length > 0 && 'mb-5')}>{r.opening_hours}</p>
-              )}
-              <div className="space-y-5">
-                {scheduleByDay.map(({ day, list }) => (
-                  <div key={day}>
-                    <h3 className="font-sans font-bold text-foreground capitalize mb-2">{day}</h3>
-                    <ul className="space-y-2">
-                      {list.map((s) => {
-                        const av = availability(s.notes);
-                        const meta = [s.category, s.discipline, s.venue_name].filter(Boolean).join(', ');
-                        return (
-                          <li key={s.id} className="rounded-xl bg-muted/50 p-3 flex flex-wrap items-start gap-x-4 gap-y-1">
-                            <span className="font-bold text-foreground tabular-nums">
-                              {hm(s.start_time)}{s.end_time && `–${hm(s.end_time)}`}
-                            </span>
-                            <div className="flex-1 min-w-0">
-                              {s.title && <p className="text-sm text-foreground">{s.title}</p>}
-                              {meta && <p className="text-xs text-muted-foreground">{meta}</p>}
-                            </div>
-                            {av === 'full' && <Badge variant="destructive">Complet</Badge>}
-                            {av === 'open' && <Badge className="bg-secondary text-nuit border-0">Places disponibles</Badge>}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </Section>
-          )}
-
-          {/* 5. Lieux de pratique */}
-          {venues.length > 0 ? (
-            <Section icon={Building2} title="Lieux de pratique">
-              <ul className="space-y-3 mb-4">
-                {venues.map((v) => {
-                  const vc = venueContacts[v.id];
-                  const addr = [v.address, v.address_complement, [v.postal_code, v.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
-                  return (
-                    <li key={v.id} className="rounded-xl bg-muted/50 p-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <p className="font-bold text-foreground">{v.name || 'Lieu de pratique'}</p>
-                        {v.kind && <span className="text-xs px-2 py-0.5 rounded-pill bg-creme text-bleu-athlace">{v.kind}</span>}
-                        {v.is_main && <Badge variant="secondary">Principal</Badge>}
-                      </div>
-                      {addr && <p className="text-sm text-muted-foreground">{addr}</p>}
-                      {(vc?.phone || vc?.email) && (
-                        <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-primary">
-                          {vc.phone && <a href={`tel:${vc.phone.replace(/\s/g, '')}`} className="hover:underline">{formatPhone(vc.phone)}</a>}
-                          {vc.email && <a href={`mailto:${vc.email}`} className="break-all hover:underline">{vc.email}</a>}
-                        </p>
-                      )}
-                      {(has(v.amenities) || has(v.accessibility)) && (
-                        <div className="mt-2"><Pills items={[...(v.amenities ?? []), ...(v.accessibility ?? [])]} /></div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-              <VenuesMap points={venuePoints} />
-            </Section>
-          ) : (
-            <Section icon={MapPin} title="Localisation">
-              {fullAddress && <p className="text-muted-foreground mb-4">{fullAddress}</p>}
-              <ClubMiniMap lat={club.coordinates.lat || null} lng={club.coordinates.lng || null} address={fullAddress} />
-            </Section>
-          )}
-
-          {/* Infos de pratique publiées par la fédération : parcours de golf, sorties de randonnée, flotte… */}
-          {r && <PracticeSection row={r} />}
-
-          {/* 6. Compétitions */}
-          {(has(r?.competitions) || has(r?.competition_categories)) && (
-            <Section icon={Trophy} title="Compétitions">
-              {has(r?.competitions) && (
-                <ul className="list-disc pl-5 space-y-1 text-muted-foreground mb-3">
-                  {r!.competitions!.map((c) => <li key={c}>{c}</li>)}
-                </ul>
-              )}
-              {has(r?.competition_categories) && <Pills items={r!.competition_categories!} />}
-            </Section>
-          )}
-
-          {/* 7. Labels et accessibilité */}
-          {(has(r?.labels) || has(r?.accessibility)) && (
-            <Section icon={Award} title="Labels et accessibilité">
-              <div className="flex flex-wrap gap-2">
-                {(r?.labels ?? []).filter(Boolean).map((l) => (
-                  <Badge key={`l-${l}`} variant="secondary" className="gap-1"><Award className="w-3 h-3" />{l}</Badge>
-                ))}
-                {(r?.accessibility ?? []).filter(Boolean).map((a) => (
-                  <Badge key={`a-${a}`} variant="outline" className="gap-1"><Accessibility className="w-3 h-3" />{a}</Badge>
-                ))}
-              </div>
-            </Section>
-          )}
-
-          {/* Photos et vidéos */}
-          {(has(r?.photo_urls) || has(r?.video_urls) || !!r?.video_url) && (
-            <Section icon={Images} title="Photos et vidéos">
-              {has(r?.photo_urls) && (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {r!.photo_urls!.slice(0, 6).map((ph, i) => <ClubPhoto key={ph} path={ph} alt={`Photo ${i + 1} de ${club.name}`} />)}
-                </div>
-              )}
-              {(() => {
-                const vids = (has(r?.video_urls) ? r!.video_urls! : [r?.video_url]).map((v) => safeExternalUrl(v)).filter(Boolean) as string[];
-                return vids.length > 0 && (
-                  <ul className={cn('space-y-2', has(r?.photo_urls) && 'mt-4')}>
-                    {vids.map((v, i) => (
-                      <li key={v}>
-                        <a href={v} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
-                          <ExternalLink className="w-4 h-4" aria-hidden /> Vidéo {vids.length > 1 ? i + 1 : ''}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                );
-              })()}
-            </Section>
-          )}
-
-          {/* 8. Équipements et services */}
-          {has(r?.amenities) && (
-            <Section icon={Dumbbell} title="Équipements et services">
-              <Pills items={r!.amenities!} />
-            </Section>
-          )}
-
-          {/* Infos validées par le club */}
-          {r && <ValidatedSections row={r} clubId={cleanId!} />}
-
-          {/* 9. Description, Prix, Avis */}
-          {club.description && (
-            <Section icon={Info} title="Description">
-              <p className="text-muted-foreground leading-relaxed whitespace-pre-line">{club.description}</p>
-            </Section>
-          )}
-          {r?.price_info ? (
-            <Section icon={CreditCard} title="Prix">
-              <p className="text-muted-foreground whitespace-pre-line">{r.price_info}</p>
-            </Section>
-          ) : (
-            <ComingSoonSection icon={CreditCard} title="Prix" />
-          )}
-          <ComingSoonSection icon={Star} title="Avis" />
-
-          {/* 10. Pied de fiche */}
-          {(r?.source_url || r?.affiliation_number || updatedAt) && (
-            <footer className="pt-2 space-y-1 text-center">
-              {sourceUrl && (
-                <a href={sourceUrl} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
-                  <ExternalLink className="w-4 h-4" /> Voir la fiche sur le site de la fédération
-                </a>
-              )}
-              <p className="text-xs text-muted-foreground">
-                {[r?.affiliation_number && `N° d'affiliation : ${r.affiliation_number}`, updatedAt && `Mis à jour le ${updatedAt}`]
-                  .filter(Boolean).join(', ')}
-              </p>
-            </footer>
-          )}
-        </div>
         </div>
 
-        {/* Clubs similaires près de chez toi */}
-        {similar.length > 0 && (
-          <section className="pt-12">
-            <h2 className="font-sans text-2xl lg:text-3xl font-black mb-6">Clubs similaires près de toi</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
-              {similar.map((c) => <ClubPhotoCard key={c.id} club={c} />)}
+        {others.length > 0 && (
+          <section className="pt-14">
+            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+              <h2 className="font-sans text-2xl font-black lg:text-3xl">D’autres clubs {ofSport(club.disciplineName)} {position ? 'autour' : 'dans le département'}</h2>
+              {mapUrl && <Link to={mapUrl} className="inline-flex min-h-[44px] items-center text-sm font-bold text-primary underline-offset-4 hover:underline">Tout voir sur la carte</Link>}
+            </div>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+              {others.map((c) => <ClubPhotoCard key={c.id} club={c} distanceKm={(c as { distanceKm?: number }).distanceKm} />)}
             </div>
           </section>
         )}
       </div>
+
+      {/* Mobile : l'action principale reste sous le pouce */}
+      {primary && (
+        <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-border bg-blanc px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">
+          <Button asChild size="lg" className="min-w-0 flex-1 rounded-pill font-bold">{primary}</Button>
+          {goUrl && <a href={goUrl} target="_blank" rel="noopener noreferrer" aria-label="Itinéraire" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-pill bg-creme text-primary"><Navigation className="h-5 w-5" aria-hidden /></a>}
+        </div>
+      )}
     </Layout>
+  );
+}
+
+/** Présentation écrite par le club : repliée si elle est longue. */
+function Description({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  const long = text.length > 420;
+  return (
+    <div className="mb-6 max-w-[68ch]">
+      <p className={long && !open ? 'line-clamp-5 whitespace-pre-line text-nuit' : 'whitespace-pre-line text-nuit'}>{text}</p>
+      {long && <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="min-h-[44px] text-sm font-bold text-primary underline-offset-4 hover:underline">{open ? 'Réduire' : 'Lire la suite'}</button>}
+    </div>
+  );
+}
+
+function Competitions({ list, categories }: { list: string[]; categories: string[] }) {
+  const [all, setAll] = useState(false);
+  const items = [...new Set(list.filter(Boolean))];
+  const shown = all || items.length <= 8 ? items : items.slice(0, 6);
+  return (
+    <Section id="competitions" title="Compétitions">
+      {categories.length > 0 && <div className="mb-4"><Pills items={categories} /></div>}
+      <ul className="grid gap-x-8 sm:grid-cols-2">{shown.map((c) => <li key={c} className="border-t border-border py-2.5 text-nuit">{c}</li>)}</ul>
+      {shown.length < items.length && <button type="button" onClick={() => setAll(true)} className="mt-3 inline-flex h-11 items-center rounded-pill border border-bleu-athlace px-5 text-sm font-bold text-primary transition-colors hover:bg-creme">Voir les {items.length} compétitions</button>}
+    </Section>
   );
 }

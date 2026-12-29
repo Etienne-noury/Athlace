@@ -35,6 +35,22 @@ const DISTANCE_MAX = DISTANCE_STEPS[DISTANCE_STEPS.length - 1];
 const nearestStepIndex = (km: number) => DISTANCE_STEPS.reduce((best, step, i) =>
   Math.abs(Math.log(step / km)) < Math.abs(Math.log(DISTANCE_STEPS[best] / km)) ? i : best, 0);
 
+/** Rayon affiché quand on arrive depuis une fiche club (« Voir les clubs autour »). */
+const FROM_CLUB_RADIUS = 5;
+/** Point de départ passé par une fiche club : ?carte=lat,lng&club=id. */
+function parseMapStart(params: URLSearchParams) {
+  const raw = params.get('carte');
+  if (!raw) return null;
+  const [lat, lng] = raw.split(',').map(Number);
+  if (raw.split(',').length !== 2 || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 85 || Math.abs(lng) > 180) return null;
+  return { lat, lng, id: params.get('club') ?? undefined };
+}
+function viewAround({ lat, lng }: { lat: number; lng: number }, radiusKm: number): MapView {
+  const dLat = radiusKm / 111;
+  const dLng = dLat / Math.cos((lat * Math.PI) / 180);
+  return { latMin: lat - dLat, latMax: lat + dLat, lngMin: lng - dLng, lngMax: lng + dLng, lat, lng, radiusKm };
+}
+
 const EMPTY_RESULTS: { clubs: Club[]; total: number; radiusKm?: number } = { clubs: [], total: 0 };
 
 export default function Recherche() {
@@ -79,7 +95,9 @@ export default function Recherche() {
     });
     return () => { cancelled = true; };
   }, [aroundRequested, locateAttempt]);
-  const [mobileMap, setMobileMap] = useState(false);
+  // Arrivée depuis une fiche club : la carte s'ouvre centrée sur lui, avec la liste des clubs autour.
+  const [mapStart, setMapStart] = useState(() => parseMapStart(searchParams));
+  const [mobileMap, setMobileMap] = useState(!!mapStart);
   const [hoveredClubId, setHoveredClubId] = useState<string | null>(null);
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -132,13 +150,14 @@ export default function Recherche() {
     const next = new URLSearchParams(searchParams);
     next.delete('region');
     next.delete('departement');
+    if (!mapStart) { next.delete('carte'); next.delete('club'); }
     const filters = { q: searchQuery, discipline: selectedDiscipline, 'sous-discipline': selectedSub };
     Object.entries(filters).forEach(([key, value]) => {
       if (value && value !== 'all') next.set(key, value);
       else next.delete(key);
     });
     if (next.toString() !== searchParams.toString()) setSearchParams(next, { replace: true });
-  }, [searchQuery, selectedDiscipline, selectedSub, searchParams, setSearchParams]);
+  }, [searchQuery, selectedDiscipline, selectedSub, mapStart, searchParams, setSearchParams]);
 
   // Si la saisie correspond à une commune, on cherche les clubs autour (rayon élargi si besoin).
   const { data: nearCity = null, isFetching: cityFetching } = useQuery({
@@ -153,9 +172,17 @@ export default function Recherche() {
   useEffect(() => { setNearRadius(undefined); }, [searchPosition, selectedDiscipline, selectedSub, chosenRadius]);
 
   // Zone choisie en déplaçant ou zoomant la carte : la liste montre alors les clubs visibles sur la carte.
-  const [mapView, setMapView] = useState<MapView | null>(null);
-  const [focusRequest, setFocusRequest] = useState<{ lat: number; lng: number; radiusKm: number; n: number } | undefined>();
-  useEffect(() => { setMapView(null); }, [searchQuery, aroundRequested, searchPosition, chosenRadius]);
+  const [mapView, setMapView] = useState<MapView | null>(() => (mapStart ? viewAround(mapStart, FROM_CLUB_RADIUS) : null));
+  const [focusRequest, setFocusRequest] = useState<{ lat: number; lng: number; radiusKm: number; n: number } | undefined>(
+    () => (mapStart ? { lat: mapStart.lat, lng: mapStart.lng, radiusKm: FROM_CLUB_RADIUS, n: 0 } : undefined));
+  const zoneKey = JSON.stringify([searchQuery, aroundRequested, searchPosition?.lat, searchPosition?.lng, chosenRadius]);
+  const lastZoneKey = useRef(zoneKey);
+  useEffect(() => {
+    if (lastZoneKey.current === zoneKey) return;
+    lastZoneKey.current = zoneKey;
+    setMapView(null);
+    setMapStart(null);
+  }, [zoneKey]);
 
   useEffect(() => {
     setPage(0);
@@ -285,6 +312,7 @@ export default function Recherche() {
     setSelectedDiscipline('all');
     setSelectedSub('all');
     setMapView(null);
+    setMapStart(null);
     setSearchParams({});
   };
 
@@ -435,7 +463,7 @@ export default function Recherche() {
                     club={club}
                     distanceKm={(club as Club & { distanceKm?: number }).distanceKm}
                     dense
-                    highlighted={selectedClubId === club.id || hoveredClubId === club.id}
+                    highlighted={selectedClubId === club.id || hoveredClubId === club.id || (!hoveredClubId && !selectedClubId && mapStart?.id === club.id)}
                     onHover={setHoveredClubId}
                     ref={(node) => { if (node) clubRefs.current.set(club.id, node); else clubRefs.current.delete(club.id); }}
                   />
@@ -477,7 +505,7 @@ export default function Recherche() {
           <FranceMap height="100%" selectedDiscipline={selectedDiscipline} selectedSub={selectedSub}
             searchQuery={searchPosition ? '' : searchQuery}
             proximity={!mapView && searchPosition && searchResult.radiusKm ? { lat: searchPosition.lat, lng: searchPosition.lng, radiusKm: searchResult.radiusKm } : undefined}
-            autoFit={!mapView} onViewChange={setMapView} focusRequest={focusRequest}
+            autoFit={!mapView} onViewChange={setMapView} focusRequest={focusRequest} pinned={mapStart ?? undefined}
             searchMode searchReady={!locationPending && cityReady && !isLoading}
             highlightedClubId={hoveredClubId ?? selectedClubId} onClubClick={selectMapClub} onClubHover={hoverFromMap}
             className="rounded-none border-0 border-l shadow-none" />

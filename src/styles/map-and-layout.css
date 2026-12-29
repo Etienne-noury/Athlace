@@ -58,8 +58,9 @@
 .athlace-pin:hover img { transform:scale(1.15); }
 .athlace-pin.athlace-result-highlight { outline:none; filter:none; }
 .athlace-pin.athlace-result-highlight img { transform:scale(1.3); }
-.athlace-pin.athlace-result-highlight .pin-default { opacity:0; }
-.athlace-pin.athlace-result-highlight .pin-active { opacity:1; }
+.athlace-pin.athlace-result-highlight .pin-default, .athlace-pin--pinned .pin-default { opacity:0; }
+.athlace-pin.athlace-result-highlight .pin-active, .athlace-pin--pinned .pin-active { opacity:1; }
+.athlace-pin--pinned img { transform:scale(1.3); }
 
 /* Accueil : bande de photos qui défile en continu (la piste est doublée, on la translate de -50 %). */
 @keyframes athlace-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }

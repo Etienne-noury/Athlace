@@ -1,7 +1,7 @@
 // Fiche club : petits composants d'affichage et sections validées (équipes, horaires, tarifs, photos…), utilisés par src/pages/ClubDetail.tsx.
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Users, UserPlus, Euro, ListChecks, Gauge, Sparkles, Backpack, Shirt } from 'lucide-react';
+import { UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { fetchEnrichedClubById } from '@/lib/api/enriched-clubs';
@@ -12,34 +12,23 @@ import { cn } from '@/lib/utils';
 import { useClubMediaUrl } from '@/hooks/useClubMediaUrl';
 import { splitDocuments, teamSubs, type TeamDraft } from '@/lib/club-form';
 import { sportExtraLabel } from '@/data/club-form-catalog';
-import { formatDate, has } from './format';
+import { formatDate, has, splitPriceInfo } from './format';
 
 export type Venue = Tables<'club_venues'>;
 export type Schedule = Tables<'club_schedules'>;
 
 
 
-export function Section({ icon: Icon, title, children }: { icon: React.ElementType; title: string; children: React.ReactNode }) {
+/** Bloc de la fiche. `nav` : libellé court dans le sommaire (le sommaire se construit tout seul, sans bloc vide). */
+export function Section({ id, nav, title, aside, children }: { id: string; nav?: string; title: string; aside?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="bg-card rounded-2xl border border-border p-6">
-      <div className="flex items-center gap-3 mb-4">
-        <Icon className="w-5 h-5 text-primary" aria-hidden />
-        <h2 className="font-sans text-xl font-black text-foreground">{title}</h2>
+    <section id={id} data-club-section={nav ?? title} className="scroll-mt-36 rounded-3xl bg-card p-5 sm:p-8 lg:scroll-mt-40">
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 className="font-sans text-2xl font-black text-foreground">{title}</h2>
+        {aside}
       </div>
       {children}
     </section>
-  );
-}
-
-export function ComingSoonSection({ icon: Icon, title }: { icon: React.ElementType; title: string }) {
-  return (
-    <div className="bg-card rounded-2xl border border-border p-6 opacity-60">
-      <div className="flex items-center gap-3 mb-3">
-        <Icon className="w-5 h-5 text-muted-foreground" aria-hidden />
-        <h2 className="font-sans text-lg font-black text-muted-foreground">{title}</h2>
-      </div>
-      <p className="text-sm text-muted-foreground">Disponible prochainement</p>
-    </div>
   );
 }
 
@@ -47,7 +36,7 @@ export function Pills({ items }: { items: string[] }) {
   return (
     <div className="flex flex-wrap gap-2">
       {items.filter(Boolean).map((x) => (
-        <span key={x} className="text-xs px-3 py-1 rounded-pill bg-creme text-bleu-athlace">{x}</span>
+        <span key={x} className="text-sm px-3 py-1 rounded-pill bg-creme text-nuit">{x}</span>
       ))}
     </div>
   );
@@ -55,9 +44,9 @@ export function Pills({ items }: { items: string[] }) {
 
 export function InfoTile({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl bg-muted/50 p-4">
-      <p className="text-sm font-bold text-nuit/70 mb-1">{label}</p>
-      <div className="text-sm text-foreground">{children}</div>
+    <div className="border-t border-border py-3">
+      <p className="text-sm text-nuit/70">{label}</p>
+      <div className="font-bold text-foreground">{children}</div>
     </div>
   );
 }
@@ -79,7 +68,9 @@ export function KitImage({ src, clubName }: { src: string; clubName: string }) {
 
 /** Logo du club ; sans logo, ses initiales (jamais un emoji). */
 export function ClubLogo({ value, clubName }: { value: string | null; clubName: string }) {
-  const src = useClubMediaUrl(value);
+  const url = useClubMediaUrl(value);
+  const [broken, setBroken] = useState(false);
+  const src = broken ? null : url;
   const initials = clubName
     .split(/[\s-]+/)
     .filter((w) => w.length > 2 || /^[A-Z0-9]+$/.test(w))
@@ -87,7 +78,7 @@ export function ClubLogo({ value, clubName }: { value: string | null; clubName: 
     .map((w) => w[0]?.toUpperCase())
     .join('');
   return src ? (
-    <img src={src} alt={`Logo de ${clubName}`} className="w-full h-full object-contain" />
+    <img src={src} alt={`Logo de ${clubName}`} onError={() => setBroken(true)} className="w-full h-full object-contain" />
   ) : (
     <span className="text-3xl lg:text-4xl font-black text-bleu-athlace" aria-hidden>{initials || clubName[0]}</span>
   );
@@ -104,8 +95,8 @@ export function TeamsSection({ teams }: { teams: Partial<TeamDraft>[] }) {
   const list = teams.filter((t) => t && (t.name || t.categories?.length || t.slots?.length));
   if (!list.length) return null;
   return (
-    <Section icon={Users} title="Équipes et groupes">
-      <div className="grid grid-cols-1 gap-4">
+    <Section id="equipes" nav="Équipes" title="Équipes et groupes">
+      <div className="space-y-5">
         {list.map((t, i) => {
           const title = t.name?.trim() || [t.categories?.[0], t.gender].filter(Boolean).join(', ') || `Groupe ${i + 1}`;
           const ages = t.min_age || t.max_age
@@ -121,7 +112,7 @@ export function TeamsSection({ teams }: { teams: Partial<TeamDraft>[] }) {
           const slots = (t.slots ?? []).filter((x) => x.day);
           const prices = (t.prices ?? []).filter((x) => x.amount);
           return (
-            <article key={t.id ?? i} className="rounded-xl bg-muted/50 p-4 space-y-3">
+            <article key={t.id ?? i} className="space-y-3 border-t border-border pt-5 first:border-0 first:pt-0">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-sans font-bold text-foreground">{title}</h3>
                 {t.registration && TEAM_REG[t.registration] && (
@@ -135,7 +126,7 @@ export function TeamsSection({ teams }: { teams: Partial<TeamDraft>[] }) {
                     <li key={j} className="flex flex-wrap gap-x-2">
                       <span className="font-bold capitalize">{x.day}</span>
                       <span className="tabular-nums">{x.start_time}{x.end_time && `–${x.end_time}`}</span>
-                      {x.venue && <span className="text-muted-foreground">· {x.venue}</span>}
+                      {x.venue && <span className="text-nuit/70">{x.venue}</span>}
                     </li>
                   ))}
                 </ul>
@@ -154,22 +145,11 @@ export function TeamsSection({ teams }: { teams: Partial<TeamDraft>[] }) {
   );
 }
 
-export function ClubPhoto({ path, alt }: { path: string; alt: string }) {
-  const src = useClubMediaUrl(path);
-  if (!src) return <div className="aspect-square rounded-xl bg-creme" aria-hidden />;
-  return <img src={src} alt={alt} loading="lazy" className="aspect-square w-full rounded-xl object-cover" />;
-}
 /** Photo du club en fond de bandeau (sous le dégradé). */
 export function ClubCoverImage({ path }: { path: string }) {
   const src = useClubMediaUrl(path);
   if (!src) return null;
   return <img src={src} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />;
-}
-export function ClubGalleryTile({ path, alt, className }: { path: string; alt: string; className?: string }) {
-  const src = useClubMediaUrl(path);
-  return src
-    ? <img src={src} alt={alt} loading="lazy" className={cn('h-full w-full object-cover', className)} />
-    : <div className={cn('bg-creme', className)} aria-hidden />;
 }
 /** Infos de pratique issues des annuaires fédéraux : seules les lignes renseignées s'affichent. */
 export function PracticeSection({ row: r }: { row: NonNullable<Awaited<ReturnType<typeof fetchEnrichedClubById>>>['row'] & object }) {
@@ -185,21 +165,34 @@ export function PracticeSection({ row: r }: { row: NonNullable<Awaited<ReturnTyp
   const texts = [{ label: 'Flotte', value: r.fleet }, { label: 'Installations', value: r.practice_info }].filter((x) => !!x.value);
   if (!shown.length && !texts.length) return null;
   return (
-    <Section icon={ListChecks} title="Infos pratiques">
+    <Section id="pratique" title="Infos pratiques">
       <div className="space-y-4">
         {shown.map((l) => (
           <div key={l.label}>
-            <p className="text-sm font-bold text-nuit/70 mb-2">{l.label}</p>
+            <p className="mb-2 text-sm text-nuit/70">{l.label}</p>
             <Pills items={l.items!} />
           </div>
         ))}
         {texts.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
             {texts.map((x) => <InfoTile key={x.label} label={x.label}>{x.value}</InfoTile>)}
           </div>
         )}
       </div>
     </Section>
+  );
+}
+
+function PriceRows({ rows }: { rows: { label: string; price: string | null }[] }) {
+  return (
+    <ul className="divide-y divide-border border-y border-border">
+      {rows.map((x, i) => (
+        <li key={i} className="flex items-baseline justify-between gap-6 py-3">
+          <span className="min-w-0 text-foreground">{x.label}</span>
+          {x.price && <span className="shrink-0 font-bold tabular-nums text-foreground">{x.price}</span>}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -253,7 +246,7 @@ export function ValidatedSections({ row: r, clubId }: { row: NonNullable<Awaited
 
   const prereq: { label: string; value: React.ReactNode }[] = [];
   if (r.beginners_accepted != null) prereq.push({ label: 'Débutants acceptés', value: yn(r.beginners_accepted) });
-  if (r.min_age != null || r.max_age != null) {
+  if (r.max_age != null) { // l'âge minimum seul est déjà dans « Le club »
     prereq.push({
       label: 'Âge',
       value: r.min_age != null && r.max_age != null ? `De ${r.min_age} à ${r.max_age} ans`
@@ -270,17 +263,21 @@ export function ValidatedSections({ row: r, clubId }: { row: NonNullable<Awaited
   if (r.qualified_coaches != null) level.push({ label: 'Encadrants diplômés', value: r.qualified_coaches });
   const hasAtmosphere = r.atmosphere != null && r.atmosphere >= 1 && r.atmosphere <= 5;
 
-  const hasPrices = prices.length > 0 || has(r.accepted_aids) || r.installments != null;
+  const published = splitPriceInfo(r.price_info);
+  const fee = !prices.length && !published.length && r.membership_fee ? r.membership_fee : null;
+  const hasPrices = prices.length > 0 || published.length > 0 || fee != null || has(r.accepted_aids) || r.installments != null;
 
   return (
     <>
       {hasPrices && (
-        <Section icon={Euro} title="Tarifs">
-          <div className="space-y-4">
+        <Section id="tarifs" title="Tarifs">
+          <div className="space-y-5">
+            {fee != null && <PriceRows rows={[{ label: 'Cotisation', price: `${fee.toLocaleString('fr-FR')} €` }]} />}
+            {published.length > 0 && <PriceRows rows={published} />}
             {prices.length > 0 && (
-              <ul className="divide-y divide-border rounded-xl border border-border">
+              <ul className="divide-y divide-border border-y border-border">
                 {prices.map((p) => (
-                  <li key={p.id} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3">
+                  <li key={p.id} className="flex flex-wrap items-baseline justify-between gap-2 py-3">
                     <span className="text-sm text-foreground">
                       {p.label}
                       {p.includes_license && <span className="ml-2 text-xs text-muted-foreground">licence incluse</span>}
@@ -295,7 +292,7 @@ export function ValidatedSections({ row: r, clubId }: { row: NonNullable<Awaited
             )}
             {has(r.accepted_aids) && (
               <div>
-                <p className="text-sm font-bold text-nuit/70 mb-2">Aides acceptées</p>
+                <p className="mb-2 text-sm text-nuit/70">Aides acceptées</p>
                 <Pills items={r.accepted_aids} />
               </div>
             )}
@@ -306,10 +303,10 @@ export function ValidatedSections({ row: r, clubId }: { row: NonNullable<Awaited
         </Section>
       )}
 
-      {(signup.length > 0 || registerUrl) && (
-        <Section icon={UserPlus} title="S'inscrire">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {signup.map((e) => <InfoTile key={e.label} label={e.label}>{e.value}</InfoTile>)}
+      {(signup.length > 0 || prereq.length > 0 || registerUrl) && (
+        <Section id="inscription" nav="Inscription" title="S'inscrire">
+          <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+            {[...signup, ...prereq].map((e) => <InfoTile key={e.label} label={e.label}>{e.value}</InfoTile>)}
           </div>
           {registerUrl && (
             <Button asChild className="rounded-pill mt-4">
@@ -319,24 +316,16 @@ export function ValidatedSections({ row: r, clubId }: { row: NonNullable<Awaited
         </Section>
       )}
 
-      {prereq.length > 0 && (
-        <Section icon={ListChecks} title="Prérequis">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {prereq.map((e) => <InfoTile key={e.label} label={e.label}>{e.value}</InfoTile>)}
-          </div>
-        </Section>
-      )}
-
       {(level.length > 0 || hasAtmosphere) && (
-        <Section icon={Gauge} title="Niveau et ambiance">
+        <Section id="niveau" nav="Niveau" title="Niveau et ambiance">
           {level.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
               {level.map((e) => <InfoTile key={e.label} label={e.label}>{e.value}</InfoTile>)}
             </div>
           )}
           {hasAtmosphere && (
             <div className={cn(level.length > 0 && 'mt-4')}>
-              <p className="text-sm font-bold text-nuit/70 mb-2">Ambiance</p>
+              <p className="mb-2 text-sm text-nuit/70">Ambiance</p>
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <span>Convivial</span>
                 <div className="flex flex-1 gap-1" role="img" aria-label={`Ambiance ${r.atmosphere} sur 5, de conviviale à compétitive`}>
@@ -352,17 +341,17 @@ export function ValidatedSections({ row: r, clubId }: { row: NonNullable<Awaited
       )}
 
       {(has(r.equipment_provided) || has(r.equipment_to_buy)) && (
-        <Section icon={Backpack} title="Matériel">
+        <Section id="materiel" title="Matériel">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {has(r.equipment_provided) && (
               <div>
-                <p className="text-sm font-bold text-nuit/70 mb-2 flex items-center gap-1"><Shirt className="w-3 h-3" aria-hidden /> Fourni par le club</p>
+                <p className="mb-2 text-sm text-nuit/70">Fourni par le club</p>
                 <Pills items={r.equipment_provided} />
               </div>
             )}
             {has(r.equipment_to_buy) && (
               <div>
-                <p className="text-sm font-bold text-nuit/70 mb-2">À prévoir soi-même</p>
+                <p className="mb-2 text-sm text-nuit/70">À prévoir soi-même</p>
                 <Pills items={r.equipment_to_buy} />
               </div>
             )}
@@ -371,9 +360,9 @@ export function ValidatedSections({ row: r, clubId }: { row: NonNullable<Awaited
       )}
 
       {(answers.length > 0 || r.sport_notes) && (
-        <Section icon={Sparkles} title="Infos spécifiques">
+        <Section id="specifique" nav="À savoir" title="Infos spécifiques">
           {answers.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
               {answers.map((a) => <InfoTile key={a.key} label={a.label}>{a.value}</InfoTile>)}
             </div>
           )}
