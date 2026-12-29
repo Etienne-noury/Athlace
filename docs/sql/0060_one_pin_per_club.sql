@@ -9,7 +9,6 @@ BEGIN
 END $$;
 
 -- Recherche autour d'un point : distance au lieu le plus proche du club, position renvoyée = celle du club.
--- Un lieu à plus de 50 km du club est ignoré (position souvent fausse).
 CREATE OR REPLACE FUNCTION public.clubs_near(p_lat double precision, p_lng double precision, p_radius_km double precision DEFAULT 30, p_disciplines text[] DEFAULT NULL::text[], p_sub text DEFAULT NULL::text, p_region text DEFAULT NULL::text, p_limit integer DEFAULT 100, p_offset integer DEFAULT 0)
 RETURNS TABLE(club jsonb, distance_km double precision, total bigint) LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public' AS $function$
   WITH b AS (
@@ -19,9 +18,8 @@ RETURNS TABLE(club jsonb, distance_km double precision, total bigint) LANGUAGE s
     SELECT c.id, private.km(p_lat, p_lng, c.latitude, c.longitude) AS d FROM clubs_public c, b
     WHERE c.latitude BETWEEN p_lat - b.dlat AND p_lat + b.dlat AND c.longitude BETWEEN p_lng - b.dlng AND p_lng + b.dlng
     UNION ALL
-    SELECT e.club_id, private.km(p_lat, p_lng, e.latitude, e.longitude) FROM club_extra_pins e JOIN clubs m ON m.id = e.club_id, b
+    SELECT e.club_id, private.km(p_lat, p_lng, e.latitude, e.longitude) FROM club_extra_pins e, b
     WHERE e.latitude BETWEEN p_lat - b.dlat AND p_lat + b.dlat AND e.longitude BETWEEN p_lng - b.dlng AND p_lng + b.dlng
-      AND private.km(m.latitude, m.longitude, e.latitude, e.longitude) <= 50
   ), n AS (SELECT pos.id, min(pos.d) AS d FROM pos, b WHERE pos.d <= b.radius GROUP BY pos.id
   ), f AS (
     SELECT cp.id, n.d, count(*) OVER () AS total FROM n JOIN clubs_public cp ON cp.id = n.id
