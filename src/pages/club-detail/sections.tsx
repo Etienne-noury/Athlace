@@ -171,6 +171,38 @@ export function ClubGalleryTile({ path, alt, className }: { path: string; alt: s
     ? <img src={src} alt={alt} loading="lazy" className={cn('h-full w-full object-cover', className)} />
     : <div className={cn('bg-creme', className)} aria-hidden />;
 }
+/** Infos de pratique issues des annuaires fédéraux : seules les lignes renseignées s'affichent. */
+export function PracticeSection({ row: r }: { row: NonNullable<Awaited<ReturnType<typeof fetchEnrichedClubById>>>['row'] & object }) {
+  const lists: { label: string; items: string[] | null }[] = [
+    { label: `Parcours${r.holes_total ? ` (${r.holes_total} trous au total)` : ''}`, items: r.courses },
+    { label: "Conditions d'accès", items: r.access_conditions },
+    { label: 'Durée des sorties', items: r.outing_durations },
+    { label: 'Lieux des sorties', items: r.outing_places },
+    { label: 'Transport', items: r.transports },
+    { label: 'Formations et activités', items: r.trainings },
+  ];
+  const shown = lists.filter((l) => has(l.items));
+  const texts = [{ label: 'Flotte', value: r.fleet }, { label: 'Installations', value: r.practice_info }].filter((x) => !!x.value);
+  if (!shown.length && !texts.length) return null;
+  return (
+    <Section icon={ListChecks} title="Infos pratiques">
+      <div className="space-y-4">
+        {shown.map((l) => (
+          <div key={l.label}>
+            <p className="text-sm font-bold text-nuit/70 mb-2">{l.label}</p>
+            <Pills items={l.items!} />
+          </div>
+        ))}
+        {texts.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {texts.map((x) => <InfoTile key={x.label} label={x.label}>{x.value}</InfoTile>)}
+          </div>
+        )}
+      </div>
+    </Section>
+  );
+}
+
 const PRACTICE_MODE: Record<string, string> = { loisir: 'Loisir', competition: 'Compétition', les_deux: 'Loisir et compétition' };
 
 export function ValidatedSections({ row: r, clubId }: { row: NonNullable<Awaited<ReturnType<typeof fetchEnrichedClubById>>>['row'] & object; clubId: string }) {

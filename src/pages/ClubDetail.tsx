@@ -18,7 +18,7 @@ import { getDisciplineById } from '@/data/disciplines';
 import { safeExternalUrl } from '@/lib/safe-url';
 import { cn } from '@/lib/utils';
 import { type TeamDraft } from '@/lib/club-form';
-import { Section, ComingSoonSection, Pills, InfoTile, KitImage, ClubLogo, TeamsSection, ClubPhoto, ClubCoverImage, ClubGalleryTile, ValidatedSections } from './club-detail/sections';
+import { Section, ComingSoonSection, Pills, InfoTile, KitImage, ClubLogo, TeamsSection, ClubPhoto, ClubCoverImage, ClubGalleryTile, PracticeSection, ValidatedSections } from './club-detail/sections';
 import type { Venue, Schedule } from './club-detail/sections';
 import { DAYS, normDay, hm, formatDate, has, availability } from './club-detail/format';
 
@@ -343,8 +343,11 @@ export default function ClubDetail() {
           {Array.isArray(r?.teams) && <TeamsSection teams={r!.teams as Partial<TeamDraft>[]} />}
 
           {/* 4. Horaires */}
-          {scheduleByDay.length > 0 && (
+          {(scheduleByDay.length > 0 || !!r?.opening_hours) && (
             <Section icon={Clock} title="Horaires">
+              {r?.opening_hours && (
+                <p className={cn('text-sm text-foreground whitespace-pre-line', scheduleByDay.length > 0 && 'mb-5')}>{r.opening_hours}</p>
+              )}
               <div className="space-y-5">
                 {scheduleByDay.map(({ day, list }) => (
                   <div key={day}>
@@ -401,6 +404,9 @@ export default function ClubDetail() {
               <ClubMiniMap lat={club.coordinates.lat || null} lng={club.coordinates.lng || null} address={fullAddress} />
             </Section>
           )}
+
+          {/* Infos de pratique publiées par la fédération : parcours de golf, sorties de randonnée, flotte… */}
+          {r && <PracticeSection row={r} />}
 
           {/* 6. Compétitions */}
           {(has(r?.competitions) || has(r?.competition_categories)) && (
