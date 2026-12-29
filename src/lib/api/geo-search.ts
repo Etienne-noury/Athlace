@@ -103,7 +103,7 @@ export async function fetchClubsNear(params: {
   };
 }
 
-/** Clubs dont au moins un lieu est visible dans la zone de la carte : chacun une seule fois, à son lieu le plus proche du centre. */
+/** Clubs dont le pin (adresse référencée par la fédération) est visible dans la zone de la carte. */
 export async function fetchClubsInView(params: {
   latMin: number; latMax: number; lngMin: number; lngMax: number;
   origin: { lat: number; lng: number };
