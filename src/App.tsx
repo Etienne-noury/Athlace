@@ -79,7 +79,10 @@ const Federations = lazy(() => import("./pages/Federations"));
 const Football = lazy(() => import("./pages/Football"));
 const FootballClubDetail = lazy(() => import("./pages/FootballClubDetail"));
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  // Revenir sur un onglet ou une page déjà vue ne relance pas toutes les requêtes.
+  defaultOptions: { queries: { staleTime: 60 * 1000, refetchOnWindowFocus: false } },
+});
 
 const PageLoader = () => (
   <div className="flex min-h-screen items-center justify-center" role="status" aria-label="Chargement de la page">

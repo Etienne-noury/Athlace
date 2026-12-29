@@ -67,6 +67,7 @@ export function useAdminFederations() {
       if (error) throw error;
       return (data ?? []).map((r) => ({ ...r, clubs: Number(r.clubs), gps: Number(r.gps) }));
     },
+    staleTime: 0,
     refetchOnWindowFocus: true,
   });
 

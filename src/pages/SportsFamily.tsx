@@ -24,7 +24,7 @@ export default function SportsFamily() {
   const matchNames = useMemo(() => categorie?.sports.flatMap((sp) => sp.match) ?? [], [categorie]);
   const { data: clubResult } = useQuery({
     queryKey: ['family-clubs', categorie?.id],
-    queryFn: () => fetchEnrichedClubs({ disciplines: matchNames, limit: 3 }),
+    queryFn: () => fetchEnrichedClubs({ disciplines: matchNames, limit: 3, withTotal: false }),
     enabled: matchNames.length > 0,
     staleTime: 5 * 60 * 1000,
   });

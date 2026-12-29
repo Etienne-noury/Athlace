@@ -216,7 +216,7 @@ export function FranceMap({
   const { data: extentCells } = useQuery({
     queryKey: ['clubs', 'map-filter-extent', filterKey],
     enabled: searchMode && searchReady && subReady && !needsFilteredPoints,
-    queryFn: () => fetchCells(WORLD_BOUNDS, 0.012),
+    queryFn: () => fetchCells(WORLD_BOUNDS, 0.4),
   });
   const recenteredFilterRef = useRef<string | null>(null);
   useEffect(() => {
@@ -353,6 +353,7 @@ export function FranceMap({
         location: locationQuery,
         postalPrefixes,
         limit: maxClubs,
+        withTotal: false,
         pins: true,
         ...(bounds ?? {}),
       });

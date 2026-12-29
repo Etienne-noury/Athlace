@@ -132,3 +132,20 @@ export async function fetchClubsInView(params: {
     total: Number(rows[0]?.total ?? 0),
   };
 }
+
+/** Recherche par texte et par sport, sans position : même format que fetchEnrichedClubs, en beaucoup plus rapide. */
+export async function searchClubs(params: { q?: string; disciplines?: string[]; sub?: string | null; limit?: number; offset?: number }): Promise<{ clubs: EnrichedClub[]; total: number }> {
+  const { data, error } = await supabase.rpc('clubs_search', {
+    p_q: params.q?.trim() || null,
+    p_disciplines: params.disciplines?.length ? params.disciplines : null,
+    p_sub: params.sub ?? null,
+    p_limit: params.limit ?? 100,
+    p_offset: params.offset ?? 0,
+  });
+  if (error) {
+    console.error('[clubs_search]', error.message);
+    return { clubs: [], total: 0 };
+  }
+  const rows = data ?? [];
+  return { clubs: rows.map((r) => rowToClub(r.club as unknown as EnrichedClubRow)), total: Number(rows[0]?.total ?? 0) };
+}

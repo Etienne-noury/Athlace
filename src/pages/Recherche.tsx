@@ -18,8 +18,7 @@ import { useSiteStats } from '@/hooks/useSiteStats';
 import { getDisciplineQueryNames, getSubDisciplineValue } from '@/data/disciplines';
 import { DisciplineFilter } from '@/components/filters/DisciplineFilter';
 import { useAvailableDisciplines } from '@/hooks/useAvailableDisciplines';
-import { fetchEnrichedClubs } from '@/lib/api/enriched-clubs';
-import { fetchClubsInView, fetchClubsNear, resolveCity } from '@/lib/api/geo-search';
+import { fetchClubsInView, fetchClubsNear, resolveCity, searchClubs } from '@/lib/api/geo-search';
 import { SearchAutocomplete } from '@/components/search/SearchAutocomplete';
 import type { EnrichedClub as Club } from '@/lib/api/enriched-clubs';
 import { cn } from '@/lib/utils';
@@ -217,10 +216,10 @@ export default function Recherche() {
         if (page === 0) setNearRadius(r.radiusKm);
         return r;
       }
-      return fetchEnrichedClubs({
+      return searchClubs({
         q: searchQuery,
         disciplines: getDisciplineQueryNames(selectedDiscipline),
-        subDiscipline,
+        sub: subDiscipline,
         limit: 100,
         offset: page * 100,
       });

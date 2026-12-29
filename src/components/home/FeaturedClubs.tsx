@@ -8,7 +8,7 @@ import { fetchEnrichedClubs } from '@/lib/api/enriched-clubs';
 export function FeaturedClubs() {
   const { data: result = { clubs: [], total: 0 }, isLoading } = useQuery({
     queryKey: ['clubs', 'featured'],
-    queryFn: () => fetchEnrichedClubs({ limit: 4 }),
+    queryFn: () => fetchEnrichedClubs({ limit: 4, withTotal: false }),
   });
 
   const featuredClubs = result.clubs;

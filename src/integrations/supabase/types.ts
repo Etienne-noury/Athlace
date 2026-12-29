@@ -1807,6 +1807,19 @@ export type Database = {
           total: number
         }[]
       }
+      clubs_search: {
+        Args: {
+          p_disciplines?: string[]
+          p_limit?: number
+          p_offset?: number
+          p_q?: string
+          p_sub?: string
+        }
+        Returns: {
+          club: Json
+          total: number
+        }[]
+      }
       clubs_near: {
         Args: {
           p_disciplines?: string[]

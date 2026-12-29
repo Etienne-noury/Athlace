@@ -88,7 +88,7 @@ export default function ClubDetail() {
     queryFn: async () => {
       const discipline = club!.row!.discipline!;
       if (position) return (await fetchClubsNear({ ...position, disciplines: [discipline], radiusKm: NEARBY_KM, limit: 9 })).clubs;
-      return (await fetchEnrichedClubs({ discipline, department: club!.departmentCode ?? undefined, limit: 5 })).clubs;
+      return (await fetchEnrichedClubs({ discipline, department: club!.departmentCode ?? undefined, limit: 5, withTotal: false })).clubs;
     },
     enabled: !!club?.row?.discipline && (!!position || !!club?.departmentCode),
     staleTime: 5 * 60 * 1000,
