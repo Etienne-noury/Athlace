@@ -19,7 +19,7 @@ import { getDisciplineQueryNames, getSubDisciplineValue } from '@/data/disciplin
 import { DisciplineFilter } from '@/components/filters/DisciplineFilter';
 import { useAvailableDisciplines } from '@/hooks/useAvailableDisciplines';
 import { fetchEnrichedClubs } from '@/lib/api/enriched-clubs';
-import { fetchClubsNear, resolveCity } from '@/lib/api/geo-search';
+import { fetchClubsInView, fetchClubsNear, resolveCity } from '@/lib/api/geo-search';
 import { SearchAutocomplete } from '@/components/search/SearchAutocomplete';
 import type { EnrichedClub as Club } from '@/lib/api/enriched-clubs';
 import { cn } from '@/lib/utils';
@@ -34,11 +34,6 @@ const DISTANCE_MAX = DISTANCE_STEPS[DISTANCE_STEPS.length - 1];
 /** Palier le plus proche (en proportion, pour que 7 km donne 5 et 15 km donne 20). */
 const nearestStepIndex = (km: number) => DISTANCE_STEPS.reduce((best, step, i) =>
   Math.abs(Math.log(step / km)) < Math.abs(Math.log(DISTANCE_STEPS[best] / km)) ? i : best, 0);
-const distanceKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
-  const rad = Math.PI / 180;
-  const h = Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lng - a.lng) * rad / 2) ** 2;
-  return 12742 * Math.asin(Math.sqrt(h));
-};
 
 const EMPTY_RESULTS: { clubs: Club[]; total: number; radiusKm?: number } = { clubs: [], total: 0 };
 
@@ -172,19 +167,15 @@ export default function Recherche() {
     placeholderData: (previous) => previous,
     queryFn: async (): Promise<{ clubs: Club[]; total: number; radiusKm?: number }> => {
       if (mapView) {
-        const r = await fetchEnrichedClubs({
+        return fetchClubsInView({
+          latMin: mapView.latMin, latMax: mapView.latMax, lngMin: mapView.lngMin, lngMax: mapView.lngMax,
+          origin: searchPosition ?? mapView,
           q: searchPosition ? undefined : searchQuery,
           disciplines: getDisciplineQueryNames(selectedDiscipline),
-          subDiscipline,
-          latMin: mapView.latMin, latMax: mapView.latMax, lngMin: mapView.lngMin, lngMax: mapView.lngMax,
+          sub: subDiscipline,
           limit: 100,
           offset: page * 100,
         });
-        const origin = searchPosition ?? mapView;
-        const clubs = r.clubs
-          .map((club) => ({ ...club, distanceKm: distanceKm(origin, club.coordinates) }))
-          .sort((a, b) => a.distanceKm - b.distanceKm);
-        return { clubs, total: r.total };
       }
       if (searchPosition) {
         const r = await fetchClubsNear({

@@ -237,7 +237,7 @@ export function FranceMap({
           points.push(...result.clubs.map((club) => ({ id: club.id, ...club.coordinates })));
           if (offset + result.clubs.length >= result.total || result.clubs.length === 0) break;
         } else {
-          let query = supabase.from('clubs_public').select('id,latitude,longitude').order('id').range(offset, offset + 999)
+          let query = supabase.from('club_points_public').select('id,latitude,longitude').order('id').range(offset, offset + 999)
             .not('latitude', 'is', null).not('longitude', 'is', null).neq('latitude', 0).neq('longitude', 0);
           if (disciplineNames.length) query = query.in('discipline', disciplineNames);
           if (subDiscipline) query = query.contains(disciplineNames.every((name) => name === 'Danse') ? 'dance_families' : 'sub_disciplines', [subDiscipline]);
@@ -370,16 +370,17 @@ export function FranceMap({
       if (searchMode) {
         const all: EnrichedClub[] = [];
         if (needsFilteredPoints) {
-          const ids = visiblePoints.map((point) => point.id.replace(/^fed:/, ''));
+          const ids = [...new Set(visiblePoints.map((point) => point.id.replace(/^fed:/, '')))];
           for (let offset = 0; offset < ids.length; offset += 200) {
-            const { data, error } = await supabase.from('clubs_public').select('*').in('id', ids.slice(offset, offset + 200));
+            const { data, error } = await supabase.from('club_points_public').select('*').in('id', ids.slice(offset, offset + 200))
+              .gte('latitude', bounds!.latMin).lte('latitude', bounds!.latMax).gte('longitude', bounds!.lngMin).lte('longitude', bounds!.lngMax);
             if (error) throw error;
             const { rowToClub } = await import('@/lib/api/enriched-clubs');
             all.push(...(data ?? []).map((row) => rowToClub(row as unknown as Parameters<typeof rowToClub>[0])));
           }
         } else {
           for (let offset = 0; ; offset += 1000) {
-            const result = await fetchEnrichedClubs({ disciplines: disciplineNames, subDiscipline, location: locationQuery, postalPrefixes, ...(bounds ?? {}), limit: 1000, offset });
+            const result = await fetchEnrichedClubs({ disciplines: disciplineNames, subDiscipline, location: locationQuery, postalPrefixes, ...(bounds ?? {}), limit: 1000, offset, pins: true });
             all.push(...result.clubs);
             if (offset + result.clubs.length >= result.total || !result.clubs.length) break;
           }
@@ -392,6 +393,7 @@ export function FranceMap({
         location: locationQuery,
         postalPrefixes,
         limit: maxClubs,
+        pins: true,
         ...(bounds ?? {}),
       });
       return result.clubs.filter((c) => c.coordinates?.lat && c.coordinates?.lng);
@@ -475,7 +477,7 @@ export function FranceMap({
     const openClub = (id: string) => (onClubClick ? onClubClick(id) : navigate(`/club/${encodeURIComponent(id)}`));
     const findClubAt = async (cell: ClusterCell) => {
       const d = 0.00002;
-      let query = supabase.from('clubs_public').select('id, name')
+      let query = supabase.from('club_points_public').select('id, name')
         .gte('latitude', cell.lat - d).lte('latitude', cell.lat + d)
         .gte('longitude', cell.lng - d).lte('longitude', cell.lng + d).limit(1);
       if (disciplineNames.length) query = query.in('discipline', disciplineNames);

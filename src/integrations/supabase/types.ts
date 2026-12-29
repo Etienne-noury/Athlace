@@ -1319,6 +1319,112 @@ export type Database = {
         }
         Relationships: []
       }
+      club_points_public: {
+        Row: {
+          accepted_aids: string[] | null
+          access_conditions: string[] | null
+          accessibility: string[] | null
+          acronym: string | null
+          address: string | null
+          address_complement: string | null
+          affiliation_number: string | null
+          age_categories: string[] | null
+          amenities: string[] | null
+          annual_events: string | null
+          atmosphere: number | null
+          audiences: string[] | null
+          beginners_accepted: boolean | null
+          city: string | null
+          claimed_by_club: boolean | null
+          club_verified_at: string | null
+          colors: string | null
+          committee: string | null
+          competition_categories: string[] | null
+          competitions: string[] | null
+          correspondence_address: string | null
+          courses: string[] | null
+          created_at: string | null
+          creation_date: string | null
+          dance_families: string[] | null
+          department_code: string | null
+          description: string | null
+          discipline: string | null
+          equipment_provided: string[] | null
+          equipment_to_buy: string[] | null
+          external_id: string | null
+          facebook_url: string | null
+          federation_code: string | null
+          fleet: string | null
+          geocode_failed: boolean | null
+          helloasso_url: string | null
+          holes_total: number | null
+          id: string | null
+          instagram_url: string | null
+          installments: boolean | null
+          kit_image_url: string | null
+          labels: string[] | null
+          latitude: number | null
+          league: string | null
+          level: string | null
+          licensees_female: number | null
+          licensees_senior_female: number | null
+          licensees_senior_male: number | null
+          licensees_total: number | null
+          licensees_youth: number | null
+          licensees_youth_female: number | null
+          licensees_youth_male: number | null
+          linkedin_url: string | null
+          logo_url: string | null
+          longitude: number | null
+          max_age: number | null
+          medical_required: boolean | null
+          membership_fee: number | null
+          min_age: number | null
+          name: string | null
+          opening_hours: string | null
+          other_conditions: string | null
+          other_links: Json | null
+          outing_durations: string[] | null
+          outing_places: string[] | null
+          photo_urls: string[] | null
+          position_checked_at: string | null
+          postal_code: string | null
+          practice_info: string | null
+          practice_mode: string | null
+          practice_types: string[] | null
+          price_info: string | null
+          qualified_coaches: number | null
+          region: string | null
+          registration_end: string | null
+          registration_start: string | null
+          registration_url: string | null
+          required_documents: string | null
+          required_level: string | null
+          rna_number: string | null
+          scraped_at: string | null
+          season_start: string | null
+          seeks_volunteers: boolean | null
+          siret: string | null
+          source_url: string | null
+          sport_notes: string | null
+          structure_type: string | null
+          sub_disciplines: string[] | null
+          teams: Json | null
+          tiktok_url: string | null
+          trainings: string[] | null
+          transports: string[] | null
+          trial_sessions: number | null
+          twitter_url: string | null
+          updated_at: string | null
+          video_url: string | null
+          video_urls: string[] | null
+          waitlist: boolean | null
+          website: string | null
+          youtube_url: string | null
+          is_extra_pin: boolean | null
+        }
+        Relationships: []
+      }
       clubs_public: {
         Row: {
           accepted_aids: string[] | null
@@ -1681,6 +1787,26 @@ export type Database = {
         }[]
       }
       club_value_as_text: { Args: { v: Json }; Returns: string }
+      clubs_in_view: {
+        Args: {
+          p_disciplines?: string[]
+          p_lat: number
+          p_lat_max: number
+          p_lat_min: number
+          p_limit?: number
+          p_lng: number
+          p_lng_max: number
+          p_lng_min: number
+          p_offset?: number
+          p_q?: string
+          p_sub?: string
+        }
+        Returns: {
+          club: Json
+          distance_km: number
+          total: number
+        }[]
+      }
       clubs_near: {
         Args: {
           p_disciplines?: string[]

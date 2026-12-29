@@ -21,3 +21,13 @@
 - The club form can be filled without an account only through /fiche-club/ while isClubFormOpen() (src/lib/club-form-access.ts): it uses a Supabase anonymous session, treated as a guest by RequireAuth and the header; the Espace club finder only searches clubs_public.
 
 - Keep PostCSS settings in postcss.config.js, not inline in vite.config.ts: the preview dev server only finds Tailwind through that file (blank screen otherwise).
+
+## Carte : un pin par lieu de pratique
+- La carte et la recherche par lieu lisent `club_points_public` (une ligne par pin), pas `clubs_public` (une ligne par club).
+- `club_extra_pins` est calculée par `private.refresh_club_pins` (déclencheurs sur `club_venues` et `clubs`) : lieux regroupés à moins de 2 km, ou 5 km dans la même ville. Ne pas la remplir à la main.
+- Si des colonnes sont ajoutées à `clubs_public`, recréer aussi `club_points_public` (voir `docs/sql/0059_club_pins_by_venue.sql`).
+
+## Données de clubs
+- Ce dépôt est public : ne jamais y mettre d'emails ni de téléphones de clubs. Les données se chargent directement en base.
+- `docs/sql/` : scripts déjà exécutés directement en production, gardés pour mémoire. Ne pas les remettre dans `drizzle/migrations`.
+- Le registre de migrations de la base s'arrête à 0037 : les migrations 0038 à 0057 ont été passées à la main. Ne pas lancer de migration automatique avant d'avoir régularisé ce registre (0055 et 0057 rejoueraient d'anciennes données de clubs).

@@ -407,13 +407,6 @@
       "when": 1798560000000,
       "tag": "0057_recount_federations_part2",
       "breakpoints": true
-    },
-    {
-      "idx": 58,
-      "version": "7",
-      "when": 1798570000000,
-      "tag": "0058_venue_contacts_and_source_photos",
-      "breakpoints": true
     }
   ]
 }

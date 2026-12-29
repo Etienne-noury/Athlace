@@ -102,3 +102,33 @@ export async function fetchClubsNear(params: {
     radiusKm: radius,
   };
 }
+
+/** Clubs dont au moins un lieu est visible dans la zone de la carte : chacun une seule fois, à son lieu le plus proche du centre. */
+export async function fetchClubsInView(params: {
+  latMin: number; latMax: number; lngMin: number; lngMax: number;
+  origin: { lat: number; lng: number };
+  disciplines?: string[];
+  sub?: string | null;
+  q?: string;
+  limit?: number;
+  offset?: number;
+}): Promise<{ clubs: (EnrichedClub & { distanceKm: number })[]; total: number }> {
+  const { data, error } = await supabase.rpc('clubs_in_view', {
+    p_lat_min: params.latMin, p_lat_max: params.latMax, p_lng_min: params.lngMin, p_lng_max: params.lngMax,
+    p_lat: params.origin.lat, p_lng: params.origin.lng,
+    p_disciplines: params.disciplines?.length ? params.disciplines : null,
+    p_sub: params.sub ?? null,
+    p_q: params.q?.trim() || null,
+    p_limit: params.limit ?? 100,
+    p_offset: params.offset ?? 0,
+  });
+  if (error) {
+    console.error('[clubs_in_view]', error.message);
+    return { clubs: [], total: 0 };
+  }
+  const rows = data ?? [];
+  return {
+    clubs: rows.map((r) => ({ ...rowToClub(r.club as unknown as EnrichedClubRow), distanceKm: r.distance_km })),
+    total: Number(rows[0]?.total ?? 0),
+  };
+}

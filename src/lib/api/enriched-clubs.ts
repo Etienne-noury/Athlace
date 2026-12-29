@@ -114,6 +114,8 @@ export interface FetchEnrichedParams {
   lngMin?: number;
   lngMax?: number;
   withCoordsOnly?: boolean;
+  /** Carte : une ligne par pin (lieu de pratique éloigné), donc un club peut revenir plusieurs fois. */
+  pins?: boolean;
 }
 
 export interface FetchEnrichedResult {
@@ -139,10 +141,11 @@ export async function fetchEnrichedClubs(params: FetchEnrichedParams = {}): Prom
     lngMin,
     lngMax,
     withCoordsOnly = true,
+    pins = false,
   } = params;
   // Use the public view that excludes sensitive columns (phone, email, raw).
   let query = supabase
-    .from('clubs_public')
+    .from(pins ? 'club_points_public' : 'clubs_public')
     .select('*', { count: 'exact' })
     .limit(limit);
   if (typeof offset === 'number') {
