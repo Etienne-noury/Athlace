@@ -22,6 +22,9 @@ import { Section, ComingSoonSection, Pills, InfoTile, KitImage, ClubLogo, TeamsS
 import type { Venue, Schedule } from './club-detail/sections';
 import { DAYS, normDay, hm, formatDate, has, availability } from './club-detail/format';
 
+/** 0612345678 devient 06 12 34 56 78 ; les autres formats restent tels quels. */
+const formatPhone = (phone: string) => (/^0\d{9}$/.test(phone) ? phone.replace(/(\d{2})(?=\d)/g, '$1 ') : phone);
+
 export default function ClubDetail() {
   const { id } = useParams();
   const location = useLocation();
@@ -291,7 +294,7 @@ export default function ClubDetail() {
                 )}
                 {contact?.phone && (
                   <Button asChild variant="secondary" className="rounded-pill justify-start">
-                    <a href={`tel:${contact.phone.replace(/\s/g, '')}`}><Phone className="w-4 h-4" /> {contact.phone}</a>
+                    <a href={`tel:${contact.phone.replace(/\s/g, '')}`}><Phone className="w-4 h-4" /> {formatPhone(contact.phone)}</a>
                   </Button>
                 )}
                 {contactLocked && (
