@@ -52,6 +52,17 @@ export default function ClubDetail() {
     },
     enabled: !!cleanId,
   });
+  // Téléphone et e-mail propres à un lieu : lisibles par les admins seulement (RLS), vide pour les autres.
+  const venueIds = venues.map((v) => v.id);
+  const { data: venueContacts = {} } = useQuery({
+    queryKey: ['club-venue-contacts', cleanId, venueIds.length],
+    queryFn: async () => {
+      const { data } = await supabase.from('club_venue_contacts' as never).select('venue_id, phone, email').in('venue_id', venueIds);
+      const rows = (data ?? []) as { venue_id: string; phone: string | null; email: string | null }[];
+      return Object.fromEntries(rows.map((c) => [c.venue_id, c]));
+    },
+    enabled: venueIds.length > 0,
+  });
   const { data: schedules = [] } = useQuery({
     queryKey: ['club-schedules', cleanId],
     queryFn: async () => {
@@ -146,7 +157,7 @@ export default function ClubDetail() {
 
   const essentials: { label: string; value: React.ReactNode }[] = [];
   if (has(r?.age_categories)) essentials.push({ label: "Catégories d'âge", value: r!.age_categories!.join(', ') });
-  if (r?.min_age != null) essentials.push({ label: 'Âge minimum', value: `${r.min_age} ans` });
+  if (r?.min_age) essentials.push({ label: 'Âge minimum', value: `${r.min_age} ans` });
   if (has(r?.audiences)) essentials.push({ label: 'Publics', value: r!.audiences!.join(', ') });
   if (has(r?.practice_types)) essentials.push({ label: 'Types de pratique', value: r!.practice_types!.join(', ') });
   if (total != null) {
@@ -159,6 +170,8 @@ export default function ClubDetail() {
   if (r?.creation_date) essentials.push({ label: 'Création', value: formatDate(r.creation_date) });
   if (r?.committee) essentials.push({ label: 'Comité', value: r.committee });
   if (r?.structure_type) essentials.push({ label: 'Type de structure', value: r.structure_type });
+  if (r?.rna_number) essentials.push({ label: "Numéro d'association (RNA)", value: r.rna_number });
+  if (r?.siret) essentials.push({ label: 'SIRET', value: r.siret });
 
   const cityLine = [club.city, r?.league].filter(Boolean).join(', ');
   const trial = r?.trial_sessions ?? 0;
@@ -168,7 +181,7 @@ export default function ClubDetail() {
   const highlights: { icon: React.ElementType; label: string }[] = [];
   if (trial > 0) highlights.push({ icon: Sparkles, label: `${trial} séance${trial > 1 ? 's' : ''} d’essai gratuite${trial > 1 ? 's' : ''}` });
   if (r?.beginners_accepted) highlights.push({ icon: Users, label: 'Débutants bienvenus' });
-  if (r?.min_age != null) highlights.push({ icon: BadgeCheck, label: `Dès ${r.min_age} ans` });
+  if (r?.min_age) highlights.push({ icon: BadgeCheck, label: `Dès ${r.min_age} ans` });
   const updatedAt = formatDate(r?.scraped_at);
 
   return (
@@ -385,6 +398,7 @@ export default function ClubDetail() {
             <Section icon={Building2} title="Lieux de pratique">
               <ul className="space-y-3 mb-4">
                 {venues.map((v) => {
+                  const vc = venueContacts[v.id];
                   const addr = [v.address, v.address_complement, [v.postal_code, v.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
                   return (
                     <li key={v.id} className="rounded-xl bg-muted/50 p-3">
@@ -394,7 +408,15 @@ export default function ClubDetail() {
                         {v.is_main && <Badge variant="secondary">Principal</Badge>}
                       </div>
                       {addr && <p className="text-sm text-muted-foreground">{addr}</p>}
-                      {has(v.amenities) && <div className="mt-2"><Pills items={v.amenities!} /></div>}
+                      {(vc?.phone || vc?.email) && (
+                        <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-primary">
+                          {vc.phone && <a href={`tel:${vc.phone.replace(/\s/g, '')}`} className="hover:underline">{formatPhone(vc.phone)}</a>}
+                          {vc.email && <a href={`mailto:${vc.email}`} className="break-all hover:underline">{vc.email}</a>}
+                        </p>
+                      )}
+                      {(has(v.amenities) || has(v.accessibility)) && (
+                        <div className="mt-2"><Pills items={[...(v.amenities ?? []), ...(v.accessibility ?? [])]} /></div>
+                      )}
                     </li>
                   );
                 })}
