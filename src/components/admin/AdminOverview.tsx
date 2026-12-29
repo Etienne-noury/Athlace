@@ -104,7 +104,7 @@ export function AdminOverview({ onNavigate }: { onNavigate: (s: AdminSection) =>
       else if (r.status === 'draft') items.push({ at: r.created_at, tone: 'bg-muted-foreground/40', text: <><b>{r.name}</b> a commencé sa fiche</> });
     }
     for (const r of rows) {
-      if (r.last_scraped_on && r.clubs > 0) items.push({ at: `${r.last_scraped_on}T12:00:00`, tone: 'bg-bleu-athlace/50', text: <><b>{r.nom}</b> importée : {frNum.format(r.clubs)} clubs</> });
+      if (r.last_scraped_on && r.clubs > 0) items.push({ at: `${r.last_scraped_on}T12:00:00`, tone: 'bg-bleu-athlace/50', text: <><b>{r.nom}</b> lue : {frNum.format(r.clubs)} clubs</> });
       if (r.published_at) items.push({ at: r.published_at, tone: 'bg-lime', text: <><b>{r.nom}</b> publiée au public</> });
     }
     return items.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 8);

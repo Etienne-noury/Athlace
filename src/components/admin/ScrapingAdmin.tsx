@@ -93,7 +93,7 @@ export function ScrapingAdmin() {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
         <Kpi label={`Fédés en base (sur ${total})`} value={String(count('done'))} />
         <Kpi label="Clubs visibles" value={fr.format(rows.reduce((a, r) => a + r.clubs, 0))} />
-        <Kpi label={lastDate ? `Importées le ${fmtDate(lastDate)}` : 'Dernier lot'} value={String(lastBatch.length)} />
+        <Kpi label={lastDate ? `Lues le ${fmtDate(lastDate)}` : 'Dernier lot'} value={String(lastBatch.length)} />
         <Kpi label="En cours" value={String(ongoing.length)} />
         <Kpi label="Bloquées" value={String(count('blocked'))} alert />
         <Kpi label="Pas encore tentées" value={String(todo.length)} />
@@ -198,7 +198,7 @@ export function ScrapingAdmin() {
         <Input className="mt-3 max-w-sm" type="search" placeholder="Chercher une fédé, un sigle, un statut" value={search} onChange={(e) => setSearch(e.target.value)} />
         <div className="mt-3 max-h-[36rem] overflow-auto">
           <table className="w-full text-small">
-            <thead className="sticky top-0 bg-card"><tr className="text-left text-muted-foreground">{th('sigle', 'Sigle')}{th('nom', 'Fédération')}{th('categorie', 'Catégorie')}{th('status', 'Statut')}{th('clubs', 'Clubs', true)}{th('gps', 'Avec GPS', true)}{th('published', 'Publié')}</tr></thead>
+            <thead className="sticky top-0 bg-card"><tr className="text-left text-muted-foreground">{th('sigle', 'Sigle')}{th('nom', 'Fédération')}{th('categorie', 'Catégorie')}{th('status', 'Statut')}{th('clubs', 'Clubs', true)}{th('source_total', 'Sur leur site', true)}{th('gps', 'Avec GPS', true)}{th('last_scraped_on', 'Dernière lecture')}<th className="min-w-72 pr-4">Constat</th>{th('published', 'Publié')}</tr></thead>
             <tbody>
               {allRows.map((r) => (
                 <tr key={r.sigle} className="border-t border-border">
@@ -221,7 +221,10 @@ export function ScrapingAdmin() {
                       {fr.format(r.clubs)}
                     </div>
                   </td>
+                  <td className="py-2 pr-4 text-right tabular-nums">{r.source_total != null ? fr.format(r.source_total) : '-'}</td>
                   <td className="py-2 pr-4 text-right tabular-nums">{fr.format(r.gps)}</td>
+                  <td className="whitespace-nowrap py-2 pr-4">{r.last_scraped_on ? fmtDate(r.last_scraped_on) : '-'}</td>
+                  <td className="py-2 pr-4 text-muted-foreground">{r.check_note ?? '-'}</td>
                   <td className="py-2 pr-4">
                     {r.clubs > 0 ? (
                       <label className="inline-flex items-center gap-2 text-small">
