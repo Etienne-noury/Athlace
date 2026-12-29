@@ -39,7 +39,8 @@ FROM unnest(ARRAY['anon', 'authenticated']) r;
 SELECT p.proname
 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
 WHERE n.nspname = 'public' AND p.prosecdef
-  AND p.proname IN ('approve_submission', 'reject_submission', 'accept_federation_value', 'admin_scraping_stats')
+  AND p.proname IN ('approve_submission', 'reject_submission', 'accept_federation_value', 'admin_scraping_stats',
+                    'admin_set_club_verified', 'admin_federation_quality')
   AND pg_get_functiondef(p.oid) !~ 'has_role\(auth\.uid\(\)';
 
 -- T02, T13 : les tables d'administration ne s'écrivent qu'avec le rôle admin. Attendu : chaque policy contient has_role.
@@ -52,5 +53,11 @@ WHERE schemaname = 'public' AND tablename IN ('club_field_status', 'federation_p
 SET LOCAL ROLE anon;
 SELECT count(*) FILTER (WHERE g.email IS NOT NULL OR g.phone IS NOT NULL) AS contacts_visibles_anon
 FROM (SELECT id FROM public.clubs_public LIMIT 200) x, LATERAL public.get_club_contact(x.id) g;
+
+-- T14 : un visiteur ne lit que les fichiers club-media des clubs publiés (même règle que clubs_public). Attendu : 0.
+SELECT count(*) AS fichiers_lisibles_hors_clubs_publies
+FROM storage.objects o
+WHERE o.bucket_id = 'club-media'
+  AND NOT EXISTS (SELECT 1 FROM public.clubs_public cp WHERE cp.logo_url = o.name OR o.name = ANY (cp.photo_urls));
 
 ROLLBACK;
