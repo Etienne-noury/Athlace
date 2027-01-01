@@ -1,4 +1,4 @@
--- Vérifications de sécurité de la base (registre d'audit, tests T01 à T09 et T13), en lecture seule.
+-- Vérifications de sécurité de la base (registre d'audit, tests T01 à T09, T13, T14 et T16), en lecture seule.
 -- À lancer dans l'éditeur SQL de Lovable Cloud / Supabase. Chaque requête doit renvoyer le résultat indiqué.
 -- Aucune ne lit de données personnelles : seulement la structure (catalogues) et des comptes.
 BEGIN READ ONLY;
@@ -14,10 +14,12 @@ FROM pg_policies
 WHERE schemaname = 'public' AND cmd IN ('INSERT', 'UPDATE', 'DELETE', 'ALL')
   AND (coalesce(qual, '') = 'true' OR coalesce(with_check, '') = 'true');
 
--- T01 : vues publiques en lecture seule pour anon et authenticated. Attendu : aucune ligne.
+-- T01 / T16 : toutes les vues du schéma public sont en lecture seule pour anon et authenticated
+-- (une vue modifiable appartenant à postgres laisse écrire dans la table qu'elle lit, RLS comprise). Attendu : aucune ligne.
 SELECT table_name, grantee, privilege_type
 FROM information_schema.role_table_grants
-WHERE table_schema = 'public' AND table_name IN ('clubs_public', 'clubs_enriched_public')
+WHERE table_schema = 'public'
+  AND table_name IN (SELECT table_name FROM information_schema.views WHERE table_schema = 'public')
   AND grantee IN ('anon', 'authenticated') AND privilege_type <> 'SELECT';
 
 -- T08 : toute fonction SECURITY DEFINER a un search_path fixé. Attendu : aucune ligne.
@@ -59,5 +61,9 @@ SELECT count(*) AS fichiers_lisibles_hors_clubs_publies
 FROM storage.objects o
 WHERE o.bucket_id = 'club-media'
   AND NOT EXISTS (SELECT 1 FROM public.clubs_public cp WHERE cp.logo_url = o.name OR o.name = ANY (cp.photo_urls));
+
+-- T18 : téléversements plafonnés par compte (20 fichiers club-media, 3 avatars). Attendu : aucune ligne.
+SELECT policyname FROM pg_policies
+WHERE schemaname = 'storage' AND tablename = 'objects' AND cmd = 'INSERT' AND coalesce(with_check, '') !~ 'count';
 
 ROLLBACK;

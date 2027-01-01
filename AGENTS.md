@@ -28,6 +28,7 @@
 - La carte et la recherche par lieu lisent `club_points_public` (une ligne par pin), pas `clubs_public` (une ligne par club).
 - `club_extra_pins` est calculée par `private.refresh_club_pins` (déclencheurs sur `club_venues` et `clubs`) : lieux regroupés à moins de 2 km, ou 5 km dans la même ville. Ne pas la remplir à la main.
 - Si des colonnes sont ajoutées à `clubs_public`, recréer aussi `club_points_public` (voir `docs/sql/0059_club_pins_by_venue.sql`).
+- Toute vue créée ou recréée dans `public` reçoit par défaut INSERT, UPDATE et DELETE pour `anon` et `authenticated` : juste après, exécuter `REVOKE ALL ON public.<vue> FROM PUBLIC, anon, authenticated; GRANT SELECT ON public.<vue> TO anon, authenticated;`. Sinon n'importe quel visiteur peut écrire dans la table lue par la vue, en passant outre la RLS (failles du 06/11 et du 01/01).
 
 ## Données de clubs
 - Ce dépôt est public : ne jamais y mettre d'emails ni de téléphones de clubs. Les données se chargent directement en base.

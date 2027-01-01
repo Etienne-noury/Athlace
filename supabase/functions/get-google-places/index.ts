@@ -3,6 +3,7 @@
 // Returns gracefully nulled fields if the connector isn't configured or the place isn't found.
 
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { requireAdmin } from '../_shared/require-admin.ts';
 
 const GATEWAY_URL = 'https://connector-gateway.lovable.dev/google_maps';
 
@@ -27,9 +28,14 @@ const EMPTY: PlacesResult = {
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
+  // Réservée aux admins (audit du 01/01/2027) : chaque appel est facturé par Google, et la clé publique
+  // Supabase suffisait à l'appeler en boucle. Seule l'ancienne page foot (/football-club-old) s'en servait.
+  const authError = await requireAdmin(req, corsHeaders);
+  if (authError) return authError;
+
   try {
     const { clubNom, ville } = await req.json().catch(() => ({}));
-    // Validation stricte : fonction appelable par tout visiteur, chaque appel est facturé par Google.
+    // Validation stricte : chaque appel est facturé par Google.
     const isValidText = (v: unknown, max: number) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
     if (!isValidText(clubNom, 150) || (ville != null && ville !== '' && !isValidText(ville, 100))) {
       return new Response(JSON.stringify({ error: 'clubNom is required' }), {

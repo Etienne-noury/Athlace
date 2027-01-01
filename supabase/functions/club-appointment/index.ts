@@ -69,6 +69,16 @@ Deno.serve(async (req) => {
     if (countError) throw countError;
     if ((count ?? 0) > 0) return respond({ error: 'Merci de patienter avant une nouvelle demande' }, 429);
 
+    // Plafond global (audit du 01/01/2027) : le délai par adresse se contourne en changeant d'e-mail.
+    // Au-delà de 20 demandes en 10 minutes, toutes adresses confondues, la fonction refuse.
+    const recent = new Date(Date.now() - 10 * 60_000).toISOString();
+    const { count: recentCount, error: recentError } = await db
+      .from('club_waitlist')
+      .select('id', { count: 'exact', head: true })
+      .gte('created_at', recent);
+    if (recentError) throw recentError;
+    if ((recentCount ?? 0) >= 20) return respond({ error: 'Trop de demandes en ce moment, réessayez dans quelques minutes' }, 429);
+
     const { data, error } = await db
       .from('club_waitlist')
       .insert({
