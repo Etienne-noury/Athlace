@@ -14,6 +14,7 @@ const ADMIN_FUNCTIONS = [
   'check-club-positions',
   'enrich-from-es',
   'geocode-clubs',
+  'get-google-places',
   'import-clubs',
   'import-equipements',
   'import-rna',
@@ -25,7 +26,6 @@ const NON_ADMIN_FUNCTIONS: Record<string, string> = {
   'auth-email-hook': 'appelée par Supabase Auth, signature du hook vérifiée',
   'club-appointment': 'formulaire public de rendez-vous, validé et limité',
   'delete-account': "supprime uniquement le compte de l'utilisateur connecté",
-  'get-google-places': 'JWT exigé (verify_jwt = true)',
   'preview-transactional-email': 'protégée par LOVABLE_API_KEY',
 };
 
