@@ -414,6 +414,13 @@
       "when": 1798560060000,
       "tag": "0064_views_read_only",
       "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1798560120000,
+      "tag": "0065_storage_upload_caps",
+      "breakpoints": true
     }
   ]
 }
