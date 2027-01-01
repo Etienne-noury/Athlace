@@ -62,4 +62,8 @@ FROM storage.objects o
 WHERE o.bucket_id = 'club-media'
   AND NOT EXISTS (SELECT 1 FROM public.clubs_public cp WHERE cp.logo_url = o.name OR o.name = ANY (cp.photo_urls));
 
+-- T18 : téléversements plafonnés par compte (20 fichiers club-media, 3 avatars). Attendu : aucune ligne.
+SELECT policyname FROM pg_policies
+WHERE schemaname = 'storage' AND tablename = 'objects' AND cmd = 'INSERT' AND coalesce(with_check, '') !~ 'count';
+
 ROLLBACK;
