@@ -24,6 +24,1283 @@ export interface DisciplineFiche {
 }
 
 export const DISCIPLINE_FICHES: Record<string, DisciplineFiche> = {
+  "basketball--basket-5x5": {
+    "jeu": [
+      "Deux équipes de cinq joueurs sur un terrain complet, avec deux paniers.",
+      "Un match dure 4 × 10 minutes chez les adultes.",
+      "Panier : 2 points, ou 3 points derrière la ligne à 3 points ; 1 point par lancer franc.",
+      "On dribble pour avancer ; on a 24 secondes pour tirer à chaque attaque.",
+      "Cinq fautes personnelles et le joueur sort du match."
+    ],
+    "toBuy": [
+      "Chaussures de basket",
+      "Short et t-shirt d'entraînement"
+    ],
+    "provided": [
+      "Maillots de match",
+      "Ballons",
+      "Gymnase"
+    ],
+    "bienfaits": [
+      "Explosivité et cardio",
+      "Adresse",
+      "Esprit d'équipe",
+      "Prise de décision"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation ; une bonne paire de chaussures de basket est l'achat principal."
+    },
+    "niveaux": [
+      "Mini-basket pour les plus jeunes, puis catégories U11 à seniors.",
+      "Départemental, régional ou national selon le niveau.",
+      "Loisir possible sans compétition."
+    ],
+    "progression": {
+      "marches": [
+        "Championnats départementaux.",
+        "Championnats régionaux.",
+        "Nationale 3, 2 et 1.",
+        "Ligues professionnelles masculines et féminines.",
+        "Équipes de France : Euro, Coupe du monde et Jeux olympiques."
+      ],
+      "aCote": [
+        "Coupes de France, dont la Coupe de France Robert Busnel et la Coupe de France Joë Jaunay."
+      ]
+    },
+    "sources": [
+      {
+        "label": "Fédération française de basketball (FFBB)",
+        "url": "https://www.ffbb.com"
+      },
+      {
+        "label": "FIBA : règles officielles du basketball",
+        "url": "https://about.fiba.basketball"
+      }
+    ]
+  },
+  "basketball--basket-3x3": {
+    "jeu": [
+      "Trois contre trois plus un remplaçant, sur un demi-terrain avec un seul panier.",
+      "Un match dure 10 minutes, ou s'arrête dès qu'une équipe marque 21 points.",
+      "Panier : 1 point à l'intérieur de l'arc, 2 points derrière.",
+      "12 secondes pour tirer ; pas de pause après un panier.",
+      "À égalité, la première équipe qui marque 2 points gagne."
+    ],
+    "toBuy": [
+      "Chaussures de basket"
+    ],
+    "provided": [
+      "Ballons de 3x3",
+      "Terrain"
+    ],
+    "bienfaits": [
+      "Explosivité",
+      "Un contre un",
+      "Cardio",
+      "Esprit d'équipe"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation, ou inscription aux tournois."
+    },
+    "niveaux": [
+      "Tournois ouverts à tous, du loisir à l'élite.",
+      "Classement individuel des joueurs.",
+      "Équipes féminines, masculines ou mixtes selon les tournois."
+    ],
+    "progression": {
+      "marches": [
+        "Tournois homologués.",
+        "Championnat de clubs 3x3.",
+        "Superleague 3x3 FFBB.",
+        "Équipes de France 3x3 : Coupe du monde et Jeux olympiques."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FIBA : le basket 3x3",
+        "url": "https://about.fiba.basketball/fr/our-sport/3x3-basketball"
+      },
+      {
+        "label": "FFBB : règlement officiel du 3x3, tableau de synthèse",
+        "url": "https://www.3x3ffbb.com/uploads/media/default/0001/01/9518fb56ae894f8d3ee4c22602e50b25f11ca8d4.pdf"
+      },
+      {
+        "label": "Fédération française de basketball (FFBB)",
+        "url": "https://www.ffbb.com"
+      }
+    ]
+  },
+  "basketball--micro-basket": {
+    "jeu": [
+      "Des séances de jeux pour les enfants de 3 à 5 ans.",
+      "On découvre le ballon : le lancer, le rouler, le faire rebondir.",
+      "On court, on saute, on se repère dans l'espace.",
+      "Les contacts sont limités et le matériel est adapté à la taille des enfants.",
+      "Un animateur formé au Micro Basket encadre les séances."
+    ],
+    "toBuy": [
+      "Tenue de sport",
+      "Baskets"
+    ],
+    "provided": [
+      "Petits ballons",
+      "Paniers bas",
+      "Plots et cerceaux"
+    ],
+    "bienfaits": [
+      "Motricité",
+      "Coordination",
+      "Vivre en groupe",
+      "Plaisir de bouger"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club."
+    },
+    "niveaux": [
+      "De 3 à 5 ans.",
+      "Pas de compétition.",
+      "Passerelle vers le mini-basket."
+    ],
+    "progression": {
+      "marches": [],
+      "aCote": [
+        "Ensuite, le mini-basket prend le relais, dès 5-6 ans."
+      ],
+      "libre": true
+    },
+    "sources": [
+      {
+        "label": "FFBB : règlement particulier Micro Basket",
+        "url": "https://api.ffbb.com/assets/823fd2c3-1e3e-45dc-8f71-6a52f3dc44c3"
+      },
+      {
+        "label": "Fédération française de basketball (FFBB)",
+        "url": "https://www.ffbb.com"
+      }
+    ]
+  },
+  "basketball--basket-sante": {
+    "jeu": [
+      "Des exercices de basket adaptés : passes, tirs, déplacements.",
+      "Pas de saut et pas de contact.",
+      "Des ballons de tailles et de textures adaptées.",
+      "Trois niveaux de pratique selon la mobilité : debout ou assis.",
+      "Encadrement par des animateurs formés au Basket Santé."
+    ],
+    "toBuy": [
+      "Tenue de sport",
+      "Baskets"
+    ],
+    "provided": [
+      "Ballons adaptés",
+      "Paniers",
+      "Petit matériel"
+    ],
+    "bienfaits": [
+      "Mobilité",
+      "Coordination",
+      "Souffle",
+      "Lien social"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence ou titre de participation Basket Santé, et cotisation."
+    },
+    "niveaux": [
+      "Pratique debout ou assise selon la mobilité.",
+      "Sur avis médical si besoin.",
+      "Pas de compétition."
+    ],
+    "progression": {
+      "marches": [],
+      "aCote": [
+        "Pas de compétition : on progresse à son rythme."
+      ],
+      "libre": true
+    },
+    "sources": [
+      {
+        "label": "FFBB : règlement particulier Basket Santé",
+        "url": "https://api.ffbb.com/assets/58a7b2d1-4cb4-4a7c-bdd5-ee46a7d771a5"
+      },
+      {
+        "label": "Vidal Médicosport : basket-ball",
+        "url": "https://www.vidal.fr/sante/sport/infos-sport-medicosport-sante/29/basket-ball/"
+      }
+    ]
+  },
+  "basketball--basketonik": {
+    "jeu": [
+      "Chaque participant a son ballon.",
+      "On enchaîne dribbles, passes et mouvements de fitness.",
+      "La musique donne le rythme et l'intensité.",
+      "BaskeTonik Forme : une version en ateliers, à partir de 15 ans.",
+      "Encadrement par des coachs formés par la fédération."
+    ],
+    "toBuy": [
+      "Tenue de sport",
+      "Baskets",
+      "Bouteille d'eau"
+    ],
+    "provided": [
+      "Ballons",
+      "Sono",
+      "Petit matériel"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Coordination",
+      "Tonus",
+      "Bonne humeur"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club."
+    },
+    "niveaux": [
+      "Dès 13 ans pour BaskeTonik, 15 ans pour BaskeTonik Forme.",
+      "Aucun niveau de basket requis.",
+      "Pas de compétition."
+    ],
+    "progression": {
+      "marches": [],
+      "aCote": [
+        "Pas de compétition : on progresse à son rythme."
+      ],
+      "libre": true
+    },
+    "sources": [
+      {
+        "label": "FFBB : règlement particulier BaskeTonik et BaskeTonik Forme",
+        "url": "https://www.ffbb.com/sites/default/files/reglement_particulier_vxe_basketonik_et_basketonik_forme_vdef_4.pdf"
+      }
+    ]
+  },
+  "basketball--basket-inclusif": {
+    "jeu": [
+      "Des joueurs avec et sans handicap partagent le même terrain.",
+      "La pratique se fait debout, ou debout et en fauteuil selon le groupe.",
+      "Les règles s'adaptent : nombre de joueurs, dribble, contacts.",
+      "On apprend la règle par le jeu.",
+      "Encadrement par des animateurs formés."
+    ],
+    "toBuy": [
+      "Tenue de sport",
+      "Baskets"
+    ],
+    "provided": [
+      "Ballons",
+      "Fauteuils selon les clubs",
+      "Matériel adapté"
+    ],
+    "bienfaits": [
+      "Plaisir de jouer ensemble",
+      "Coordination",
+      "Confiance en soi",
+      "Lien social"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club."
+    },
+    "niveaux": [
+      "Dès 5 ans.",
+      "Handicap physique, mental ou sans handicap.",
+      "Pas de niveau requis."
+    ],
+    "progression": {
+      "marches": [],
+      "aCote": [
+        "Rencontres et tournois inclusifs entre clubs."
+      ],
+      "libre": true
+    },
+    "sources": [
+      {
+        "label": "Fédération française de basketball (FFBB)",
+        "url": "https://www.ffbb.com"
+      },
+      {
+        "label": "FFBB : conditions d'aptitude des pratiques Vivre Ensemble",
+        "url": "https://www.ffbb.com/sites/default/files/proces_verbeaux/annexe_02_-_2021-03-19_bf_5-comed_offres_vxe_definition_des_conditions_daptitude_medicale_-_vfin.pdf"
+      }
+    ]
+  },
+  "boxe-anglaise--boxe-educative-assaut": {
+    "jeu": [
+      "On touche l'adversaire sans chercher à porter des coups appuyés.",
+      "Les assauts se jouent aux points, sur la qualité technique et tactique.",
+      "Tout comportement violent est sanctionné.",
+      "Le casque et les gants protègent les deux boxeurs.",
+      "On apprend aussi à arbitrer et à juger."
+    ],
+    "toBuy": [
+      "Gants de boxe",
+      "Bandes",
+      "Protège-dents",
+      "Casque, plus tard"
+    ],
+    "provided": [
+      "Sacs de frappe",
+      "Ring ou aire d'assaut",
+      "Casques de prêt"
+    ],
+    "bienfaits": [
+      "Réflexes",
+      "Coordination",
+      "Cardio",
+      "Maîtrise de soi"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence BEA et cotisation ; gants, bandes et protège-dents sont les premiers achats."
+    },
+    "niveaux": [
+      "Licence dès 6 ans, sans limite d'âge.",
+      "Catégories par âge et par poids.",
+      "Compétitions réservées à certaines catégories d'âge."
+    ],
+    "progression": {
+      "marches": [
+        "Interclubs.",
+        "Championnats régionaux.",
+        "Critériums et championnats de France de boxe éducative assaut."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFBoxe : code sportif de la boxe éducative assaut 2025-2026",
+        "url": "https://www.ffboxe.com/wp-content/uploads/2025/12/Code-sportif-boxe-educative-assaut-2025-2026_01.pdf"
+      },
+      {
+        "label": "Vidal Médicosport : boxe anglaise",
+        "url": "https://www.vidal.fr/sante/sport/infos-sport-medicosport-sante/60/boxe-anglaise/"
+      }
+    ]
+  },
+  "boxe-anglaise--boxe-amateur": {
+    "jeu": [
+      "Les combats se disputent en trois rounds, sur un ring.",
+      "On marque en touchant franchement les zones permises, au-dessus de la ceinture.",
+      "Des juges désignent le vainqueur aux points, sauf si l'arbitre arrête le combat.",
+      "On combat par catégories de poids et d'âge.",
+      "Avant le combat, une étape de pré-combat prépare au contact."
+    ],
+    "toBuy": [
+      "Gants et bandes",
+      "Protège-dents",
+      "Coquille ou protège-poitrine",
+      "Casque selon les catégories"
+    ],
+    "provided": [
+      "Ring",
+      "Sacs et pattes d'ours"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Explosivité",
+      "Courage",
+      "Discipline"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence de boxe amateur avec examens médicaux, cotisation et équipement de protection."
+    },
+    "niveaux": [
+      "Licence amateur avec examens médicaux obligatoires.",
+      "Catégories de poids et d'âge.",
+      "Classement selon le nombre de combats."
+    ],
+    "progression": {
+      "marches": [
+        "Galas et combats régionaux.",
+        "Championnats régionaux.",
+        "Championnats de France de boxe amateur.",
+        "Équipe de France : championnats d'Europe et du monde.",
+        "Jeux olympiques."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFBoxe : règlements généraux",
+        "url": "https://www.ffboxe.com/wp-content/uploads/2026/02/FFBoxe_REGLEMENTS-GENERAUX_Validation_CD_2025-11-28.pdf"
+      },
+      {
+        "label": "Vidal Médicosport : boxe anglaise",
+        "url": "https://www.vidal.fr/sante/sport/infos-sport-medicosport-sante/60/boxe-anglaise/"
+      }
+    ]
+  },
+  "boxe-anglaise--boxe-professionnelle": {
+    "jeu": [
+      "Il faut une licence professionnelle et un livret sportif, avec des examens médicaux.",
+      "Les combats se disputent sans casque.",
+      "Leur durée va de 4 rounds pour les débutants à 12 rounds pour les championnats.",
+      "Victoire aux points, par arrêt de l'arbitre ou par KO.",
+      "La Ligue nationale de boxe professionnelle encadre les combats et les titres en France."
+    ],
+    "toBuy": [
+      "Gants et bandes",
+      "Protège-dents",
+      "Coquille"
+    ],
+    "provided": [
+      "Ring",
+      "Encadrement de l'entraîneur"
+    ],
+    "bienfaits": [
+      "Condition physique de haut niveau",
+      "Courage",
+      "Discipline",
+      "Mental"
+    ],
+    "budget": {
+      "niveau": 3,
+      "texte": "Licence professionnelle, suivi médical renforcé, préparation et encadrement : un vrai engagement."
+    },
+    "niveaux": [
+      "Boxeurs adultes, le plus souvent passés par l'amateur.",
+      "Suivi médical renforcé.",
+      "Renouvellement de licence encadré après 40 ans."
+    ],
+    "progression": {
+      "marches": [
+        "Premiers combats professionnels.",
+        "Championnat de France professionnel.",
+        "Titres européens.",
+        "Titres mondiaux."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFBoxe : code sportif de la boxe professionnelle 2025-2026",
+        "url": "https://www.ffboxe.com/wp-content/uploads/2025/12/Code-sportif-boxe-pro-2025-2026_01.pdf"
+      },
+      {
+        "label": "FFBoxe : règlements généraux",
+        "url": "https://www.ffboxe.com/wp-content/uploads/2026/02/FFBoxe_REGLEMENTS-GENERAUX_Validation_CD_2025-11-28.pdf"
+      }
+    ]
+  },
+  "boxe-anglaise--boxe-loisir": {
+    "jeu": [
+      "Échauffement : corde à sauter, déplacements, shadow boxing.",
+      "Travail des coups au sac et aux pattes d'ours.",
+      "Exercices de défense : esquives, parades, garde.",
+      "Assauts à la touche, sans chercher à frapper fort.",
+      "Renforcement musculaire et cardio en fin de séance."
+    ],
+    "toBuy": [
+      "Gants de boxe",
+      "Bandes",
+      "Protège-dents"
+    ],
+    "provided": [
+      "Sacs de frappe",
+      "Pattes d'ours",
+      "Cordes à sauter"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Tonus",
+      "Défoulement",
+      "Confiance en soi"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence loisir et cotisation, plus gants, bandes et protège-dents."
+    },
+    "niveaux": [
+      "Ados et adultes.",
+      "Débutants bienvenus.",
+      "Passerelle possible vers la boxe éducative ou amateur."
+    ],
+    "progression": {
+      "marches": [],
+      "aCote": [
+        "Pas de compétition : on progresse à son rythme, et l'on peut passer ensuite à la boxe éducative assaut."
+      ],
+      "libre": true
+    },
+    "sources": [
+      {
+        "label": "FFBoxe : règlements généraux",
+        "url": "https://www.ffboxe.com/wp-content/uploads/2026/02/FFBoxe_REGLEMENTS-GENERAUX_Validation_CD_2025-11-28.pdf"
+      },
+      {
+        "label": "Vidal Médicosport : boxe anglaise",
+        "url": "https://www.vidal.fr/sante/sport/infos-sport-medicosport-sante/60/boxe-anglaise/"
+      }
+    ]
+  },
+  "boxe-anglaise--aeroboxe": {
+    "jeu": [
+      "On enchaîne les gestes de la boxe : directs, crochets, esquives, jeux de jambes.",
+      "Les mouvements sont chorégraphiés, en musique.",
+      "Aucune opposition : chacun boxe dans le vide ou face au miroir.",
+      "Les séances visent le cardio ou le renforcement musculaire.",
+      "Encadrement par un animateur aéroboxe diplômé par la fédération."
+    ],
+    "toBuy": [
+      "Tenue de sport",
+      "Baskets de fitness",
+      "Gants légers selon les cours"
+    ],
+    "provided": [
+      "Sono",
+      "Salle"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Coordination",
+      "Tonus",
+      "Bonne humeur"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence aéroboxe et cotisation au club."
+    },
+    "niveaux": [
+      "Accessible à tous les âges.",
+      "Aucun niveau de boxe requis.",
+      "Pas de compétition."
+    ],
+    "progression": {
+      "marches": [],
+      "aCote": [
+        "Pas de compétition : on progresse à son rythme."
+      ],
+      "libre": true
+    },
+    "sources": [
+      {
+        "label": "FFBoxe : formation d'animateur aéroboxe",
+        "url": "https://www.ffboxe.com/wp-content/uploads/2026/07/Fiche-formation-Animateur-aeroboxe-2026.pdf"
+      },
+      {
+        "label": "Vidal Médicosport : boxe anglaise",
+        "url": "https://www.vidal.fr/sante/sport/infos-sport-medicosport-sante/60/boxe-anglaise/"
+      }
+    ]
+  },
+  "canoe-kayak--descente": {
+    "jeu": [
+      "Départ un par un : chaque bateau s'élance seul et le temps compte du départ à l'arrivée. Les mieux classés partent en dernier.",
+      "Classique : une seule manche de plus de 5 minutes, sur un long parcours de rivière.",
+      "Sprint : un parcours court, de 30 secondes à 2 minutes, couru en deux manches.",
+      "Lis la rivière : suis la veine d'eau la plus rapide et évite rochers et rouleaux. Il n'y a pas de portes, contrairement au slalom.",
+      "Mass-start et course par équipes de trois bateaux complètent le programme des championnats de France."
+    ],
+    "toBuy": [
+      "Chaussons fermés",
+      "Combinaison néoprène",
+      "Anorak d'eau vive"
+    ],
+    "provided": [
+      "Bateau de descente",
+      "Pagaie",
+      "Casque",
+      "Gilet d'aide à la flottabilité",
+      "Jupe"
+    ],
+    "bienfaits": [
+      "Endurance sur les classiques",
+      "Explosivité sur les sprints",
+      "Lecture de la rivière",
+      "Gainage et équilibre"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, qui prête le matériel pour débuter. Les compétiteurs finissent souvent par acheter leur propre bateau de descente."
+    },
+    "niveaux": [
+      "Pagaies couleurs : la pagaie verte est le minimum pour courir en interrégional et en national.",
+      "Catégories d'âge : U15, U18, U21, puis M22 et masters.",
+      "Deux formats à travailler : la classique pour l'endurance, le sprint pour l'explosivité."
+    ],
+    "progression": {
+      "marches": [
+        "Courses régionales et championnat régional.",
+        "Courses interrégionales, ouvertes sans sélection.",
+        "Courses nationales, selon ton rang au classement national.",
+        "Championnats de France : sprint, classique, mass-start et par équipes.",
+        "Équipe de France : Coupes du monde et championnats du monde."
+      ],
+      "aCote": [
+        "Coupe de France : un classement sur l'année, des interrégionales à la finale.",
+        "Classement des clubs en divisions : Nationale 1, 2, 3 et Régionale."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFCK : règlement sportif Descente 2023-2026",
+        "url": "https://www.ffck.org/wp-content/uploads/2022/12/RS_2023_2026_Descente_website.pdf"
+      },
+      {
+        "label": "Fédération internationale de canoë (ICF)",
+        "url": "https://www.canoeicf.com"
+      }
+    ]
+  },
+  "canoe-kayak--sprint-course-en-ligne": {
+    "jeu": [
+      "Huit bateaux s'alignent, chacun dans son couloir, sur eau calme.",
+      "Distances olympiques : 200 m, 500 m et 1 000 m.",
+      "Kayak : assis, pagaie double. Canoë : à genou, pagaie simple d'un seul côté.",
+      "On court seul ou en équipage de 2 ou 4.",
+      "Séries, demi-finales puis finales : le premier sur la ligne gagne."
+    ],
+    "toBuy": [
+      "Tenue de sport légère",
+      "Chaussures d'eau"
+    ],
+    "provided": [
+      "Kayaks et canoës de course",
+      "Pagaies",
+      "Gilet pour débuter"
+    ],
+    "bienfaits": [
+      "Explosivité",
+      "Endurance",
+      "Gainage et équilibre",
+      "Force du haut du corps"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, qui prête bateau, pagaie et protections pour débuter."
+    },
+    "niveaux": [
+      "Pagaies couleurs pour valider les étapes techniques.",
+      "Catégories d'âge des U9 aux masters.",
+      "Les bateaux de course demandent un bon équilibre : on commence sur des bateaux plus stables."
+    ],
+    "progression": {
+      "marches": [
+        "Courses régionales.",
+        "Courses nationales et championnats de France.",
+        "Équipe de France : Coupes du monde, championnats d'Europe et du monde.",
+        "Jeux olympiques."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFCK : règlements sportifs 2023-2026",
+        "url": "https://www.ffck.org"
+      },
+      {
+        "label": "Fédération internationale de canoë (ICF)",
+        "url": "https://www.canoeicf.com"
+      },
+      {
+        "label": "Paris.fr : le canoë-kayak, une histoire de position et de pagaie",
+        "url": "https://www.paris.fr/pages/le-canoe-kayak-une-histoire-de-position-et-de-pagaie-27806"
+      }
+    ]
+  },
+  "canoe-kayak--slalom": {
+    "jeu": [
+      "Le parcours fait environ 400 m en eau vive, avec 18 à 25 portes numérotées.",
+      "Portes vertes : on les passe dans le sens du courant. Portes rouges : en le remontant.",
+      "Une touche ajoute 2 secondes, une porte manquée 50 secondes.",
+      "Le résultat : temps du parcours plus pénalités.",
+      "Le kayak cross, autre format du slalom, met quatre bateaux en course ensemble."
+    ],
+    "toBuy": [
+      "Chaussons fermés",
+      "Combinaison néoprène"
+    ],
+    "provided": [
+      "Bateau de slalom",
+      "Pagaie",
+      "Casque",
+      "Gilet",
+      "Jupe"
+    ],
+    "bienfaits": [
+      "Lecture de l'eau",
+      "Précision",
+      "Explosivité",
+      "Gainage"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, qui prête bateau, pagaie et protections pour débuter."
+    },
+    "niveaux": [
+      "Pagaies couleurs pour progresser en eau vive.",
+      "Catégories des U11 aux masters.",
+      "Kayak monoplace ou canoë monoplace."
+    ],
+    "progression": {
+      "marches": [
+        "Courses régionales.",
+        "Courses nationales et championnats de France.",
+        "Équipe de France : Coupes du monde, championnats d'Europe et du monde.",
+        "Jeux olympiques, slalom et kayak cross."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFCK : règlement sportif Slalom 2023-2026",
+        "url": "https://www.ffck.org/wp-content/uploads/2023/01/RS_2023_2026_Slalom_website-v2.pdf"
+      },
+      {
+        "label": "Ministère des Sports : slalom",
+        "url": "https://www.sports.gouv.fr/slalom-358"
+      },
+      {
+        "label": "Fédération internationale de canoë (ICF)",
+        "url": "https://www.canoeicf.com"
+      }
+    ]
+  },
+  "canoe-kayak--kayak-polo": {
+    "jeu": [
+      "Deux équipes de cinq joueurs en kayak s'affrontent sur un bassin d'environ 35 m.",
+      "Les buts (1 m sur 1,5 m) sont suspendus au-dessus de l'eau.",
+      "On passe le ballon à la main, on peut le jouer à la pagaie.",
+      "Le gardien protège son but avec sa pagaie levée.",
+      "Un match dure 2 × 10 minutes, avec 1 minute maximum pour tirer à chaque attaque."
+    ],
+    "toBuy": [
+      "Tenue de bain ou combinaison"
+    ],
+    "provided": [
+      "Kayak de polo",
+      "Pagaie",
+      "Casque à grille",
+      "Gilet de protection",
+      "Ballon"
+    ],
+    "bienfaits": [
+      "Esprit d'équipe",
+      "Équilibre",
+      "Réflexes",
+      "Endurance"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, qui prête bateau, pagaie et protections pour débuter."
+    },
+    "niveaux": [
+      "Catégories jeunes à masters.",
+      "Équipes féminines, masculines ou mixtes selon les niveaux.",
+      "Pratique possible toute l'année en piscine."
+    ],
+    "progression": {
+      "marches": [
+        "Championnats régionaux.",
+        "Championnats de France par divisions.",
+        "Équipe de France : championnats d'Europe et du monde."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFCK : règlement sportif Kayak-polo 2023-2026",
+        "url": "https://www.ffck.org/wp-content/uploads/2023/12/RS_2023_2026_Kayak_Polo_website-v4.pdf"
+      },
+      {
+        "label": "Ministère des Sports : kayak-polo",
+        "url": "https://www.sports.gouv.fr/kayak-polo-353"
+      },
+      {
+        "label": "Fédération internationale de canoë (ICF)",
+        "url": "https://www.canoeicf.com"
+      }
+    ]
+  },
+  "canoe-kayak--freestyle": {
+    "jeu": [
+      "On se place dans un rouleau ou une vague d'eau vive, sans avancer.",
+      "On enchaîne des figures : rotations, saltos, sauts hors de l'eau.",
+      "En compétition, un run dure 45 secondes.",
+      "Des juges notent chaque figure selon sa difficulté, son amplitude et le style.",
+      "Les meilleurs placent une quinzaine de figures par run."
+    ],
+    "toBuy": [
+      "Chaussons",
+      "Combinaison néoprène",
+      "Bateau de freestyle, plus tard"
+    ],
+    "provided": [
+      "Bateau de freestyle",
+      "Casque",
+      "Gilet",
+      "Jupe"
+    ],
+    "bienfaits": [
+      "Équilibre",
+      "Gainage",
+      "Lecture de l'eau",
+      "Créativité"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation ; le club prête le matériel au début, mais les pratiquants réguliers achètent souvent leur propre bateau."
+    },
+    "niveaux": [
+      "Il faut maîtriser l'esquimautage, se retourner sous l'eau et se remettre droit.",
+      "Kayak ou canoë.",
+      "Compétitions jeunes et adultes."
+    ],
+    "progression": {
+      "marches": [
+        "Rencontres et compétitions régionales.",
+        "Championnats de France.",
+        "Équipe de France : championnats d'Europe et du monde."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFCK : règlement sportif Freestyle 2023-2026",
+        "url": "https://www.ffck.org/wp-content/uploads/2023/02/RS-2023-2026-FREE-website.pdf"
+      },
+      {
+        "label": "Ministère des Sports : freestyle",
+        "url": "https://www.sports.gouv.fr/freestyle-352"
+      }
+    ]
+  },
+  "canoe-kayak--marathon": {
+    "jeu": [
+      "Départ groupé : tous les bateaux partent ensemble.",
+      "On enchaîne plusieurs boucles sur eau calme.",
+      "Entre les boucles, portage : on sort de l'eau et on court en portant son bateau.",
+      "On peut naviguer dans la vague d'un autre bateau pour économiser ses forces.",
+      "Le premier à franchir la ligne gagne ; il existe aussi un format court, la short race."
+    ],
+    "toBuy": [
+      "Chaussures légères pour les portages",
+      "Tenue de course"
+    ],
+    "provided": [
+      "Kayak ou canoë de course",
+      "Pagaie"
+    ],
+    "bienfaits": [
+      "Endurance",
+      "Stratégie de course",
+      "Force du haut du corps",
+      "Mental"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, qui prête bateau, pagaie et protections pour débuter."
+    },
+    "niveaux": [
+      "Kayak ou canoë, solo ou biplace.",
+      "Catégories jeunes à masters.",
+      "Une bonne base en course en ligne aide beaucoup."
+    ],
+    "progression": {
+      "marches": [
+        "Courses régionales.",
+        "Championnats de France.",
+        "Équipe de France : championnats d'Europe et du monde."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFCK : règlement sportif Course en ligne, Marathon et Paracanoë",
+        "url": "https://www.ffck.org"
+      },
+      {
+        "label": "Fédération internationale de canoë (ICF)",
+        "url": "https://www.canoeicf.com"
+      }
+    ]
+  },
+  "canoe-kayak--ocean-racing": {
+    "jeu": [
+      "On pagaie en mer, sur des bateaux longs et rapides : surfski, kayak de mer ou va'a.",
+      "Le surfski est un kayak sur lequel on est assis dessus, pas dedans : on remonte vite après une chute.",
+      "Les courses relient souvent deux points de la côte.",
+      "L'art est de surfer la houle pour accélérer.",
+      "Le championnat de France est ouvert à partir des U15."
+    ],
+    "toBuy": [
+      "Gilet adapté à la mer",
+      "Leash pour rester relié au bateau",
+      "Tenue adaptée à la météo"
+    ],
+    "provided": [
+      "Surfski ou va'a du club",
+      "Pagaie"
+    ],
+    "bienfaits": [
+      "Endurance",
+      "Lecture de la mer",
+      "Équilibre",
+      "Plaisir du large"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence, cotisation et équipement de sécurité en mer. Un surfski personnel est un vrai budget."
+    },
+    "niveaux": [
+      "Il faut être à l'aise en mer et savoir remonter sur son bateau.",
+      "Catégories des U15 aux masters.",
+      "Sorties encadrées pour débuter."
+    ],
+    "progression": {
+      "marches": [
+        "Courses régionales en mer.",
+        "Championnat de France d'ocean racing.",
+        "Compétitions internationales et championnats du monde."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFCK : règlement sportif Ocean racing 2023-2026",
+        "url": "https://www.ffck.org/wp-content/uploads/2023/02/RS_2023_2026_OCR_website.pdf"
+      },
+      {
+        "label": "Fédération internationale de canoë (ICF)",
+        "url": "https://www.canoeicf.com"
+      }
+    ]
+  },
+  "canoe-kayak--va-a": {
+    "jeu": [
+      "La pirogue a un balancier sur le côté qui la rend stable.",
+      "On pagaie d'un seul côté avec une pagaie simple, en changeant de côté au signal.",
+      "V1 : la pirogue individuelle. V6 : six pagayeurs synchronisés.",
+      "Courses de vitesse sur eau calme ou longues distances en mer.",
+      "Dans le V6, le barreur à l'arrière dirige la pirogue."
+    ],
+    "toBuy": [
+      "Tenue légère",
+      "Chaussures d'eau"
+    ],
+    "provided": [
+      "Pirogues V1 et V6",
+      "Pagaies",
+      "Gilets"
+    ],
+    "bienfaits": [
+      "Endurance",
+      "Synchronisation",
+      "Esprit d'équipe",
+      "Force du haut du corps"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club, qui prête bateau, pagaie et protections pour débuter."
+    },
+    "niveaux": [
+      "Accessible dès les premières séances grâce au balancier.",
+      "Catégories jeunes à masters.",
+      "Pratique très répandue en Polynésie et dans les Outre-mer."
+    ],
+    "progression": {
+      "marches": [
+        "Courses régionales.",
+        "Championnats de France de va'a.",
+        "Championnats du monde de va'a."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFCK : règlements sportifs 2023-2026",
+        "url": "https://www.ffck.org"
+      }
+    ]
+  },
+  "canoe-kayak--dragon-boat": {
+    "jeu": [
+      "Vingt pagayeurs sur deux rangées, un batteur à l'avant, un barreur à l'arrière.",
+      "Le batteur donne le rythme au tambour ; tout l'équipage pagaie en même temps.",
+      "Le barreur, debout à l'arrière, dirige le bateau.",
+      "Courses sur 200 m, 500 m et 2 000 m.",
+      "Il existe aussi un bateau de dix pagayeurs, le DB10."
+    ],
+    "toBuy": [
+      "Tenue de sport",
+      "Chaussures d'eau"
+    ],
+    "provided": [
+      "Dragon boat",
+      "Pagaies",
+      "Gilets"
+    ],
+    "bienfaits": [
+      "Esprit d'équipe",
+      "Synchronisation",
+      "Cardio",
+      "Convivialité"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation : le bateau et les pagaies appartiennent au club."
+    },
+    "niveaux": [
+      "Équipages mixtes, jeunes ou masters.",
+      "Débutants bienvenus.",
+      "Rôles possibles : pagayeur, batteur, barreur."
+    ],
+    "progression": {
+      "marches": [
+        "Courses régionales.",
+        "Championnat de France de dragon boat.",
+        "Équipe de France : championnats d'Europe et du monde."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFCK : règlement sportif Dragon boat 2023-2026",
+        "url": "https://www.ffck.org/wp-content/uploads/2022/12/RS_2023_2026_Dragon-Boat_website.pdf"
+      },
+      {
+        "label": "Ministère des Sports : dragon boat",
+        "url": "https://www.sports.gouv.fr/dragon-boat-349"
+      }
+    ]
+  },
+  "canoe-kayak--waveski-surfing": {
+    "jeu": [
+      "On est assis sur une planche courte, sanglé à la taille, pieds calés.",
+      "On rame avec une pagaie double pour passer la barre et prendre les vagues.",
+      "On surfe la vague en enchaînant virages et manœuvres.",
+      "En compétition, des juges notent le choix des vagues et les manœuvres.",
+      "On pratique sur les mêmes spots que le surf."
+    ],
+    "toBuy": [
+      "Combinaison néoprène",
+      "Casque",
+      "Waveski, plus tard"
+    ],
+    "provided": [
+      "Waveski du club",
+      "Pagaie",
+      "Gilet"
+    ],
+    "bienfaits": [
+      "Lecture de la mer",
+      "Équilibre",
+      "Gainage",
+      "Sensations"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence, cotisation et combinaison ; un waveski personnel vient ensuite."
+    },
+    "niveaux": [
+      "Il faut être à l'aise dans les vagues et savoir esquimauter.",
+      "Ados et adultes.",
+      "Pratique loisir ou compétition."
+    ],
+    "progression": {
+      "marches": [
+        "Compétitions régionales.",
+        "Championnat de France de waveski surfing.",
+        "Championnats du monde."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFCK : règlement sportif Waveski surfing 2023-2026",
+        "url": "https://www.ffck.org/wp-content/uploads/2023/05/RS_2023_2026_WAS_website.pdf"
+      }
+    ]
+  },
+  "canoe-kayak--rafting": {
+    "jeu": [
+      "Un équipage de 4 ou 6 pagayeurs dans un bateau gonflable, le raft.",
+      "Chacun pagaie d'un côté, avec une pagaie simple.",
+      "Le barreur, à l'arrière, donne les ordres et dirige.",
+      "On descend les rapides en suivant les veines d'eau.",
+      "En compétition : sprint, slalom et descente."
+    ],
+    "toBuy": [
+      "Chaussures fermées",
+      "Combinaison néoprène"
+    ],
+    "provided": [
+      "Raft",
+      "Pagaies",
+      "Casques",
+      "Gilets"
+    ],
+    "bienfaits": [
+      "Esprit d'équipe",
+      "Sensations",
+      "Lecture de la rivière",
+      "Cardio"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation ; tout le matériel collectif est fourni par le club."
+    },
+    "niveaux": [
+      "Loisir : accessible avec un encadrement qualifié.",
+      "Compétition : équipages entraînés en eau vive.",
+      "Équipes féminines, masculines ou mixtes."
+    ],
+    "progression": {
+      "marches": [
+        "Compétitions régionales.",
+        "Championnats de France de rafting.",
+        "Championnats d'Europe et du monde."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFCK : règlements sportifs 2023-2026",
+        "url": "https://www.ffck.org"
+      }
+    ]
+  },
+  "canoe-kayak--stand-up-paddle": {
+    "jeu": [
+      "On commence à genoux sur la planche, puis on se met debout.",
+      "La pagaie simple à long manche se plonge loin devant, près de la planche.",
+      "On change de côté pour aller droit.",
+      "Le leash relie la cheville à la planche en cas de chute.",
+      "On se balade sur lac, rivière ou mer, en groupe encadré."
+    ],
+    "toBuy": [
+      "Tenue légère ou combinaison selon la saison"
+    ],
+    "provided": [
+      "Planche",
+      "Pagaie",
+      "Leash",
+      "Gilet"
+    ],
+    "bienfaits": [
+      "Équilibre",
+      "Gainage",
+      "Plein air",
+      "Détente"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club ; une planche gonflable personnelle peut venir ensuite."
+    },
+    "niveaux": [
+      "Il faut savoir nager.",
+      "Débutants bienvenus.",
+      "Sorties encadrées par le club."
+    ],
+    "progression": {
+      "aCote": [
+        "Courses de stand up paddle en eau calme, en eau vive et en mer pour ceux qui veulent."
+      ],
+      "libre": true,
+      "marches": []
+    },
+    "sources": [
+      {
+        "label": "FFCK : règlements sportifs 2023-2026",
+        "url": "https://www.ffck.org"
+      },
+      {
+        "label": "Vidal : canoë-kayak et sports de pagaie",
+        "url": "https://www.vidal.fr/sante/sport/infos-sport-medicosport-sante/48/canoe-kayak-et-sports-de-pagaie/"
+      }
+    ]
+  },
+  "canoe-kayak--randonnee-nautique": {
+    "jeu": [
+      "On se balade en canoë ou en kayak sur une rivière calme, un lac ou le long des côtes.",
+      "On apprend les bases : avancer droit, tourner, s'arrêter, débarquer.",
+      "On lit l'eau pour éviter branches et rochers.",
+      "Sorties à la journée, ou itinérance de plusieurs jours avec bivouac.",
+      "Les affaires restent au sec dans des bidons étanches."
+    ],
+    "toBuy": [
+      "Tenue qui peut se mouiller",
+      "Chaussures d'eau",
+      "Chapeau et crème solaire"
+    ],
+    "provided": [
+      "Canoës et kayaks",
+      "Pagaies",
+      "Gilets",
+      "Bidons étanches"
+    ],
+    "bienfaits": [
+      "Plein air",
+      "Découverte de la nature",
+      "Endurance douce",
+      "Convivialité"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation : le club fournit bateaux et sécurité."
+    },
+    "niveaux": [
+      "Il faut savoir nager.",
+      "Débutants, familles et seniors bienvenus.",
+      "Itinérances pour les plus expérimentés."
+    ],
+    "progression": {
+      "aCote": [
+        "Pas de compétition : on progresse vers des parcours plus longs ou plus engagés."
+      ],
+      "libre": true,
+      "marches": []
+    },
+    "sources": [
+      {
+        "label": "FFCK : règlements sportifs 2023-2026",
+        "url": "https://www.ffck.org"
+      }
+    ]
+  },
+  "canoe-kayak--kayak-sante": {
+    "jeu": [
+      "Échauffement à terre, puis navigation sur eau calme.",
+      "Des bateaux larges et stables, adaptés aux débutants.",
+      "Exercices de mobilité, de souffle et de renforcement en pagayant.",
+      "Chacun va à son rythme, avec des pauses.",
+      "Encadrement par des éducateurs formés au sport santé."
+    ],
+    "toBuy": [
+      "Tenue qui peut se mouiller",
+      "Chaussures d'eau"
+    ],
+    "provided": [
+      "Bateaux stables",
+      "Pagaies",
+      "Gilets"
+    ],
+    "bienfaits": [
+      "Souffle",
+      "Mobilité des épaules et du dos",
+      "Bien-être",
+      "Lien social"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation ; tout le matériel est fourni."
+    },
+    "niveaux": [
+      "Accessible sur avis médical, y compris en sport sur ordonnance.",
+      "Débutants bienvenus.",
+      "Pratique douce et encadrée."
+    ],
+    "progression": {
+      "aCote": [
+        "Pas de compétition : on progresse à son rythme."
+      ],
+      "libre": true,
+      "marches": []
+    },
+    "sources": [
+      {
+        "label": "FFCK : règlements sportifs 2023-2026",
+        "url": "https://www.ffck.org"
+      },
+      {
+        "label": "Vidal : canoë-kayak et sports de pagaie",
+        "url": "https://www.vidal.fr/sante/sport/infos-sport-medicosport-sante/48/canoe-kayak-et-sports-de-pagaie/"
+      }
+    ]
+  },
   "danse--modern-jazz": {
     "jeu": [
       "Échauffement, puis exercices techniques au milieu de la salle.",
@@ -2714,6 +3991,434 @@ export const DISCIPLINE_FICHES: Record<string, DisciplineFiche> = {
       }
     ]
   },
+  "randonnee-pedestre--randonnee-pedestre": {
+    "jeu": [
+      "Le club publie un programme de sorties, classées par distance, dénivelé et difficulté.",
+      "Un animateur formé encadre chaque sortie et choisit l'itinéraire.",
+      "On marche à l'allure du groupe, avec des pauses.",
+      "On suit le balisage des sentiers : GR®, GR® de Pays, PR.",
+      "Le Rando Challenge® ajoute un défi : orientation, observation et questions en équipe."
+    ],
+    "toBuy": [
+      "Chaussures de randonnée",
+      "Sac à dos",
+      "Vêtements en couches et coupe-vent"
+    ],
+    "provided": [
+      "Encadrement par un animateur",
+      "Itinéraires préparés"
+    ],
+    "bienfaits": [
+      "Endurance douce",
+      "Santé du cœur",
+      "Découverte des paysages",
+      "Lien social"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation au club ; de bonnes chaussures sont l'achat principal."
+    },
+    "niveaux": [
+      "Sorties de niveaux variés, du facile au sportif.",
+      "Tous âges, familles bienvenues.",
+      "Rando santé pour une pratique encore plus douce."
+    ],
+    "progression": {
+      "marches": [],
+      "aCote": [
+        "Rando Challenge® : un championnat de France des clubs, en équipe.",
+        "Itinérance et trek sur plusieurs jours."
+      ],
+      "libre": true
+    },
+    "sources": [
+      {
+        "label": "FFRandonnée : les disciplines",
+        "url": "https://www.ffrandonnee.fr/discipline"
+      },
+      {
+        "label": "FFRandonnée : rencontres sportives",
+        "url": "https://www.ffrandonnee.fr/disciplines/rencontres-sportives/presentation"
+      }
+    ]
+  },
+  "randonnee-pedestre--raquette-a-neige": {
+    "jeu": [
+      "Les raquettes répartissent le poids pour marcher sur la neige sans s'enfoncer.",
+      "On utilise des bâtons pour l'équilibre.",
+      "Les sorties sont encadrées, à la journée ou en séjour.",
+      "L'animateur surveille la météo et le risque d'avalanche.",
+      "Hors des zones sûres, chacun porte détecteur de victimes d'avalanche, pelle et sonde."
+    ],
+    "toBuy": [
+      "Chaussures de randonnée imperméables",
+      "Vêtements chauds en couches",
+      "Raquettes et bâtons (ou location)"
+    ],
+    "provided": [
+      "Encadrement",
+      "Matériel de sécurité selon les sorties"
+    ],
+    "bienfaits": [
+      "Endurance",
+      "Équilibre",
+      "Découverte de la montagne l'hiver",
+      "Plein air"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence, cotisation, raquettes et transport en montagne."
+    },
+    "niveaux": [
+      "Débutants bienvenus sur les sorties faciles.",
+      "Tous âges.",
+      "Sorties plus engagées pour les expérimentés."
+    ],
+    "progression": {
+      "marches": [],
+      "aCote": [
+        "Pas de compétition : on progresse vers des sorties plus longues."
+      ],
+      "libre": true
+    },
+    "sources": [
+      {
+        "label": "FFRandonnée : les disciplines",
+        "url": "https://www.ffrandonnee.fr/discipline"
+      }
+    ]
+  },
+  "randonnee-pedestre--marche-nordique": {
+    "jeu": [
+      "On marche à bonne allure en poussant sur deux bâtons spécifiques.",
+      "Les bras, les épaules et le dos travaillent autant que les jambes.",
+      "La technique s'apprend : pose du bâton, poussée, déroulé du pied.",
+      "Échauffement et étirements encadrent chaque séance.",
+      "Chaque séance est encadrée par un animateur formé."
+    ],
+    "toBuy": [
+      "Bâtons de marche nordique",
+      "Chaussures de marche légères"
+    ],
+    "provided": [
+      "Bâtons de prêt pour débuter",
+      "Encadrement"
+    ],
+    "bienfaits": [
+      "Cardio",
+      "Tout le corps travaille",
+      "Douceur pour les articulations",
+      "Convivialité"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence, cotisation et une paire de bâtons."
+    },
+    "niveaux": [
+      "Débutants bienvenus.",
+      "Adultes et seniors surtout.",
+      "Allure adaptée au groupe."
+    ],
+    "progression": {
+      "marches": [],
+      "aCote": [
+        "Pas de compétition dans ce cadre : on progresse en allure et en distance."
+      ],
+      "libre": true
+    },
+    "sources": [
+      {
+        "label": "FFRandonnée : les disciplines",
+        "url": "https://www.ffrandonnee.fr/discipline"
+      }
+    ]
+  },
+  "randonnee-pedestre--longe-cote-marche-aquatique": {
+    "jeu": [
+      "On marche dans la mer, parallèlement à la plage, avec de l'eau jusqu'à la taille ou la poitrine.",
+      "L'eau résiste à chaque pas : les muscles travaillent sans choc.",
+      "Certains utilisent une pagaie pour s'aider.",
+      "La pratique se fait presque toute l'année, en combinaison quand l'eau est fraîche.",
+      "Il existe aussi une version sportive, en compétition."
+    ],
+    "toBuy": [
+      "Combinaison néoprène",
+      "Chaussons d'eau"
+    ],
+    "provided": [
+      "Encadrement",
+      "Pagaies selon les clubs"
+    ],
+    "bienfaits": [
+      "Renforcement musculaire",
+      "Cardio",
+      "Douceur pour les articulations",
+      "Convivialité"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation ; combinaison et chaussons sont les achats principaux."
+    },
+    "niveaux": [
+      "Débutants bienvenus.",
+      "Tous âges, sur avis médical si besoin.",
+      "Compétition pour ceux qui le souhaitent."
+    ],
+    "progression": {
+      "marches": [
+        "Rencontres et compétitions régionales.",
+        "Championnat de France de longe côte, organisé chaque année par la FFRandonnée."
+      ],
+      "aCote": [
+        "Trail longe côte : épreuves mêlant mer et parcours à terre."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFRandonnée : longe côte en compétition",
+        "url": "https://www.ffrandonnee.fr/disciplines/rencontres-sportives/longe-cote"
+      },
+      {
+        "label": "FFRandonnée : les disciplines",
+        "url": "https://www.ffrandonnee.fr/discipline"
+      }
+    ]
+  },
+  "randonnee-pedestre--marche-d-endurance": {
+    "jeu": [
+      "On parcourt de longues distances, en une journée ou plus.",
+      "On s'entraîne progressivement à marcher plus loin et plus longtemps.",
+      "L'audax pédestre : marcher en groupe à allure régulière, derrière un capitaine de route.",
+      "On réussit un brevet quand on boucle la distance dans les temps.",
+      "Ravitaillements et pauses sont prévus sur le parcours."
+    ],
+    "toBuy": [
+      "Chaussures de marche légères",
+      "Chaussettes techniques",
+      "Sac léger"
+    ],
+    "provided": [
+      "Organisation des épreuves",
+      "Ravitaillements"
+    ],
+    "bienfaits": [
+      "Endurance",
+      "Mental",
+      "Gestion de l'effort",
+      "Esprit de groupe"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et inscription aux brevets."
+    },
+    "niveaux": [
+      "Pour les marcheurs déjà entraînés.",
+      "Distances progressives.",
+      "Adultes surtout."
+    ],
+    "progression": {
+      "marches": [
+        "Brevets de marche d'endurance et d'audax.",
+        "Distances de plus en plus longues."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFRandonnée : les disciplines",
+        "url": "https://www.ffrandonnee.fr/discipline"
+      },
+      {
+        "label": "FFRandonnée : endurance hikes and Audax",
+        "url": "https://www.ffrandonnee.fr/univers/la-federation/english-version"
+      }
+    ]
+  },
+  "randonnee-pedestre--ski-de-fond": {
+    "jeu": [
+      "Des sorties de ski de fond organisées par le club de randonnée.",
+      "Style classique : on glisse dans des traces creusées.",
+      "Skating : on pousse sur le côté, comme un patineur.",
+      "On alterne apprentissage technique et balade sur les pistes nordiques.",
+      "Sorties à la journée ou séjours."
+    ],
+    "toBuy": [
+      "Tenue chaude et respirante",
+      "Skis, chaussures et bâtons (ou location)"
+    ],
+    "provided": [
+      "Encadrement",
+      "Organisation des sorties"
+    ],
+    "bienfaits": [
+      "Endurance",
+      "Coordination",
+      "Plein air",
+      "Convivialité"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence, cotisation, location du matériel et redevance des pistes nordiques."
+    },
+    "niveaux": [
+      "Débutants bienvenus.",
+      "Tous âges.",
+      "Sorties loisir, sans compétition."
+    ],
+    "progression": {
+      "marches": [],
+      "aCote": [
+        "Pas de compétition dans ce cadre : pour la compétition, voir les clubs de la Fédération française de ski."
+      ],
+      "libre": true
+    },
+    "sources": [
+      {
+        "label": "FFRandonnée : les disciplines",
+        "url": "https://www.ffrandonnee.fr/discipline"
+      }
+    ]
+  },
+  "randonnee-pedestre--ski-de-randonnee-ou-ski-alpinisme": {
+    "jeu": [
+      "On monte avec des peaux collées sous les skis, talon libre.",
+      "Au sommet, on retire les peaux et on descend hors piste.",
+      "Chaque sortie est préparée : météo, bulletin d'avalanche, itinéraire.",
+      "Détecteur de victimes d'avalanche, pelle et sonde sont obligatoires.",
+      "Les sorties sont encadrées par des cadres formés."
+    ],
+    "toBuy": [
+      "Skis de randonnée et peaux",
+      "Chaussures de randonnée",
+      "Détecteur de victimes d'avalanche, pelle et sonde"
+    ],
+    "provided": [
+      "Encadrement",
+      "Formation à la sécurité"
+    ],
+    "bienfaits": [
+      "Endurance",
+      "Technique de ski en toutes neiges",
+      "Gestion du risque",
+      "Montagne"
+    ],
+    "budget": {
+      "niveau": 3,
+      "texte": "Licence, cotisation et un matériel spécifique coûteux, surtout la sécurité avalanche."
+    },
+    "niveaux": [
+      "Bons skieurs uniquement.",
+      "Ados et adultes.",
+      "Formation progressive à la sécurité en montagne."
+    ],
+    "progression": {
+      "marches": [],
+      "aCote": [
+        "Les compétitions de ski-alpinisme sont organisées en France par la FFME."
+      ],
+      "libre": true
+    },
+    "sources": [
+      {
+        "label": "FFRandonnée : les disciplines",
+        "url": "https://www.ffrandonnee.fr/discipline"
+      }
+    ]
+  },
+  "randonnee-pedestre--geocaching-caches-et-gps-ou-randocaching": {
+    "jeu": [
+      "On cherche des boîtes cachées, les caches, grâce à leurs coordonnées GPS.",
+      "Le Randocaching® de la fédération associe cette chasse au trésor à la randonnée.",
+      "On suit un itinéraire et on résout des énigmes pour trouver chaque cache.",
+      "On note son passage et on remet la cache en place.",
+      "Idéal en famille, pour rendre la marche ludique."
+    ],
+    "toBuy": [
+      "Chaussures de marche",
+      "Smartphone ou GPS"
+    ],
+    "provided": [
+      "Itinéraires préparés",
+      "Encadrement selon les sorties"
+    ],
+    "bienfaits": [
+      "Marche ludique",
+      "Orientation",
+      "Observation",
+      "Sortie en famille"
+    ],
+    "budget": {
+      "niveau": 1,
+      "texte": "Licence et cotisation ; un smartphone suffit le plus souvent."
+    },
+    "niveaux": [
+      "Tous âges, idéal en famille.",
+      "Débutants bienvenus.",
+      "Itinéraires plus ou moins longs."
+    ],
+    "progression": {
+      "marches": [],
+      "aCote": [
+        "Pas de compétition : on enchaîne les itinéraires."
+      ],
+      "libre": true
+    },
+    "sources": [
+      {
+        "label": "FFRandonnée : les disciplines",
+        "url": "https://www.ffrandonnee.fr/discipline"
+      },
+      {
+        "label": "FFRandonnée : Randocaching",
+        "url": "https://www.ffrandonnee.fr/_261/randocaching-gps.aspx"
+      }
+    ]
+  },
+  "randonnee-pedestre--alpinisme": {
+    "jeu": [
+      "Certains clubs proposent des sorties d'alpinisme encadrées.",
+      "On progresse en cordée, encordés les uns aux autres.",
+      "Crampons et piolet pour la neige et la glace.",
+      "On apprend les nœuds, l'assurage et la lecture de la montagne.",
+      "Les objectifs s'adaptent au niveau : sommets faciles d'abord."
+    ],
+    "toBuy": [
+      "Chaussures d'alpinisme",
+      "Baudrier et casque",
+      "Crampons et piolet (ou location)"
+    ],
+    "provided": [
+      "Encadrement",
+      "Cordes et matériel collectif"
+    ],
+    "bienfaits": [
+      "Endurance",
+      "Engagement mesuré",
+      "Esprit de cordée",
+      "Montagne"
+    ],
+    "budget": {
+      "niveau": 3,
+      "texte": "Licence, cotisation, matériel technique et déplacements en montagne."
+    },
+    "niveaux": [
+      "Randonneurs déjà à l'aise en montagne.",
+      "Ados et adultes.",
+      "Progression encadrée, course après course."
+    ],
+    "progression": {
+      "marches": [],
+      "aCote": [
+        "Pas de compétition : on progresse vers des courses plus engagées."
+      ],
+      "libre": true
+    },
+    "sources": [
+      {
+        "label": "FFRandonnée : les disciplines",
+        "url": "https://www.ffrandonnee.fr/discipline"
+      }
+    ]
+  },
   "rugby--competition-a-xv": {
     "jeu": [
       "Le match : 2 × 40 minutes chez les adultes, 15 joueurs par équipe.",
@@ -3986,6 +5691,360 @@ export const DISCIPLINE_FICHES: Record<string, DisciplineFiche> = {
       {
         "label": "Fédération française de ski : règlements des compétitions",
         "url": "https://ffs.fr/reglements/"
+      }
+    ]
+  },
+  "tir-a-l-arc--tir-a-l-arc-exterieur": {
+    "jeu": [
+      "On tire sur un grand blason de 122 cm, divisé en 10 zones de couleur.",
+      "Distance de référence : 70 m en arc classique, 50 m en arc à poulies.",
+      "Les flèches se tirent par volées ; chaque flèche rapporte de 1 à 10 points.",
+      "En duel, on gagne des sets plutôt que des points.",
+      "Les jeunes tirent plus près, à des distances adaptées à leur âge."
+    ],
+    "toBuy": [
+      "Arc, flèches et carquois, après les débuts",
+      "Protège-bras et palette (ou décocheur pour l'arc à poulies)"
+    ],
+    "provided": [
+      "Arcs d'initiation",
+      "Cibles et pas de tir"
+    ],
+    "bienfaits": [
+      "Concentration",
+      "Gainage et posture",
+      "Gestion du stress",
+      "Patience"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation ; le club prête arc et flèches pour débuter, puis on achète son propre matériel."
+    },
+    "niveaux": [
+      "Catégories d'âge, des U11 aux seniors 3.",
+      "Arc classique, arc à poulies, arc nu.",
+      "Badges de progression selon les scores."
+    ],
+    "progression": {
+      "marches": [
+        "Concours de club et régionaux.",
+        "Classement national, par catégorie et par arc.",
+        "Championnats de France.",
+        "Équipe de France : championnats d'Europe et du monde.",
+        "Jeux olympiques."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFTA : règlements sportifs et arbitrage",
+        "url": "https://www.ffta.fr/sites/default/files/2023-12/R%C3%A9glements%20Sportifs%20et%20Arbitrage_Version%20D%C3%A9cembre%202023%20Consolid%C3%A9e.pdf"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFTA 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-06/ff-tir-l-arc-2026-2029-signe-6665.pdf"
+      },
+      {
+        "label": "World Archery",
+        "url": "https://www.worldarchery.sport"
+      }
+    ]
+  },
+  "tir-a-l-arc--tir-en-salle": {
+    "jeu": [
+      "On tire à 18 m, dans un gymnase, à l'abri du vent.",
+      "Les blasons mesurent 40 cm ; les meilleurs tirent sur un trispot, trois petites cibles alignées.",
+      "On tire par volées de trois flèches.",
+      "Chaque flèche rapporte de 1 à 10 points.",
+      "La saison va de septembre à mars."
+    ],
+    "toBuy": [
+      "Arc et flèches, après les débuts",
+      "Protège-bras et palette"
+    ],
+    "provided": [
+      "Arcs d'initiation",
+      "Cibles et blasons"
+    ],
+    "bienfaits": [
+      "Concentration",
+      "Régularité",
+      "Posture",
+      "Calme"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation ; le club prête arc et flèches pour débuter, puis on achète son propre matériel."
+    },
+    "niveaux": [
+      "Débutants : distances plus courtes au début.",
+      "Catégories d'âge et types d'arc.",
+      "Badges de progression."
+    ],
+    "progression": {
+      "marches": [
+        "Concours de club et régionaux.",
+        "Classement national.",
+        "Championnats de France en salle.",
+        "Championnats d'Europe et du monde en salle."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFTA : règlements sportifs et arbitrage",
+        "url": "https://www.ffta.fr/sites/default/files/2023-12/R%C3%A9glements%20Sportifs%20et%20Arbitrage_Version%20D%C3%A9cembre%202023%20Consolid%C3%A9e.pdf"
+      },
+      {
+        "label": "Ministère des Sports : contrat de délégation de la FFTA 2026-2029",
+        "url": "https://www.sports.gouv.fr/sites/default/files/2026-06/ff-tir-l-arc-2026-2029-signe-6665.pdf"
+      },
+      {
+        "label": "World Archery",
+        "url": "https://www.worldarchery.sport"
+      }
+    ]
+  },
+  "tir-a-l-arc--tir-en-campagne": {
+    "jeu": [
+      "On parcourt un circuit en pleine nature, de cible en cible.",
+      "Certaines distances sont indiquées, d'autres sont à estimer.",
+      "On tire souvent en montée ou en descente : il faut corriger sa visée.",
+      "Ombre, soleil et obstacles trompent l'œil : on apprend à les repérer.",
+      "Une compétition se tire sur 24 cibles et dure souvent une journée."
+    ],
+    "toBuy": [
+      "Arc et flèches",
+      "Protège-bras et palette",
+      "Chaussures de marche"
+    ],
+    "provided": [
+      "Parcours du club"
+    ],
+    "bienfaits": [
+      "Lecture du terrain",
+      "Concentration",
+      "Marche en nature",
+      "Adaptation"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation ; le club prête arc et flèches pour débuter, puis on achète son propre matériel."
+    },
+    "niveaux": [
+      "Archers ayant déjà les bases du tir sur cible.",
+      "Arc classique, à poulies ou nu.",
+      "Catégories jeunes à seniors."
+    ],
+    "progression": {
+      "marches": [
+        "Concours régionaux.",
+        "Championnats de France de tir en campagne.",
+        "Championnats d'Europe et du monde de tir en campagne."
+      ],
+      "aCote": [
+        "Championnat de France par équipe de club et double mixte."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFTA : règlements sportifs et arbitrage",
+        "url": "https://www.ffta.fr/sites/default/files/2023-12/R%C3%A9glements%20Sportifs%20et%20Arbitrage_Version%20D%C3%A9cembre%202023%20Consolid%C3%A9e.pdf"
+      },
+      {
+        "label": "World Archery",
+        "url": "https://www.worldarchery.sport"
+      }
+    ]
+  },
+  "tir-a-l-arc--tir-nature": {
+    "jeu": [
+      "Le parcours compte 21 cibles animalières en papier.",
+      "Les distances ne sont pas indiquées : on tire au jugé.",
+      "Deux flèches par cible : la première rapporte plus que la seconde.",
+      "Toucher la zone vitale de l'animal vaut plus qu'une simple touche.",
+      "Arcs acceptés : arc nu, à poulies, arc chasse, arc droit."
+    ],
+    "toBuy": [
+      "Arc et flèches",
+      "Protège-bras",
+      "Chaussures de marche"
+    ],
+    "provided": [
+      "Parcours du club"
+    ],
+    "bienfaits": [
+      "Tir instinctif",
+      "Rapidité",
+      "Marche en nature",
+      "Concentration"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation ; le club prête arc et flèches pour débuter, puis on achète son propre matériel."
+    },
+    "niveaux": [
+      "Archers ayant les bases du tir.",
+      "Cinq catégories d'arc.",
+      "Badges de progression."
+    ],
+    "progression": {
+      "marches": [
+        "Concours régionaux.",
+        "Championnats de France de tir nature."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFTA : règlements sportifs et arbitrage",
+        "url": "https://www.ffta.fr/sites/default/files/2023-12/R%C3%A9glements%20Sportifs%20et%20Arbitrage_Version%20D%C3%A9cembre%202023%20Consolid%C3%A9e.pdf"
+      },
+      {
+        "label": "Vidal Médicosport : tir à l'arc",
+        "url": "https://www.vidal.fr/infos-sport-medicosport-sante/16/tir-a-larc"
+      }
+    ]
+  },
+  "tir-a-l-arc--tir-3d": {
+    "jeu": [
+      "Les cibles sont des animaux en mousse, en volume.",
+      "Chaque cible a plusieurs zones de points.",
+      "On parcourt un circuit en forêt, de poste en poste.",
+      "Les distances sont souvent à estimer.",
+      "Les parcours comptent jusqu'à 40 cibles."
+    ],
+    "toBuy": [
+      "Arc et flèches",
+      "Protège-bras",
+      "Chaussures de marche"
+    ],
+    "provided": [
+      "Parcours et cibles 3D du club"
+    ],
+    "bienfaits": [
+      "Estimation des distances",
+      "Concentration",
+      "Marche en nature",
+      "Régularité"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation ; le club prête arc et flèches pour débuter, puis on achète son propre matériel."
+    },
+    "niveaux": [
+      "Archers ayant les bases du tir.",
+      "Plusieurs catégories d'arc, dont arc droit et arc chasse.",
+      "Badges de progression."
+    ],
+    "progression": {
+      "marches": [
+        "Concours régionaux.",
+        "Championnats de France de tir 3D.",
+        "Championnats d'Europe et du monde de tir 3D."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFTA : règlements sportifs et arbitrage",
+        "url": "https://www.ffta.fr/sites/default/files/2023-12/R%C3%A9glements%20Sportifs%20et%20Arbitrage_Version%20D%C3%A9cembre%202023%20Consolid%C3%A9e.pdf"
+      },
+      {
+        "label": "World Archery",
+        "url": "https://www.worldarchery.sport"
+      }
+    ]
+  },
+  "tir-a-l-arc--tir-beursault": {
+    "jeu": [
+      "On tire dans un jardin d'arc : deux buttes de tir face à face, espacées d'environ 52 à 54 m.",
+      "Les archers tirent d'une butte vers l'autre, puis traversent l'allée pour tirer dans l'autre sens.",
+      "Distance : 50 m, ou 30 m pour les plus jeunes.",
+      "On vise une carte beursault ; seuls les tirs dans « l'honneur » comptent.",
+      "Le cérémonial et la courtoisie font partie de la discipline."
+    ],
+    "toBuy": [
+      "Arc et flèches",
+      "Protège-bras et palette"
+    ],
+    "provided": [
+      "Jardin d'arc de la compagnie"
+    ],
+    "bienfaits": [
+      "Concentration",
+      "Patience",
+      "Culture et tradition",
+      "Convivialité"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation ; le club prête arc et flèches pour débuter, puis on achète son propre matériel."
+    },
+    "niveaux": [
+      "Archers ayant les bases du tir.",
+      "Arc classique, à poulies, droit ou nu.",
+      "Catégories U13 à seniors."
+    ],
+    "progression": {
+      "marches": [
+        "Tirs de compagnie.",
+        "Tirs beursault qualificatifs.",
+        "Championnat de France de tir beursault."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFTA : règlements sportifs et arbitrage",
+        "url": "https://www.ffta.fr/sites/default/files/2023-12/R%C3%A9glements%20Sportifs%20et%20Arbitrage_Version%20D%C3%A9cembre%202023%20Consolid%C3%A9e.pdf"
+      },
+      {
+        "label": "FFTA : le jardin d'arc (guide de l'équipement)",
+        "url": "https://www.ffta.fr/sites/default/files/2024-11/beursault.pdf"
+      }
+    ]
+  },
+  "tir-a-l-arc--run-archery": {
+    "jeu": [
+      "On court des boucles, l'arc à la main.",
+      "Entre les boucles, on tire sur des cibles de 16 cm à 18 m.",
+      "Deux positions de tir : debout, ou un genou au sol.",
+      "Chaque cible manquée coûte une boucle de pénalité.",
+      "Format long : 4 boucles de 1 000 m ; sprint : 3 boucles de 400 m."
+    ],
+    "toBuy": [
+      "Chaussures de running",
+      "Arc et flèches"
+    ],
+    "provided": [
+      "Cibles et parcours"
+    ],
+    "bienfaits": [
+      "Endurance",
+      "Gestion de l'effort et du souffle",
+      "Précision sous fatigue",
+      "Mental"
+    ],
+    "budget": {
+      "niveau": 2,
+      "texte": "Licence et cotisation ; le club prête arc et flèches pour débuter, puis on achète son propre matériel."
+    },
+    "niveaux": [
+      "Il faut maîtriser le tir avant d'ajouter la course.",
+      "Version kids pour les moins de 15 ans : 3 tours de 250 m, tir à 12 m.",
+      "Catégories jeunes et adultes."
+    ],
+    "progression": {
+      "marches": [
+        "Courses de club et régionales.",
+        "Compétitions nationales.",
+        "Compétitions internationales de World Archery."
+      ]
+    },
+    "sources": [
+      {
+        "label": "FFTA : guide du run archery",
+        "url": "https://www.ffta.fr/sites/default/files/2024-01/RUN%20ARCHERY%20GUIDEBOOK%20V1.1%20FRA.pdf"
+      },
+      {
+        "label": "FFTA : règlements sportifs et arbitrage",
+        "url": "https://www.ffta.fr/sites/default/files/2023-12/R%C3%A9glements%20Sportifs%20et%20Arbitrage_Version%20D%C3%A9cembre%202023%20Consolid%C3%A9e.pdf"
       }
     ]
   },

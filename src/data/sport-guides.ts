@@ -1191,7 +1191,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
     },
     "schema": "canoe-kayak",
     "offres": [],
-    "handi": [],
+    "handi": ["Paracanoë"],
     "niveaux": [
       "Pagaies couleurs : de la pagaie blanche à la pagaie noire, pour valider ta progression.",
       "Catégories par âge, de poussins à vétérans.",
@@ -1718,7 +1718,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
     "offres": [
       "École de boxe"
     ],
-    "handi": [],
+    "handi": ["Handiboxe"],
     "niveaux": [
       "Boxe éducative assaut (sans frapper fort), puis boxe amateur, puis boxe professionnelle.",
       "Gants de couleur pour valider la technique.",
@@ -3900,7 +3900,7 @@ export const SPORT_GUIDES: Record<string, SportGuide> = {
     },
     "schema": "tir-a-l-arc",
     "offres": [],
-    "handi": [],
+    "handi": ["Para-tir à l'arc"],
     "niveaux": [
       "Plumes de progression pour les plus jeunes, puis flèches de progression (blanche, noire, bleue, rouge, jaune).",
       "Catégories par âge et par type d'arc.",
@@ -5653,25 +5653,6 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
     ],
     "schema": null
   },
-  "boxe-anglaise--boxe-anglaise": {
-    "accroche": "Le noble art : uniquement les poings, beaucoup de jeu de jambes et de stratégie.",
-    "principe": "La boxe anglaise se pratique avec les poings gantés, en visant le visage et le haut du corps. L'entraînement mêle corde à sauter, sac de frappe, technique et assauts. On peut la pratiquer en loisir, en éducatif ou en compétition.",
-    "pratique": [
-      "Boxe éducative pour les jeunes : on touche sans appuyer.",
-      "Boxe amateur en rounds de 3 minutes.",
-      "Boxe loisir et fitness boxing sans combat."
-    ],
-    "pourQui": "Dès 6 ans en boxe éducative, et à tout âge en loisir.",
-    "materiel": "Gants, bandes, protège-dents ; casque pour les assauts.",
-    "format": "En duel",
-    "lieu": "Salle",
-    "age": "Dès 7-8 ans",
-    "tags": [
-      "Compétition",
-      "Loisir"
-    ],
-    "schema": "boxe-anglaise"
-  },
   "lutte--lutte": {
     "accroche": "Lutte libre, gréco-romaine et féminine : les styles olympiques de la lutte.",
     "principe": "Deux lutteurs cherchent à amener l'autre au sol et à lui plaquer les épaules au tapis. En lutte libre, on peut saisir les jambes ; en gréco-romaine, seulement le haut du corps.",
@@ -5745,7 +5726,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Plein air",
       "Santé"
     ],
-    "schema": null
+    "schema": "randonnee-pedestre--randonnee-pedestre"
   },
   "randonnee-pedestre--raquette-a-neige": {
     "accroche": "Randonner l'hiver dans la neige, sans s'enfoncer, au calme des forêts enneigées.",
@@ -5764,7 +5745,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Plein air"
     ],
-    "schema": null
+    "schema": "randonnee-pedestre--raquette-a-neige"
   },
   "randonnee-pedestre--marche-nordique": {
     "accroche": "Une marche dynamique avec des bâtons qui font travailler tout le corps.",
@@ -5783,7 +5764,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Santé",
       "Loisir"
     ],
-    "schema": null
+    "schema": "randonnee-pedestre--marche-nordique"
   },
   "randonnee-pedestre--longe-cote-marche-aquatique": {
     "accroche": "Marcher dans la mer, de l'eau jusqu'à la taille ou la poitrine : tonique et doux à la fois.",
@@ -5802,7 +5783,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Santé",
       "Plein air"
     ],
-    "schema": null
+    "schema": "randonnee-pedestre--longe-cote-marche-aquatique"
   },
   "randonnee-pedestre--marche-d-endurance": {
     "accroche": "Marcher longtemps, sur de grandes distances : un défi d'endurance à son rythme.",
@@ -5821,7 +5802,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Dépassement"
     ],
-    "schema": null
+    "schema": "randonnee-pedestre--marche-d-endurance"
   },
   "randonnee-pedestre--ski-de-fond": {
     "accroche": "Glisser sur les pistes nordiques, en forêt : la randonnée version hiver.",
@@ -5840,7 +5821,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Loisir",
       "Plein air"
     ],
-    "schema": null
+    "schema": "randonnee-pedestre--ski-de-fond"
   },
   "randonnee-pedestre--ski-de-randonnee-ou-ski-alpinisme": {
     "accroche": "Monter en peaux de phoque, redescendre dans la poudreuse : la montagne à ski, loin des remontées.",
@@ -5859,7 +5840,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Plein air",
       "Dépassement"
     ],
-    "schema": null
+    "schema": "randonnee-pedestre--ski-de-randonnee-ou-ski-alpinisme"
   },
   "randonnee-pedestre--geocaching-caches-et-gps-ou-randocaching": {
     "accroche": "Une chasse au trésor grandeur nature, avec un GPS ou un smartphone.",
@@ -5879,7 +5860,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Enfants",
       "Découverte"
     ],
-    "schema": null
+    "schema": "randonnee-pedestre--geocaching-caches-et-gps-ou-randocaching"
   },
   "randonnee-pedestre--alpinisme": {
     "accroche": "Les courses en haute montagne, sur neige, glace et rocher.",
@@ -5898,7 +5879,7 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Plein air",
       "Formation"
     ],
-    "schema": null
+    "schema": "randonnee-pedestre--alpinisme"
   },
   "ski--ski-alpin": {
     "accroche": "Dévaler les pistes et enchaîner les virages, en loisir ou entre les portes de slalom.",
@@ -7399,5 +7380,646 @@ export const DISCIPLINE_GUIDES: Record<string, DisciplineGuide> = {
       "Compétition"
     ],
     "schema": "billard"
-  }
+  },
+  "basketball--basket-5x5": {
+    "accroche": "Le basket classique : cinq contre cinq, deux paniers, quatre quarts-temps.",
+    "principe": "Le basket 5x5 oppose deux équipes de cinq joueurs sur un terrain complet. On marque en mettant le ballon dans le panier adverse : 2 points, ou 3 derrière la ligne à 3 points. Un match dure 4 × 10 minutes chez les adultes.",
+    "pratique": [
+      "4 × 10 minutes chez les adultes.",
+      "24 secondes pour tirer.",
+      "2 ou 3 points par panier, 1 par lancer franc."
+    ],
+    "pourQui": "Pour tous, dès le mini-basket, en loisir ou en compétition.",
+    "materiel": "Chaussures de basket ; le club fournit maillots et ballons.",
+    "format": "En équipe",
+    "lieu": "Gymnase",
+    "age": "Enfants, ados et adultes",
+    "tags": [
+      "Collectif",
+      "Compétition",
+      "Salle"
+    ],
+    "schema": "basketball--basket-5x5"
+  },
+  "basketball--basket-3x3": {
+    "accroche": "Trois contre trois, un seul panier, dix minutes : le basket urbain devenu olympique.",
+    "principe": "Le 3x3 se joue sur un demi-terrain, avec un seul panier, à trois contre trois plus un remplaçant. Un match dure 10 minutes ou s'arrête dès qu'une équipe atteint 21 points. Un panier vaut 1 point, ou 2 points derrière l'arc. C'est une discipline olympique.",
+    "pratique": [
+      "Demi-terrain, un seul panier.",
+      "10 minutes ou 21 points.",
+      "12 secondes pour tirer."
+    ],
+    "pourQui": "Pour tous ceux qui aiment le jeu rapide et le un contre un.",
+    "materiel": "Chaussures de basket ; ballon de 3x3.",
+    "format": "En équipe de 3 (+1)",
+    "lieu": "Playground ou gymnase",
+    "age": "Ados et adultes",
+    "tags": [
+      "Olympique",
+      "Urbain",
+      "Rapide"
+    ],
+    "schema": "basketball--basket-3x3"
+  },
+  "basketball--micro-basket": {
+    "accroche": "Le basket pour les tout-petits, de 3 à 5 ans, pour bouger et jouer ensemble.",
+    "principe": "Le Micro Basket est une pratique de la fédération pour les enfants de 3 à 5 ans. On découvre le ballon, on court, on lance, on joue en groupe, avec du matériel adapté et des animateurs formés.",
+    "pratique": [
+      "Pour les 3 à 5 ans.",
+      "Jeux de motricité avec ballon.",
+      "Animateurs formés au Micro Basket."
+    ],
+    "pourQui": "Pour les enfants de 3 à 5 ans, avec un parent parfois associé.",
+    "materiel": "Tenue de sport ; ballons et matériel adaptés fournis.",
+    "format": "En groupe",
+    "lieu": "Gymnase",
+    "age": "3 à 5 ans",
+    "tags": [
+      "Petite enfance",
+      "Jeu",
+      "Motricité"
+    ],
+    "schema": "basketball--micro-basket"
+  },
+  "basketball--basket-sante": {
+    "accroche": "Le basket adapté pour sa santé : pas de saut, pas de contact, des ballons adaptés.",
+    "principe": "Le Basket Santé adapte le basket à la forme de chacun : sans saut ni contact, avec des ballons de tailles et de textures adaptées. Il est organisé en trois niveaux selon la mobilité des personnes et encadré par des animateurs formés.",
+    "pratique": [
+      "Sans saut ni contact.",
+      "Trois niveaux selon la mobilité.",
+      "Animateurs Basket Santé formés."
+    ],
+    "pourQui": "Pour les adultes et seniors qui veulent bouger en douceur, y compris avec une maladie chronique.",
+    "materiel": "Tenue de sport ; ballons adaptés fournis.",
+    "format": "En groupe",
+    "lieu": "Gymnase",
+    "age": "Adultes et seniors",
+    "tags": [
+      "Santé",
+      "Loisir",
+      "Adapté"
+    ],
+    "schema": "basketball--basket-sante"
+  },
+  "basketball--basketonik": {
+    "accroche": "Le basket version fitness : ateliers et ballon en musique, pour se dépenser.",
+    "principe": "BaskeTonik est une pratique de la fédération qui mêle gestes du basket et exercices de fitness, en musique, avec des rythmes qui fixent l'intensité. Il existe aussi BaskeTonik Forme, sous forme d'ateliers.",
+    "pratique": [
+      "Gestes du basket et fitness.",
+      "En musique, intensité réglée par le rythme.",
+      "Coachs formés par la fédération."
+    ],
+    "pourQui": "Pour tous à partir de 13 ans qui veulent se dépenser sans compétition.",
+    "materiel": "Tenue de sport, ballon fourni.",
+    "format": "En groupe",
+    "lieu": "Gymnase",
+    "age": "Dès 13 ans",
+    "tags": [
+      "Fitness",
+      "Loisir",
+      "Musique"
+    ],
+    "schema": "basketball--basketonik"
+  },
+  "basketball--basket-inclusif": {
+    "accroche": "Jouer au basket ensemble, avec ou sans handicap.",
+    "principe": "Le Basket inclusif réunit sur le même terrain des personnes avec et sans handicap, visible ou non. Les règles et le matériel s'adaptent pour que chacun joue, debout ou en fauteuil.",
+    "pratique": [
+      "Pratique partagée, avec et sans handicap.",
+      "Debout ou en fauteuil.",
+      "Règles adaptées au groupe."
+    ],
+    "pourQui": "Pour tous à partir de 5 ans.",
+    "materiel": "Tenue de sport ; matériel adapté fourni.",
+    "format": "En équipe",
+    "lieu": "Gymnase",
+    "age": "Dès 5 ans",
+    "tags": [
+      "Inclusion",
+      "Loisir",
+      "Adapté"
+    ],
+    "schema": "basketball--basket-inclusif"
+  },
+  "boxe-anglaise--boxe-educative-assaut": {
+    "accroche": "La boxe à la touche : on vise juste, sans frapper fort.",
+    "principe": "La boxe éducative assaut (BEA) est une boxe où l'on touche sans chercher à porter des coups appuyés. Elle s'adresse à tous dès 6 ans. Les assauts sont jugés sur la technique et la tactique ; tout comportement violent est sanctionné.",
+    "pratique": [
+      "Touches sans puissance.",
+      "Victoire aux points, sur la technique.",
+      "Dès 6 ans."
+    ],
+    "pourQui": "Pour les enfants, les ados et les adultes qui veulent boxer sans prendre de coups.",
+    "materiel": "Gants, protège-dents et casque.",
+    "format": "En duel",
+    "lieu": "Salle de boxe",
+    "age": "Dès 6 ans",
+    "tags": [
+      "Éducatif",
+      "Technique",
+      "Sans KO"
+    ],
+    "schema": "boxe-anglaise--boxe-educative-assaut"
+  },
+  "boxe-anglaise--boxe-amateur": {
+    "accroche": "La boxe en compétition olympique : trois rounds, des juges, et le meilleur gagne.",
+    "principe": "La boxe amateur est la boxe de compétition olympique. Les combats se disputent en trois rounds, et des juges désignent le vainqueur aux points, sauf arrêt de l'arbitre. On boxe par catégories de poids, après un examen médical.",
+    "pratique": [
+      "Combats en trois rounds.",
+      "Victoire aux points ou par arrêt.",
+      "Catégories de poids et d'âge."
+    ],
+    "pourQui": "Pour les boxeurs qui ont acquis les bases et veulent combattre.",
+    "materiel": "Gants, protège-dents, coquille, casque selon les catégories.",
+    "format": "En duel",
+    "lieu": "Salle de boxe, ring",
+    "age": "Ados et adultes",
+    "tags": [
+      "Olympique",
+      "Combat",
+      "Compétition"
+    ],
+    "schema": "boxe-anglaise--boxe-amateur"
+  },
+  "boxe-anglaise--boxe-professionnelle": {
+    "accroche": "La boxe de métier : des combats plus longs, sans casque, encadrés par la ligue professionnelle.",
+    "principe": "La boxe professionnelle se pratique avec une licence spécifique, après un parcours en amateur le plus souvent. Les combats durent de 4 à 12 rounds, sans casque. Elle est encadrée par la Ligue nationale de boxe professionnelle.",
+    "pratique": [
+      "Licence professionnelle et suivi médical.",
+      "Combats de 4 à 12 rounds.",
+      "Ceintures nationales et internationales."
+    ],
+    "pourQui": "Pour les boxeurs confirmés, issus le plus souvent de la boxe amateur.",
+    "materiel": "Gants et protections ; pas de casque en combat.",
+    "format": "En duel",
+    "lieu": "Salle de boxe, ring",
+    "age": "Adultes",
+    "tags": [
+      "Combat",
+      "Professionnel",
+      "Haut niveau"
+    ],
+    "schema": "boxe-anglaise--boxe-professionnelle"
+  },
+  "boxe-anglaise--boxe-loisir": {
+    "accroche": "Apprendre à boxer pour la forme et le plaisir, sans faire de compétition.",
+    "principe": "La boxe loisir permet d'apprendre la boxe anglaise sans viser la compétition : travail au sac, aux pattes d'ours, corde à sauter, déplacements et assauts à la touche. C'est un excellent entraînement physique.",
+    "pratique": [
+      "Travail au sac et aux pattes d'ours.",
+      "Corde à sauter et cardio.",
+      "Assauts à la touche, sans puissance."
+    ],
+    "pourQui": "Pour les ados et adultes qui veulent se dépenser et apprendre à boxer.",
+    "materiel": "Gants, bandes et protège-dents.",
+    "format": "En groupe",
+    "lieu": "Salle de boxe",
+    "age": "Ados et adultes",
+    "tags": [
+      "Loisir",
+      "Forme",
+      "Technique"
+    ],
+    "schema": "boxe-anglaise--boxe-loisir"
+  },
+  "boxe-anglaise--aeroboxe": {
+    "accroche": "Les gestes de la boxe en musique, sans adversaire, pour le cardio.",
+    "principe": "L'aéroboxe reprend les gestes de la boxe (coups, esquives, jeux de jambes) en chorégraphie, en musique et sans opposition. Elle travaille le cardio ou le renforcement musculaire et convient à tous les âges.",
+    "pratique": [
+      "Gestes de boxe en chorégraphie.",
+      "En musique, sans opposition.",
+      "Animateurs aéroboxe formés."
+    ],
+    "pourQui": "Pour tous ceux qui veulent se dépenser en musique, sans contact.",
+    "materiel": "Tenue de sport, gants légers selon les cours.",
+    "format": "En groupe",
+    "lieu": "Salle",
+    "age": "Ados, adultes et seniors",
+    "tags": [
+      "Fitness",
+      "Musique",
+      "Sans contact"
+    ],
+    "schema": "boxe-anglaise--aeroboxe"
+  },
+  "canoe-kayak--descente": {
+    "accroche": "Descendre une rivière d'eau vive le plus vite possible, sans portes à passer : toi, ton bateau, la rivière et le chrono.",
+    "principe": "La descente est une course contre la montre sur une rivière d'eau vive. Chaque bateau part seul et le meilleur temps entre le départ et l'arrivée l'emporte. Pas de portes comme en slalom : tout l'art est de lire la rivière pour rester dans le courant le plus rapide, en kayak (K1) ou en canoë (C1, C2).",
+    "pratique": [
+      "Départ un par un : chaque bateau s'élance seul et le temps compte du départ à l'arrivée. Les mieux classés partent en dernier.",
+      "Classique : une seule manche de plus de 5 minutes, sur un long parcours de rivière.",
+      "Sprint : un parcours court, de 30 secondes à 2 minutes, couru en deux manches."
+    ],
+    "pourQui": "Pour celles et ceux qui ont déjà les bases de l'eau vive au club. Pour courir en interrégional et en national, il faut la pagaie verte, et l'animation nationale commence en U15 (13-14 ans). On peut ensuite courir jusqu'en master.",
+    "materiel": "Des bateaux longs et étroits, pointus aux deux bouts et sans gouvernail : 4,50 m en K1, 4,30 m en C1, 5 m en C2. Gilet, casque et chaussons fermés sont obligatoires en course. Pour débuter, le club prête bateau, pagaie et protections.",
+    "format": "En solo ou à deux",
+    "lieu": "Rivière d'eau vive",
+    "age": "Dès 13 ans en compétition",
+    "tags": [
+      "Dès 13 ans en compétition",
+      "Pagaie verte requise",
+      "K1, C1 ou C2",
+      "Jusqu'aux masters"
+    ],
+    "schema": "canoe-kayak--descente"
+  },
+  "canoe-kayak--sprint-course-en-ligne": {
+    "accroche": "La course en ligne : huit bateaux côte à côte, chacun dans son couloir, le premier sur la ligne gagne.",
+    "principe": "Le sprint se court sur eau calme, en ligne droite, dans des couloirs balisés. On pagaie en kayak (assis, pagaie double) ou en canoë (à genou, pagaie simple), seul, à deux ou à quatre. C'est une discipline olympique.",
+    "pratique": [
+      "Courses sur 200 m, 500 m et 1 000 m.",
+      "Kayak (K1, K2, K4) ou canoë (C1, C2, C4).",
+      "Séries, demi-finales et finales."
+    ],
+    "pourQui": "Pour celles et ceux qui aiment la vitesse et l'effort intense, dès l'école de pagaie.",
+    "materiel": "Des bateaux longs, fins et très instables, prêtés par le club au début.",
+    "format": "En solo ou en équipage",
+    "lieu": "Eau calme",
+    "age": "Enfants, ados et adultes",
+    "tags": [
+      "Olympique",
+      "Vitesse",
+      "Eau calme"
+    ],
+    "schema": "canoe-kayak--sprint-course-en-ligne"
+  },
+  "canoe-kayak--slalom": {
+    "accroche": "Un parcours en eau vive, des portes à franchir sans les toucher, et le chrono.",
+    "principe": "Le slalom est une course contre la montre en eau vive, sur un parcours d'environ 400 m balisé par 18 à 25 portes. Les portes vertes se passent dans le sens du courant, les rouges en le remontant. Chaque touche ou porte manquée ajoute des secondes de pénalité. C'est une discipline olympique.",
+    "pratique": [
+      "Portes vertes vers l'aval, rouges vers l'amont.",
+      "2 s de pénalité pour une touche, 50 s pour une porte manquée.",
+      "Kayak (K1) ou canoë (C1)."
+    ],
+    "pourQui": "Pour celles et ceux qui aiment la précision et l'eau vive, après les bases acquises au club.",
+    "materiel": "Bateau court et maniable, casque, gilet et jupe, prêtés par le club au début.",
+    "format": "En solo",
+    "lieu": "Rivière ou bassin d'eau vive",
+    "age": "Enfants, ados et adultes",
+    "tags": [
+      "Olympique",
+      "Eau vive",
+      "Précision"
+    ],
+    "schema": "canoe-kayak--slalom"
+  },
+  "canoe-kayak--kayak-polo": {
+    "accroche": "Un sport collectif sur l'eau : deux équipes de cinq kayaks, un ballon et deux buts suspendus.",
+    "principe": "Le kayak-polo oppose deux équipes de cinq joueurs en kayak, sur un bassin d'environ 35 m. On se passe le ballon à la main ou à la pagaie et on marque dans un but suspendu au-dessus de l'eau. Le gardien défend avec sa pagaie.",
+    "pratique": [
+      "Match de 2 × 10 minutes.",
+      "1 minute pour tirer à chaque attaque.",
+      "Kayaks aux bouts ronds, casque à grille."
+    ],
+    "pourQui": "Pour celles et ceux qui aiment les sports d'équipe et l'eau.",
+    "materiel": "Kayak de polo, casque avec grille, gilet renforcé, prêtés par le club.",
+    "format": "En équipe",
+    "lieu": "Piscine ou plan d'eau",
+    "age": "Enfants, ados et adultes",
+    "tags": [
+      "Collectif",
+      "Eau calme",
+      "Compétition"
+    ],
+    "schema": "canoe-kayak--kayak-polo"
+  },
+  "canoe-kayak--freestyle": {
+    "accroche": "Des figures acrobatiques dans les rouleaux et les vagues des rivières.",
+    "principe": "Le freestyle consiste à enchaîner des figures dans un rouleau ou une vague d'eau vive, avec un kayak ou un canoë très court. En compétition, on a 45 secondes pour placer le maximum de figures, notées selon leur difficulté, leur amplitude et le style.",
+    "pratique": [
+      "Manche (run) de 45 secondes.",
+      "Figures codifiées : loop, blunt, cartwheel…",
+      "Juges qui notent chaque figure."
+    ],
+    "pourQui": "Pour les pagayeurs à l'aise en eau vive qui aiment l'acrobatie.",
+    "materiel": "Bateau de freestyle très court, casque, gilet, jupe.",
+    "format": "En solo",
+    "lieu": "Rouleau ou vague d'eau vive",
+    "age": "Ados et adultes",
+    "tags": [
+      "Acrobatie",
+      "Eau vive",
+      "Juges"
+    ],
+    "schema": "canoe-kayak--freestyle"
+  },
+  "canoe-kayak--marathon": {
+    "accroche": "Les longues distances en canoë-kayak, avec des portages où l'on court bateau à la main.",
+    "principe": "Le marathon se court sur eau calme, en kayak ou en canoë, sur de longues distances découpées en boucles. Entre deux boucles, on sort de l'eau et on court en portant son bateau : c'est le portage. Le départ est groupé et le premier arrivé gagne.",
+    "pratique": [
+      "Départ groupé, sur plusieurs boucles.",
+      "Portages : course à pied, bateau à la main.",
+      "Formats courts (short race) et longs."
+    ],
+    "pourQui": "Pour les pagayeurs endurants qui aiment la course en peloton.",
+    "materiel": "Bateau de course en ligne, pagaie, tenue légère.",
+    "format": "En solo ou à deux",
+    "lieu": "Eau calme",
+    "age": "Ados et adultes",
+    "tags": [
+      "Endurance",
+      "Eau calme",
+      "Départ groupé"
+    ],
+    "schema": "canoe-kayak--marathon"
+  },
+  "canoe-kayak--ocean-racing": {
+    "accroche": "Pagayer en mer, surfer la houle et courir sur de longues distances.",
+    "principe": "L'ocean racing se pratique en mer, en surfski (kayak de mer long et fin, sur lequel on est assis dessus) ou en va'a. On court sur de longues distances en profitant des vagues et de la houle pour accélérer.",
+    "pratique": [
+      "Surfski, kayak ou va'a.",
+      "Courses en mer, souvent d'un point à un autre.",
+      "On surfe la houle pour gagner de la vitesse."
+    ],
+    "pourQui": "Pour les pagayeurs à l'aise en mer, aimant l'endurance et les vagues.",
+    "materiel": "Surfski ou va'a, pagaie, gilet et leash.",
+    "format": "En solo ou à deux",
+    "lieu": "Mer",
+    "age": "Dès 13-14 ans en compétition",
+    "tags": [
+      "Mer",
+      "Endurance",
+      "Compétition"
+    ],
+    "schema": "canoe-kayak--ocean-racing"
+  },
+  "canoe-kayak--va-a": {
+    "accroche": "La pirogue polynésienne à balancier, seul ou à six.",
+    "principe": "Le va'a est une pirogue polynésienne équipée d'un balancier qui la stabilise. On pagaie d'un seul côté avec une pagaie simple. Il se pratique seul (V1) ou en équipage de six (V6), en vitesse sur eau calme ou en longue distance en mer.",
+    "pratique": [
+      "V1 : seul ; V6 : six rameurs.",
+      "Pagaie simple, un seul côté.",
+      "Vitesse sur eau calme ou longue distance en mer."
+    ],
+    "pourQui": "Pour tous, le balancier rend la pirogue stable et accessible.",
+    "materiel": "Pirogue, pagaie et gilet prêtés par le club.",
+    "format": "En solo ou en équipage",
+    "lieu": "Eau calme ou mer",
+    "age": "Ados et adultes",
+    "tags": [
+      "Équipage",
+      "Mer",
+      "Polynésie"
+    ],
+    "schema": "canoe-kayak--va-a"
+  },
+  "canoe-kayak--dragon-boat": {
+    "accroche": "Vingt pagayeurs, un tambour et un barreur : la course d'équipage par excellence.",
+    "principe": "Le dragon boat est un long bateau décoré d'une tête et d'une queue de dragon. Vingt pagayeurs, sur deux rangées, pagaient au rythme d'un batteur assis à l'avant, tandis qu'un barreur dirige à l'arrière. Les courses se disputent sur 200 m, 500 m ou 2 000 m.",
+    "pratique": [
+      "DB20 : 20 pagayeurs ; DB10 : 10 pagayeurs.",
+      "Un batteur donne le rythme, un barreur dirige.",
+      "Courses sur 200 m, 500 m et 2 000 m."
+    ],
+    "pourQui": "Pour tous : on peut débuter dans un équipage dès les premières séances.",
+    "materiel": "Bateau, pagaies et gilets fournis par le club.",
+    "format": "En équipage",
+    "lieu": "Eau calme",
+    "age": "Ados et adultes",
+    "tags": [
+      "Équipage",
+      "Mixte",
+      "Convivial"
+    ],
+    "schema": "canoe-kayak--dragon-boat"
+  },
+  "canoe-kayak--waveski-surfing": {
+    "accroche": "Le surf assis : surfer les vagues avec une pagaie, attaché à sa planche.",
+    "principe": "Le waveski est un compromis entre le kayak et le surf : on surfe les vagues assis sur une planche, sangle à la taille et pieds calés, en s'aidant d'une pagaie double. En compétition, des juges notent les vagues choisies et les manœuvres.",
+    "pratique": [
+      "Planche courte, assis, sanglé.",
+      "Pagaie double pour ramer et tourner.",
+      "Compétitions notées par des juges."
+    ],
+    "pourQui": "Pour les pagayeurs à l'aise en mer et dans les vagues.",
+    "materiel": "Waveski, pagaie, casque et gilet.",
+    "format": "En solo",
+    "lieu": "Mer, spots de surf",
+    "age": "Ados et adultes",
+    "tags": [
+      "Mer",
+      "Vagues",
+      "Juges"
+    ],
+    "schema": "canoe-kayak--waveski-surfing"
+  },
+  "canoe-kayak--rafting": {
+    "accroche": "Descendre les rapides en équipage, dans un bateau gonflable.",
+    "principe": "Le rafting se pratique en équipage sur un bateau pneumatique, le raft. Chaque équipier pagaie à la pagaie simple, sous les ordres d'un barreur. En compétition, on court en raft à 4 ou à 6, sur des épreuves de sprint, de slalom ou de descente.",
+    "pratique": [
+      "Raft à 4 (R4) ou à 6 (R6).",
+      "Pagaie simple, ordres du barreur.",
+      "Épreuves de sprint, slalom et descente."
+    ],
+    "pourQui": "Pour tous en loisir, avec un encadrement ; la compétition demande un bon niveau d'eau vive.",
+    "materiel": "Raft, pagaies, casques et gilets fournis.",
+    "format": "En équipage",
+    "lieu": "Rivière d'eau vive",
+    "age": "Ados et adultes",
+    "tags": [
+      "Équipage",
+      "Eau vive",
+      "Sensations"
+    ],
+    "schema": "canoe-kayak--rafting"
+  },
+  "canoe-kayak--stand-up-paddle": {
+    "accroche": "Debout sur une planche, une pagaie à la main, sur un lac, une rivière ou la mer.",
+    "principe": "Le stand up paddle se pratique debout sur une planche, avec une pagaie simple à long manche. On commence à genoux pour trouver l'équilibre, puis on se lève. En club, on se balade, on fait de la randonnée ou des courses.",
+    "pratique": [
+      "On débute à genoux, puis debout.",
+      "Pagaie simple à long manche.",
+      "Balade, randonnée, course ou vagues."
+    ],
+    "pourQui": "Pour tous, dès qu'on sait nager.",
+    "materiel": "Planche, pagaie, leash et gilet prêtés par le club.",
+    "format": "En solo ou en groupe",
+    "lieu": "Lac, rivière ou mer",
+    "age": "Enfants, ados et adultes",
+    "tags": [
+      "Loisir",
+      "Équilibre",
+      "Plein air"
+    ],
+    "schema": "canoe-kayak--stand-up-paddle"
+  },
+  "canoe-kayak--randonnee-nautique": {
+    "accroche": "Découvrir rivières, lacs et côtes en kayak ou en canoë, au rythme de la balade.",
+    "principe": "La randonnée nautique, c'est la balade en canoë ou en kayak : sur une rivière calme, un lac ou le long des côtes, à la journée ou sur plusieurs jours. On apprend à lire l'eau, à franchir les petits obstacles et à naviguer en sécurité.",
+    "pratique": [
+      "Sorties à la journée ou en itinérance.",
+      "Canoë ouvert ou kayak.",
+      "Rivières calmes, lacs ou côtes."
+    ],
+    "pourQui": "Pour tous, en famille ou entre amis, dès qu'on sait nager.",
+    "materiel": "Bateaux, pagaies, gilets et bidons étanches prêtés par le club.",
+    "format": "En groupe",
+    "lieu": "Rivière, lac ou mer",
+    "age": "Tous âges",
+    "tags": [
+      "Loisir",
+      "Nature",
+      "Famille"
+    ],
+    "schema": "canoe-kayak--randonnee-nautique"
+  },
+  "canoe-kayak--kayak-sante": {
+    "accroche": "Pagayer en douceur pour sa santé, encadré par des éducateurs formés.",
+    "principe": "Le kayak santé propose des séances adaptées sur eau calme, encadrées par des éducateurs formés au sport santé. On travaille le souffle, la mobilité et le renforcement, à son rythme, dans des bateaux stables.",
+    "pratique": [
+      "Séances sur eau calme, bateaux stables.",
+      "Intensité adaptée à chacun.",
+      "Encadrement formé au sport santé."
+    ],
+    "pourQui": "Pour les adultes et seniors qui reprennent une activité, y compris avec une maladie chronique, sur avis médical.",
+    "materiel": "Bateaux stables, pagaies et gilets fournis.",
+    "format": "En groupe",
+    "lieu": "Eau calme",
+    "age": "Adultes et seniors",
+    "tags": [
+      "Santé",
+      "Loisir",
+      "Eau calme"
+    ],
+    "schema": "canoe-kayak--kayak-sante"
+  },
+  "tir-a-l-arc--tir-a-l-arc-exterieur": {
+    "accroche": "La discipline olympique : de longues distances, une grande cible jaune, bleue, noire et blanche.",
+    "principe": "En tir à l'arc extérieur, on tire sur une cible de 122 cm à 70 m en arc classique, ou à 50 m en arc à poulies. Les flèches se tirent par volées et on additionne les points, de 1 à 10 selon la zone touchée. C'est la discipline des Jeux olympiques.",
+    "pratique": [
+      "Arc classique à 70 m, arc à poulies à 50 m.",
+      "Cible de 122 cm à 10 zones.",
+      "Tir par volées, points additionnés."
+    ],
+    "pourQui": "Pour tous, des jeunes aux seniors ; les distances s'adaptent à l'âge.",
+    "materiel": "Arc, flèches, protège-bras et palette, prêtés au début.",
+    "format": "En individuel ou par équipe",
+    "lieu": "Terrain extérieur",
+    "age": "Enfants, ados et adultes",
+    "tags": [
+      "Olympique",
+      "Précision",
+      "Extérieur"
+    ],
+    "schema": "tir-a-l-arc--tir-a-l-arc-exterieur"
+  },
+  "tir-a-l-arc--tir-en-salle": {
+    "accroche": "Le tir à l'arc l'hiver : 18 mètres, en gymnase, sur des petites cibles.",
+    "principe": "Le tir en salle se pratique de septembre à mars, dans un gymnase, à 18 mètres. On vise des blasons plus petits, de 40 cm, ou un trispot de trois petites cibles alignées. C'est souvent la porte d'entrée du tir à l'arc en club.",
+    "pratique": [
+      "Distance officielle : 18 m.",
+      "Blason de 40 cm ou trispot.",
+      "Saison de septembre à mars."
+    ],
+    "pourQui": "Pour tous, débutants compris : c'est là qu'on apprend.",
+    "materiel": "Arc, flèches et protections prêtés au début.",
+    "format": "En individuel ou par équipe",
+    "lieu": "Gymnase",
+    "age": "Enfants, ados et adultes",
+    "tags": [
+      "Salle",
+      "Précision",
+      "Hiver"
+    ],
+    "schema": "tir-a-l-arc--tir-en-salle"
+  },
+  "tir-a-l-arc--tir-en-campagne": {
+    "accroche": "Un parcours en forêt, des cibles à distances connues ou à estimer, en montée comme en descente.",
+    "principe": "Le tir en campagne se pratique sur un parcours en pleine nature. On va de cible en cible et l'on tire à des distances connues ou inconnues, souvent en pente. Il faut savoir estimer la distance et adapter sa visée au terrain.",
+    "pratique": [
+      "Parcours en forêt, de cible en cible.",
+      "Distances connues ou inconnues.",
+      "Tirs en montée et en descente."
+    ],
+    "pourQui": "Pour les archers qui aiment la nature et les parcours.",
+    "materiel": "Arc et flèches personnels, protections.",
+    "format": "En individuel ou par équipe",
+    "lieu": "Forêt, nature",
+    "age": "Ados et adultes",
+    "tags": [
+      "Nature",
+      "Parcours",
+      "Précision"
+    ],
+    "schema": "tir-a-l-arc--tir-en-campagne"
+  },
+  "tir-a-l-arc--tir-nature": {
+    "accroche": "Un parcours dans les bois, 21 cibles animalières en papier, à distances inconnues.",
+    "principe": "Le tir nature se pratique sur un parcours de 21 cibles en papier représentant des animaux, placées à des distances inconnues. On tire deux flèches par cible : la première vaut plus que la seconde, et toucher la zone vitale rapporte plus.",
+    "pratique": [
+      "21 cibles animalières en papier.",
+      "Distances inconnues.",
+      "Deux flèches par cible."
+    ],
+    "pourQui": "Pour les archers qui aiment la nature et le tir instinctif.",
+    "materiel": "Arc nu, arc chasse, arc droit ou à poulies, et flèches.",
+    "format": "En individuel",
+    "lieu": "Forêt, nature",
+    "age": "Ados et adultes",
+    "tags": [
+      "Nature",
+      "Parcours",
+      "Instinct"
+    ],
+    "schema": "tir-a-l-arc--tir-nature"
+  },
+  "tir-a-l-arc--tir-3d": {
+    "accroche": "Tirer sur des animaux en mousse, en 3D, sur un parcours en forêt.",
+    "principe": "Le tir 3D se pratique sur un parcours où les cibles sont des animaux en volume, en mousse. Chaque cible comporte plusieurs zones de points. Les distances varient et sont souvent inconnues : il faut les estimer.",
+    "pratique": [
+      "Cibles animalières en volume.",
+      "Zones de points sur chaque cible.",
+      "Parcours en forêt, distances variables."
+    ],
+    "pourQui": "Pour les archers qui aiment la nature et le réalisme.",
+    "materiel": "Arc et flèches, protections.",
+    "format": "En individuel ou par équipe",
+    "lieu": "Forêt, nature",
+    "age": "Ados et adultes",
+    "tags": [
+      "Nature",
+      "Parcours",
+      "3D"
+    ],
+    "schema": "tir-a-l-arc--tir-3d"
+  },
+  "tir-a-l-arc--tir-beursault": {
+    "accroche": "Le tir à l'arc traditionnel français, dans un jardin d'arc, selon des règles d'honneur.",
+    "principe": "Le tir beursault se pratique depuis des siècles en France, dans un jardin d'arc : deux buttes de tir face à face, à environ 50 m. Les archers tirent d'une butte vers l'autre, puis reviennent, dans un cérémonial fait de courtoisie et de règles d'honneur.",
+    "pratique": [
+      "Jardin d'arc : deux buttes face à face.",
+      "Tir à 50 m (30 m pour les plus jeunes).",
+      "Règles d'honneur et de courtoisie."
+    ],
+    "pourQui": "Pour les archers attachés à la tradition et à la convivialité.",
+    "materiel": "Arc et flèches, carte beursault.",
+    "format": "En individuel",
+    "lieu": "Jardin d'arc",
+    "age": "Ados et adultes",
+    "tags": [
+      "Tradition",
+      "Patrimoine",
+      "Convivialité"
+    ],
+    "schema": "tir-a-l-arc--tir-beursault"
+  },
+  "tir-a-l-arc--run-archery": {
+    "accroche": "Courir, tirer, recourir : le biathlon version tir à l'arc.",
+    "principe": "Le run archery combine course à pied et tir à l'arc. On court des boucles, l'arc à la main, puis on tire sur des cibles de 16 cm à 18 m, debout ou un genou à terre. Chaque cible manquée se paie d'une boucle de pénalité.",
+    "pratique": [
+      "Boucles de course, arc à la main.",
+      "Tir à 18 m sur cibles de 16 cm.",
+      "Boucle de pénalité par cible manquée."
+    ],
+    "pourQui": "Pour les archers qui aiment courir, et les coureurs curieux du tir.",
+    "materiel": "Arc, flèches, chaussures de running.",
+    "format": "En individuel",
+    "lieu": "Extérieur",
+    "age": "Moins de 15 ans en version kids, puis ados et adultes",
+    "tags": [
+      "Combiné",
+      "Course",
+      "Précision"
+    ],
+    "schema": "tir-a-l-arc--run-archery"
+  },
 };
